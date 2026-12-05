@@ -1,0 +1,2 @@
+# Arquitectura cognitiva
+Separar conocimiento, razonamiento y comunicación. Cinco grafos: intenciones, conocimiento, razonamiento, ejecución y respuesta. El runtime futuro administra operadores tipados, contexto, eventos y comandos. La interfaz no guarda claves ni invoca proveedores directamente. Esta build no implementa runtime. El corte vertical G1 será la primera comprobación experimental frente a la configuración B (modelo nativo con herramientas equivalentes).

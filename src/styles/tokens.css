@@ -1,0 +1,14 @@
+:root {
+  color-scheme: dark;
+  --bg: #101217;
+  --panel: #171b22;
+  --panel-alt: #14181f;
+  --line: #303741;
+  --text: #e4e8ee;
+  --muted: #a0aab8;
+  --accent: #9bbce7;
+  --radius: 10px;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}

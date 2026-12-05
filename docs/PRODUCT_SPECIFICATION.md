@@ -1,0 +1,2 @@
+# Producto
+SILVANA LAYERS es una plataforma experimental de razonamiento externo sobre APIs; SILVANA será el producto derivado de los resultados. La meta es medir calidad, cobertura, coherencia, verificabilidad, costo y latencia frente a modelos nativos con herramientas equivalentes. Tres superficies sincronizadas: investigación en vivo, estructura de respuesta, estructura de razonamiento. v0.1 es solo la base visual.

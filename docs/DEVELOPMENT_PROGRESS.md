@@ -1,0 +1,12 @@
+# Development progress
+
+## v0.1 — Application Shell
+- Implementado en el paquete: AppShell, layout de tres superficies, componentes independientes, entrada común local, CSS responsive, etiquetas honestas de estado.
+- Sin runtime, persistencia, selección compartida ni llamadas API.
+- Pruebas en el proyecto del usuario: pendientes hasta instalar y ejecutar.
+- Estética de wireframe provisional, sin branding definitivo.
+- Próxima versión: v0.2 Three Surfaces.
+
+Entrega 1 de 122; no equivale a validación experimental ni a 1/122 del esfuerzo total.
+
+Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en el entorno de preparación. La compilación completa con React y Vite no se ha ejecutado por ausencia de dependencias/proyecto base.
