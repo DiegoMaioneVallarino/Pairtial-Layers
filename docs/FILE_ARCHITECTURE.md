@@ -18,3 +18,10 @@ src/styles/tokens.css
 docs/
 README.md
 ```
+
+## v0.2 — nuevos archivos
+- `src/shared/fixtures/threeSurfaces.ts`: caso sintético con referencias comunes.
+- `src/features/response/ResponseExample.tsx`: seis estados del mensaje.
+- `src/features/reasoning/ReasoningExample.tsx`: grafo e inspector local.
+- `src/features/live-research/OperationExample.tsx`: operaciones e inspector local.
+- `src/styles/three-surfaces.css`: estilos aditivos.

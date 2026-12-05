@@ -1,24 +1,21 @@
-# SILVANA LAYERS v0.1 — Application Shell
+# SILVANA LAYERS v0.2 — Three Surfaces
 
-SILVANA LAYERS es el entorno experimental para estudiar los alcances del motor de respuestas postcompuestas. SILVANA es el producto resultante.
+Entorno experimental de SILVANA. Paquete acumulativo sobre la base React + TypeScript + Vite.
 
-## Instalación sobre una base Vite React + TypeScript
-
-Extraer el ZIP en la raíz del proyecto existente (junto a package.json). Se reemplazan index.html y src/main.tsx; se añaden los demás archivos. Conservar package.json y tsconfig de Vite. Hacer copia de seguridad si existen cambios propios.
+Extraer en la raíz del proyecto junto a package.json. Conservar package.json y tsconfig existentes; hacer copia de seguridad antes de reemplazar archivos.
 
 ```cmd
 npm install && npm run build && npm run dev
 ```
 
-No requiere dependencias adicionales. No hay API, claves, llamadas remotas, persistencia ni simulación de razonamiento. El compositor permite visualizar una intención local, eliminarla y volver a introducir otra. Al recargar se pierde la intención. El diseño es provisional; los símbolos son wireframes, no branding aprobado.
+Sin dependencias adicionales ni llamadas a APIs. Mantiene la distribución y la entrada de intenciones de v0.1. El botón Cargar caso de prueba abre un escenario sintético fijo; salir conserva la intención previa. Enviar una intención nueva cierra el ejemplo. Las selecciones de los tres paneles son locales e independientes.
 
-## Prueba manual
-- La ventana muestra En vivo, Respuesta y Razonamiento.
-- Escribir texto, pulsar Mostrar intención o Ctrl+Enter; comprobar que aparece en la superficie central y el aviso indica que no se ha enviado a IA.
-- Quitar la intención; comprobar que se recupera el estado inicial.
-- Verificar que no hay solicitudes a proveedores, y que el botón se desactiva para texto vacío.
-- Reducir el ancho de ventana; comprobar que la respuesta ocupa el primer lugar en pantallas estrechas.
-- Revisar navegación por teclado.
+## Pruebas manuales
+- Verificar la compilación y cargar el caso de prueba.
+- Recorrer Intención, Maqueta, Semántica, Argumento, Redacción y Final.
+- Seleccionar los cinco nodos y las cinco operaciones, comprobar los detalles.
+- Verificar que el ejemplo está marcado como simulado y no hay ejecución ni costos reales.
+- Salir del caso, comprobar que la entrada local sigue funcionando.
+- Comprobar teclado y distribución responsive.
 
-Siguiente: v0.2 Three Surfaces. No se adelantan selección compartida, gestos ni runtime.
-"# Pairtial-Layers" 
+Siguiente: v0.3 Investigation Workspace. La selección cruzada se implementará en v0.5.

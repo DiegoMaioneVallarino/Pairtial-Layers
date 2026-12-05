@@ -10,3 +10,11 @@
 Entrega 1 de 122; no equivale a validación experimental ni a 1/122 del esfuerzo total.
 
 Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en el entorno de preparación. La compilación completa con React y Vite no se ha ejecutado por ausencia de dependencias/proyecto base.
+
+## v0.2 — Three Surfaces
+- Conserva el shell y la entrada local de v0.1. Caso de prueba estático opcional, etiquetado como simulado.
+- Respuesta: exploración de los seis estados; operaciones: cinco tarjetas y detalle; razonamiento: cinco nodos y cuatro relaciones, selección local.
+- El ejemplo comparte referencias estáticas; selección sincronizada, workspace persistente, adaptación de paneles, gestos y runtime siguen pendientes según roadmap.
+- Entrega 2 de 122. Validación local de Vite pendiente.
+
+- Comprobación de sintaxis TS/TSX (12 archivos) y referencias del caso sintético: superada. No equivale a una compilación completa de Vite.

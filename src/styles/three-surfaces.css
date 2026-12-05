@@ -1,0 +1,24 @@
+/* Additive styles for experimental objects; original shell and tokens are unchanged. */
+.workspace-example-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.example-stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.example-caption { font-size: 10px; color: var(--muted); letter-spacing: .06em; line-height: 1.5; overflow-wrap: anywhere; }
+.stage-nav { display: flex; flex-wrap: wrap; gap: 5px; }
+.stage-nav button, .operation-example, .graph-object { color: var(--text); border: 1px solid var(--line); background: var(--panel); border-radius: 6px; }
+.stage-nav button { padding: 7px 9px; font-size: 11px; }
+.stage-nav button[aria-pressed=true], .operation-example[aria-pressed=true], .graph-object[aria-pressed=true], .workspace-example-actions button[aria-pressed=true] { border-color: var(--accent); background: #263a50; }
+.example-article { display: flex; flex-direction: column; gap: 15px; padding-top: 8px; }
+.example-article h3 { font-size: 19px; letter-spacing: -.02em; }
+.example-article p { font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }
+.semantic-items { display: grid; gap: 6px; }
+.semantic-items > div { border: 1px solid var(--line); border-radius: 6px; padding: 10px; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.operation-list { display: grid; gap: 7px; }
+.operation-example { display: flex; flex-direction: column; gap: 7px; padding: 10px; text-align: left; min-width: 0; }
+.operation-title { font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.operation-meta { display: flex; gap: 5px; flex-wrap: wrap; justify-content: space-between; font-size: 10px; color: var(--muted); }
+.example-inspector { display: grid; gap: 7px; border-top: 1px solid var(--line); padding-top: 10px; }
+.example-inspector p { font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.example-graph { position: relative; height: 240px; margin: 0 6px; background: radial-gradient(circle, var(--line) 0.7px, transparent 0.8px) 0 0 / 15px 15px; }
+.example-edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.graph-object { position: absolute; transform: translate(-50%, -50%); padding: 5px; width: 55px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; }
+.graph-object small { font-size: 9px; color: var(--muted); line-height: 1.2; }
+.graph-object[aria-pressed=true] small { color: var(--text); }

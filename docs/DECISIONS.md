@@ -5,3 +5,4 @@
 - Provisional: disposición de escritorio con respuesta central, investigación a la izquierda y razonamiento a la derecha, siguiendo la maqueta de referencia; tokens y pictogramas son neutrales, no branding aprobado.
 - No alterar un diseño aprobado sin presentar previamente una propuesta.
 - No presentar simulaciones, operaciones inexistentes o estados no respaldados como ejecución real.
+- v0.2: contenido experimental opt-in, estilo aditivo sobre los tokens existentes; sin rediseño de distribución, branding ni simulación de ejecución en vivo. Caso de ejemplo ficticio con estados inspeccionables por separado.
