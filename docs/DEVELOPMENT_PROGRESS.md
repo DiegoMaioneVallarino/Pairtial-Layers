@@ -42,3 +42,11 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Entrega 5 de 123; siguiente v0.6 Interaction Foundation.
 
 - Validación de esta entrega: compilación estricta y pruebas de los tres modelos superadas; 19 archivos TS/TSX sin errores de sintaxis ni imports relativos faltantes. Compilación Vite y comprobación visual en navegador pendientes.
+
+## v0.6 — Interaction Foundation
+- Registro tipado de seis verbos, resolución de objetos y referencias desde la selección compartida, elegibilidad provisional y contrato CognitiveInteraction v1 para el laboratorio.
+- Laboratorio desplegable dentro del caso simulado. Arrastre con puntero (ratón, táctil, lápiz), umbral experimental de 12 px, feedback espectral de desplazamiento, cancelación por Escape/pointercancel/pérdida de captura, alternativa accesible por botón y teclado.
+- Previsualizar y registrar son acciones separadas: el registro local solo genera el objeto de comando en modo commit, no ejecuta la mecánica, ni cambia prioridades, conocimiento o decisiones. Enfrentar y Retomar quedan registrados pero bloqueados hasta contar con selección múltiple y estados recuperables. Los ensayos se descartan al cambiar de selección o cerrar el laboratorio.
+- Conserva distribución, identidad visual y nombre provisional de v0.5. Sin dependencias nuevas ni llamadas API. Entrega 6 de 123; siguiente v0.7 Penetrate.
+
+- Validación: pruebas de los cuatro modelos y compilación estricta de los modelos superadas; 21 TS/TSX revisados por sintaxis e imports. Build Vite y navegador pendientes porque no se dispone de las dependencias React del proyecto base.

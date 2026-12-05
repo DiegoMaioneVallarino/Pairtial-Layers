@@ -2,6 +2,7 @@ import { createContext, useContext, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react'
 import { SelectionProvider } from '../interaction/SelectionCoordinator'
 import SelectionStatus from '../interaction/SelectionStatus'
+import InteractionLab from '../interaction/flowfeel/InteractionLab'
 import { focusPanel, gridTracks, initialLayout, isCollapsed, panelIds, resizePair, togglePanel } from './adaptive.model'
 import type { AdaptiveLayout, PanelId } from './adaptive.model'
 
@@ -61,7 +62,7 @@ export default function AdaptiveWorkspace({ live, response, reasoning, investiga
   return <LayoutContext.Provider value={{ state, toggle: id => setState(s => togglePanel(s, id)), focus: id => setState(s => focusPanel(s, id)) }}>
     <div className="workspace-layout-bar"><span>Distribución adaptable</span><button type="button" className="text-button" onClick={() => setState(initialLayout())}>Restablecer vista</button></div>
     <SelectionProvider key={`${investigationId}:${example}`} >
-    {example && <SelectionStatus />}
+    {example && <><SelectionStatus /><InteractionLab investigationId={investigationId}/></>}
     <div ref={grid} className={`surfaces-grid adaptive-grid${dragging ? ' is-resizing' : ''}`} style={{ '--workspace-tracks': gridTracks(state) } as CSSProperties} key={investigationId}>
       {live}{separator('live', 'response')}{response}{separator('response', 'reasoning')}{reasoning}
     </div>

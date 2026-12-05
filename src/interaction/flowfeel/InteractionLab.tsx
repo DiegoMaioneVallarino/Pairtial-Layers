@@ -1,0 +1,74 @@
+import { useRef, useState } from 'react'
+import type { CSSProperties, PointerEvent } from 'react'
+import { useSelection } from '../SelectionCoordinator'
+import { eligibility, finishGesture, gestureProgress, makePreview, moveGesture, recordTrial, resolveTarget, startGesture, verbs } from './interaction.model'
+import type { CognitiveInteraction, CognitiveVerb, GestureSession, InputSource, InteractionTarget } from './interaction.model'
+
+export default function InteractionLab({investigationId}:{investigationId:string}) {
+  const { selection } = useSelection()
+  const target = resolveTarget(selection)
+  const [open,setOpen] = useState(false)
+  return <section className="flowfeel-lab" aria-label="Laboratorio Flowfeel">
+    <div className="flowfeel-lab-heading"><span><strong>Flowfeel</strong> · Laboratorio de interacción</span><button type="button" className="text-button" aria-expanded={open} aria-controls="flowfeel-lab-content" onClick={()=>setOpen(v=>!v)}>{open?'Cerrar laboratorio':'Abrir laboratorio'}</button></div>
+    {open && <div id="flowfeel-lab-content" className="flowfeel-lab-body">
+      <p className="local-notice">Ensayos locales sobre el caso simulado. Ningún comando modifica conocimiento, prioridades ni ejecuta APIs.</p>
+      <GestureTrial key={target ? `${target.surface}:${target.id}` : 'none'} target={target} investigationId={investigationId}/>
+    </div>}
+  </section>
+}
+function GestureTrial({target,investigationId}:{target:InteractionTarget|null;investigationId:string}) {
+  const [verb,setVerb]=useState<CognitiveVerb>('penetrate')
+  const [gesture,setGesture]=useState<GestureSession|null>(null)
+  const active=useRef<GestureSession|null>(null)
+  const source=useRef<InputSource>('mouse')
+  const handle=useRef<HTMLButtonElement>(null)
+  const [preview,setPreview]=useState<CognitiveInteraction|null>(null)
+  const [trial,setTrial]=useState<CognitiveInteraction|null>(null)
+  const [message,setMessage]=useState('')
+  const blocked=eligibility(verb,target)
+  function clearGesture() {
+    const current=active.current;active.current=null;setGesture(null)
+    if(current && handle.current?.hasPointerCapture(current.pointerId)) handle.current.releasePointerCapture(current.pointerId)
+  }
+  function cancel() {clearGesture();setPreview(null);setMessage('Ensayo cancelado. El objeto no cambió.')}
+  function propose(input:InputSource) {
+    if(!target || blocked) return
+    const next=makePreview(verb,target,investigationId,input)
+    if(next){setPreview(next);setMessage('Previsualización preparada. No se ejecutó ninguna operación.')}
+  }
+  function start(e:PointerEvent<HTMLButtonElement>) {
+    if(blocked || preview || active.current || e.button!==0 || !e.isPrimary) return
+    e.preventDefault();e.currentTarget.focus();e.currentTarget.setPointerCapture(e.pointerId)
+    source.current=e.pointerType==='touch'?'touch':e.pointerType==='pen'?'pen':'mouse'
+    active.current=startGesture(e.pointerId,e.clientX,e.clientY);setGesture(active.current);setMessage('Arrastra para explorar la activación.')
+  }
+  function move(e:PointerEvent<HTMLButtonElement>) {
+    if(!active.current || active.current.pointerId!==e.pointerId) return
+    active.current=moveGesture(active.current,e.pointerId,e.clientX,e.clientY);setGesture(active.current)
+  }
+  function finish(e:PointerEvent<HTMLButtonElement>,cancelled=false) {
+    if(!active.current || active.current.pointerId!==e.pointerId) return
+    const final=cancelled?active.current:moveGesture(active.current,e.pointerId,e.clientX,e.clientY)
+    const accepted=finishGesture(final,e.pointerId,cancelled);clearGesture()
+    if(accepted) propose(source.current)
+    else setMessage(cancelled?'Gesto cancelado.':'Gesto por debajo del umbral; no se creó un comando.')
+  }
+  function commit() {
+    if(!preview||!target)return
+    const result=recordTrial(preview,target,investigationId)
+    setPreview(null);setTrial(result);setMessage(result?'Ensayo registrado localmente. No se ejecutó el verbo cognitivo.':'La referencia cambió; vuelve a previsualizar.')
+  }
+  return <div className="flowfeel-trial" onKeyDown={e=>{if(e.key==='Escape'&&(active.current||preview)){e.preventDefault();e.stopPropagation();cancel()}}}>
+    <div className="flowfeel-target"><span>OBJETO DE INTERACCIÓN</span><strong>{target?.label??'Sin selección'}</strong><small>{target?`${target.surface} · ${target.id} · ${target.refs.join(' / ')}`:'Selecciona una frase, nodo u operación en cualquiera de las tres superficies.'}</small></div>
+    <div className="flowfeel-verbs" aria-label="Registro de verbos">{verbs.map(v=><button type="button" key={v.id} className="flowfeel-verb" aria-pressed={verb===v.id} onClick={()=>{clearGesture();setVerb(v.id);setPreview(null);setTrial(null);setMessage('')}}><strong>{v.label}</strong><small>{v.build} · mecánica pendiente</small><span>{v.description}</span></button>)}</div>
+    <div className="flowfeel-gesture-zone">
+      <button ref={handle} type="button" className="flowfeel-handle" disabled={!!blocked||!!preview} aria-label="Arrastrar para previsualizar; Enter o Espacio también previsualiza" onPointerDown={start} onPointerMove={move} onPointerUp={e=>finish(e)} onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>finish(e,true)} onClick={e=>{if(e.detail===0&&!active.current&&!preview)propose('keyboard')}}>
+        <span className="flowfeel-ring" style={{'--gesture-progress':`${gestureProgress(gesture)*100}%`} as CSSProperties} data-active={gesture?.activated??false}><span aria-hidden="true">↔</span></span><strong>{gesture?'Arrastrando…':'Arrastra para ensayar'}</strong>
+      </button>
+      <div className="flowfeel-gesture-description"><strong>{verbs.find(v=>v.id===verb)?.label}</strong><span>{blocked??'Arrastra al menos 12 px y suelta, o usa la alternativa de previsualización. Escape cancela.'}</span><button type="button" className="text-button" disabled={!!blocked||!!preview||!!gesture} onClick={()=>propose('button')}>Previsualizar sin arrastrar</button></div>
+    </div>
+    {preview && <div className="flowfeel-preview"><div><strong>Previsualización del comando · sin costo</strong><p>{preview.verb} → {preview.targets[0]?.id} · {preview.source}</p><small>Registrar solo confirma el ensayo del protocolo; la mecánica real llegará en su build.</small></div><div className="flowfeel-actions"><button type="button" className="text-button" onClick={cancel}>Cancelar</button><button type="button" className="text-button flowfeel-confirm" onClick={commit}>Registrar ensayo</button></div></div>}
+    <div role="status" aria-live="polite" className="flowfeel-status">{message}</div>
+    {trial && <details className="flowfeel-trace"><summary>Último comando de prueba (JSON)</summary><pre>{JSON.stringify(trial,null,2)}</pre></details>}
+  </div>
+}

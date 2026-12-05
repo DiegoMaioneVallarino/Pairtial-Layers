@@ -14,7 +14,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 
 ## 2. Flowfeel
 
-- v0.6 — Interaction Foundation · Pendiente
+- v0.6 — Interaction Foundation · Paquete preparado; validación local pendiente
 - v0.7 — Penetrate · Pendiente
 - v0.8 — Detach · Pendiente
 - v0.9 — Confront · Pendiente

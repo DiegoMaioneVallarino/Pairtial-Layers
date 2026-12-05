@@ -44,3 +44,9 @@ README.md
 - `src/interaction/SelectionStatus.tsx`: resumen accesible y referencias vinculadas.
 - `src/styles/shared-selection.css`: estados primario y relacionado, indicadores espectrales.
 - `tests/selection.test.cjs`: contratos de referencias y selección.
+
+## v0.6 — nuevos archivos
+- `src/interaction/flowfeel/interaction.model.ts`: registro de verbos, objetivos, contrato local, validación y máquina de gesto pura.
+- `src/interaction/flowfeel/InteractionLab.tsx`: adaptador Pointer Events, alternativa por teclado/botón, ensayo preview/commit y feedback.
+- `src/styles/flowfeel-lab.css`: estilos aditivos, reutilizando tokens existentes.
+- `tests/interaction.test.cjs`: pruebas de elegibilidad, aislamiento, contratos y umbral.
