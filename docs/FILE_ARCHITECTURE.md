@@ -50,3 +50,9 @@ README.md
 - `src/interaction/flowfeel/InteractionLab.tsx`: adaptador Pointer Events, alternativa por teclado/botón, ensayo preview/commit y feedback.
 - `src/styles/flowfeel-lab.css`: estilos aditivos, reutilizando tokens existentes.
 - `tests/interaction.test.cjs`: pruebas de elegibilidad, aislamiento, contratos y umbral.
+
+## v0.7 — nuevos archivos
+- `src/interaction/flowfeel/penetration.model.ts`: rutas explícitas de profundidad, referencias, límites y navegación pura reversible.
+- `src/interaction/flowfeel/PenetrationInspector.tsx`: inspector, niveles, migas de navegación y acceso por teclado.
+- `src/styles/penetration.css`: capas de profundidad con tokens espectrales y movimiento reducido.
+- `tests/penetration.test.cjs`: cobertura de todos los objetos, ramas, límites y retorno.

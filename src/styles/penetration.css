@@ -1,0 +1,17 @@
+.penetration-inspector { display:grid; gap:8px; padding:10px; min-width:0; border-top:1px solid var(--line); max-height:min(38vh,380px); overflow:auto; color:var(--text); font-size:12px; }
+.penetration-heading,.penetration-footer { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.penetration-heading>div { display:grid; gap:4px; }
+.penetration-inspector small { color:var(--muted); font-size:10px; }
+.penetration-path { display:flex; flex-wrap:wrap; gap:4px; }
+.penetration-path [aria-current] { color:var(--silver); border-color:var(--spectral-purple); opacity:1; }
+.penetration-title { margin:0; font-size:14px; overflow-wrap:anywhere; }
+.penetration-layer { display:grid; gap:8px; border:1px solid var(--line); border-inline-start:2px solid var(--spectral-purple); border-radius:8px; padding:9px; background:var(--panel); }
+.penetration-layer p { margin:0; line-height:1.5; overflow-wrap:anywhere; }
+.penetration-links { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:6px; }
+.penetration-link { display:flex; gap:8px; align-items:center; justify-content:space-between; color:var(--text); background:var(--panel-alt); border:1px solid var(--line); border-radius:7px; padding:8px; text-align:left; cursor:pointer; min-width:0; }
+.penetration-link>span:first-child { display:grid; gap:4px; min-width:0; overflow-wrap:anywhere; }
+.penetration-link>span:last-child { color:var(--spectral-purple); font-size:17px; }
+.penetration-link:hover { border-color:transparent; background:linear-gradient(var(--selected),var(--selected)) padding-box,var(--spectral) border-box; }
+.penetration-end { border:1px dashed var(--line); padding:8px; border-radius:6px; color:var(--muted); }
+.penetration-inspector button:focus-visible,.penetration-title:focus-visible { outline:2px solid var(--silver); outline-offset:2px; }
+@media(prefers-reduced-motion:no-preference) { .penetration-layer { animation:penetration-enter 150ms ease-out; } @keyframes penetration-enter { from { opacity:.65; transform:translateY(-4px); } to { opacity:1; transform:translateY(0); } } }

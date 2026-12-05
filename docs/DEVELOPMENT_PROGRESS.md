@@ -50,3 +50,11 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Conserva distribución, identidad visual y nombre provisional de v0.5. Sin dependencias nuevas ni llamadas API. Entrega 6 de 123; siguiente v0.7 Penetrate.
 
 - Validación: pruebas de los cuatro modelos y compilación estricta de los modelos superadas; 21 TS/TSX revisados por sintaxis e imports. Build Vite y navegador pendientes porque no se dispone de las dependencias React del proyecto base.
+
+## v0.7 — Penetrate
+- Primera mecánica funcional local: inspector de profundidad para frases, nodos y operaciones del caso simulado. Entrada directa de solo lectura o mediante el contrato de gesto de v0.6.
+- Rutas explícitas entre objetos, inferencias, premisas, obligaciones y fragmentos de origen. Se diferencia una referencia, una premisa y un límite; U1 termina en evidencia ausente. Las premisas son sintéticas y no están verificadas por el runtime.
+- Navegación reversible con migas, botón de regreso y Escape. La selección original, la distribución y el conocimiento se mantienen; cambiar selección o investigación descarta la ruta. Estilos aditivos en el laboratorio existente; no se modifica el branding.
+- Entrega 7 de 123. Sin APIs ni dependencias nuevas. Siguiente v0.8 Detach.
+
+- Validación: cinco modelos compilados en modo estricto y pruebas superadas; 30 objetivos y sus rutas de profundidad comprobados; 23 archivos TS/TSX sin errores de sintaxis ni imports relativos faltantes. Build Vite y prueba visual en navegador pendientes por ausencia de React y del proyecto base.
