@@ -9,7 +9,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 - v0.1 — Application Shell · Paquete preparado; validación local pendiente
 - v0.2 — Three Surfaces · Paquete preparado; validación local pendiente
 - v0.3 — Investigation Workspace · Paquete preparado; validación local pendiente
-- v0.4 — Adaptive Workspace · Pendiente
+- v0.4 — Adaptive Workspace · Paquete preparado; validación local pendiente
 - v0.5 — Shared Selection · Pendiente
 
 ## 2. Flowfeel

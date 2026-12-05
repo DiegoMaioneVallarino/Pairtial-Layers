@@ -5,7 +5,7 @@
 .stage-nav { display: flex; flex-wrap: wrap; gap: 5px; }
 .stage-nav button, .operation-example, .graph-object { color: var(--text); border: 1px solid var(--line); background: var(--panel); border-radius: 6px; }
 .stage-nav button { padding: 7px 9px; font-size: 11px; }
-.stage-nav button[aria-pressed=true], .operation-example[aria-pressed=true], .graph-object[aria-pressed=true], .workspace-example-actions button[aria-pressed=true] { border-color: var(--accent); background: #263a50; }
+.stage-nav button[aria-pressed=true], .operation-example[aria-pressed=true], .graph-object[aria-pressed=true], .workspace-example-actions button[aria-pressed=true] { border-color: var(--accent); background: var(--selected); }
 .example-article { display: flex; flex-direction: column; gap: 15px; padding-top: 8px; }
 .example-article h3 { font-size: 19px; letter-spacing: -.02em; }
 .example-article p { font-size: 14px; line-height: 1.75; overflow-wrap: anywhere; }

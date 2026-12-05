@@ -31,3 +31,9 @@ README.md
 - `src/features/investigations/InvestigationLibrary.tsx`: creación y apertura mediante tarjetas.
 - `src/styles/investigations.css`: estilos aditivos de biblioteca.
 - `tests/workspace.test.cjs`: pruebas del reducer compilado con TypeScript.
+
+## v0.4 — nuevos archivos
+- `src/layouts/adaptive.model.ts`: estado puro, restricciones de tamaño y cálculo de columnas.
+- `src/layouts/AdaptiveWorkspace.tsx`: distribución, separadores de puntero y teclado, contexto de paneles.
+- `src/styles/adaptive-workspace.css`: comportamiento responsive y acentos policromáticos.
+- `tests/adaptive.test.cjs`: pruebas de contracción, enfoque, restauración y tamaño.

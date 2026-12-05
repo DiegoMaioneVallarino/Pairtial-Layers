@@ -8,6 +8,6 @@
 .investigation-card { flex: 0 0 180px; display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-alt); color: var(--text); overflow-wrap: anywhere; }
 .investigation-card strong { font-size: 12px; font-weight: 600; }
 .investigation-card-id, .investigation-card-meta { font-size: 10px; color: var(--muted); }
-.investigation-card[aria-pressed=true] { border-color: var(--accent); background: #263a50; }
+.investigation-card[aria-pressed=true] { border-color: var(--accent); background: var(--selected); }
 .investigation-card[aria-pressed=true] .investigation-card-meta { color: var(--text); }
 @media (max-width: 520px) { .investigation-library { flex-direction: column; } .investigation-new { flex: 0 0 auto; min-height: 55px; flex-direction: row; } }

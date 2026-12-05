@@ -9,3 +9,6 @@
 
 - v0.3: SILVANA LAYERS incorpora v0.89.1 External Intelligence Benchmark a petición del usuario; total 123 builds. Se amplía v0.20 para recoger respuestas externas.
 - v0.3: investigaciones en memoria de sesión, biblioteca desplegable con tarjetas, sin cambiar distribución ni tokens. La selección local de cada inspector se reinicia al cambiar de investigación; sincronización v0.5, persistencia durable v0.19.
+
+- v0.4: usuario confirma SILVANA LAYERS y aprueba identidad gris plateado, grises oscuros, acentos naranja/morado/azul. Valores hexadecimales y uso de gradientes son primera interpretación visual, sujetos a refinamiento. No se cambia la organización de las tres superficies.
+- v0.4: redimensionamiento, contracción, enfoque y restablecimiento son estado de presentación en memoria, no acciones del runtime.

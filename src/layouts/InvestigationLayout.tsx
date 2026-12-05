@@ -3,6 +3,7 @@ import type { FormEvent } from 'react'
 import LiveResearchSurface from '../features/live-research/LiveResearchSurface'
 import ResponseSurface from '../features/response/ResponseSurface'
 import ReasoningSurface from '../features/reasoning/ReasoningSurface'
+import AdaptiveWorkspace from './AdaptiveWorkspace'
 import InvestigationLibrary from '../features/investigations/InvestigationLibrary'
 import { activeInvestigation, createWorkspace, workspaceReducer } from '../features/investigations/investigation.model'
 
@@ -20,11 +21,11 @@ export default function InvestigationLayout() {
     <div id="investigation-library-region" hidden={!libraryOpen}>
       <InvestigationLibrary workspace={workspace} onOpen={id => dispatch({ type: 'open', id })} onCreate={() => dispatch({ type: 'create' })} />
     </div>
-    <div className="surfaces-grid" key={id}>
-      <LiveResearchSurface investigation={investigation} />
-      <ResponseSurface investigation={investigation} onClear={() => dispatch({ type: 'clear', id })} />
-      <ReasoningSurface investigation={investigation} />
-    </div>
+    <AdaptiveWorkspace investigationId={id}
+      live={<LiveResearchSurface investigation={investigation} />}
+      response={<ResponseSurface investigation={investigation} onClear={() => dispatch({ type: 'clear', id })} />}
+      reasoning={<ReasoningSurface investigation={investigation} />}
+    />
     <form className="intention-composer" onSubmit={submit}>
       <label htmlFor="intention-draft" className="sr-only">Intención de {investigation.title}</label>
       <textarea id="intention-draft" rows={2} value={draft} onChange={e => dispatch({ type: 'draft', id, value: e.target.value })} placeholder="Formula una intención…" aria-describedby="composer-hint" onKeyDown={e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); e.currentTarget.form?.requestSubmit() } }} />

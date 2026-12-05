@@ -26,3 +26,10 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Roadmap ampliado a 123 builds mediante v0.89.1; captura de respuestas externas prevista en v0.20.
 - Entrega 3 de 123; siguiente v0.4 Adaptive Workspace.
 - TypeScript: compilación estricta del modelo y pruebas del reducer superadas; sintaxis de 14 archivos TS/TSX e imports relativos comprobados. Compilación Vite completa y navegador pendientes (base y dependencias no disponibles).
+
+## v0.4 — Adaptive Workspace
+- Cambio de branding aprobado: gris plateado, fondos gris carbón y acentos espectrales naranja, morado y azul. Se conservan las tres superficies y sus funcionalidades.
+- Separadores con límites mínimos y control por puntero/teclado, contracción reversible, enfoque y restauración de distribución; contenido montado al ocultar un panel. No se altera el estado cognitivo.
+- En ventanas estrechas se reorganizan los paneles y se ocultan separadores. La distribución es común y temporal; no persiste al recargar.
+- Pruebas de los modelos adaptativo y de investigaciones superadas mediante TypeScript estricto; 16 archivos TS/TSX sin errores de sintaxis. Build Vite completa y prueba visual en navegador pendientes por ausencia de React y del proyecto base en el entorno.
+- Entrega 4 de 123; siguiente v0.5 Shared Selection.

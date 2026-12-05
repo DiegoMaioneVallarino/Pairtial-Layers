@@ -29,8 +29,8 @@ h1 { font-size: 24px; font-weight: 600; letter-spacing: -.035em; }
 .intention-composer textarea::placeholder { color: var(--muted); }
 .composer-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .composer-actions > span { color: var(--muted); font-size: 11px; padding-left: 7px; }
-.composer-submit { display: flex; gap: 12px; align-items: center; border: 1px solid #6d8db3; background: #263a50; color: #e9f2ff; padding: 8px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; }
-.composer-submit:not(:disabled):hover { background: #344e68; }
+.composer-submit { display: flex; gap: 12px; align-items: center; border: 1px solid var(--silver); background: var(--selected); color: var(--text); padding: 8px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; }
+.composer-submit:not(:disabled):hover { background: var(--selected-hover); }
 .local-intention { border: 1px solid var(--line); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; gap: 14px; }
 .intention-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 10px; letter-spacing: .1em; color: var(--muted); }
 .intention-text { line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }

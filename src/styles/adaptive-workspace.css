@@ -1,0 +1,43 @@
+/* Silver foundation; spectral accents describe interaction, not epistemic truth. */
+.app-header { position: relative; }
+.app-header::after { content: ''; position: absolute; bottom: 0; left: 24px; width: 128px; height: 2px; background: var(--spectral); opacity: .85; pointer-events: none; }
+.wordmark span { color: var(--silver); }
+.wordmark b { color: var(--silver); }
+@supports (background-clip: text) { .wordmark span { background: var(--silver-gradient); background-clip: text; color: transparent; } .wordmark b { color: inherit; } }
+.composer-submit:not(:disabled) { border: 1px solid transparent; background: linear-gradient(var(--selected), var(--selected)) padding-box, var(--spectral) border-box; }
+.composer-submit:not(:disabled):hover { background: linear-gradient(var(--selected-hover), var(--selected-hover)) padding-box, var(--spectral) border-box; }
+.workspace-layout-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+.adaptive-grid { grid-template-columns: var(--workspace-tracks); gap: 0; }
+.adaptive-grid .surface { min-width: 0; }
+.surface-header h2 { min-width: 0; overflow-wrap: anywhere; }
+.surface-actions { display: flex; margin-left: auto; gap: 3px; flex-shrink: 0; }
+.surface-action { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 5px; color: var(--muted); background: transparent; padding: 4px; }
+.surface-action svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.surface-action:hover, .surface-action[aria-pressed=true] { border-color: var(--line); background: var(--selected); color: var(--text); }
+.surface[data-focused=true] { border: 1px solid transparent; background: linear-gradient(var(--panel), var(--panel)) padding-box, var(--spectral) border-box; }
+.surface-content[hidden] { display: none !important; }
+.surface[data-collapsed=true] .surface-header { flex-direction: column; border-bottom: 0; padding: 12px 6px; gap: 12px; }
+.surface[data-collapsed=true] .surface-header h2 { writing-mode: vertical-rl; text-orientation: mixed; white-space: nowrap; }
+.surface[data-collapsed=true] .surface-actions { margin: 0; order: -1; }
+.workspace-divider { display: flex; align-items: center; justify-content: center; cursor: col-resize; touch-action: none; outline-offset: -2px; min-width: 0; }
+.workspace-divider span { height: 35px; width: 3px; border-radius: 4px; background: var(--line); transition: height 120ms ease; pointer-events: none; }
+.workspace-divider:not([aria-disabled=true]):hover span, .workspace-divider:focus-visible span, .is-resizing .workspace-divider:not([aria-disabled=true]) span { height: 56px; background: var(--spectral); }
+.workspace-divider[aria-disabled=true] { cursor: default; }
+.workspace-divider[aria-disabled=true] span { opacity: .2; }
+.is-resizing { cursor: col-resize; user-select: none; }
+@media (max-width: 1080px) {
+  .adaptive-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .adaptive-grid .response-surface { grid-column: 1 / -1; grid-row: 1; }
+  .adaptive-grid .workspace-divider { display: none; }
+  .adaptive-grid .surface[data-focused=true] { grid-column: 1 / -1; grid-row: 1; }
+  .adaptive-grid:has(.surface[data-focused=true]) .surface:not([data-focused=true]) { grid-row: auto; grid-column: auto; }
+  .surface[data-collapsed=true] .surface-header { flex-direction: row; padding: 10px 14px; }
+  .surface[data-collapsed=true] .surface-header h2 { writing-mode: horizontal-tb; white-space: normal; }
+  .surface[data-collapsed=true] .surface-actions { margin-left: auto; order: 0; }
+}
+@media (max-width: 520px) {
+  .adaptive-grid { grid-template-columns: minmax(0, 1fr); }
+  .adaptive-grid .surface { grid-column: 1 / -1 !important; }
+  .adaptive-grid .surface-header { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .workspace-divider span { transition: none; } }
