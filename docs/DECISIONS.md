@@ -6,3 +6,6 @@
 - No alterar un diseño aprobado sin presentar previamente una propuesta.
 - No presentar simulaciones, operaciones inexistentes o estados no respaldados como ejecución real.
 - v0.2: contenido experimental opt-in, estilo aditivo sobre los tokens existentes; sin rediseño de distribución, branding ni simulación de ejecución en vivo. Caso de ejemplo ficticio con estados inspeccionables por separado.
+
+- v0.3: SILVANA LAYERS incorpora v0.89.1 External Intelligence Benchmark a petición del usuario; total 123 builds. Se amplía v0.20 para recoger respuestas externas.
+- v0.3: investigaciones en memoria de sesión, biblioteca desplegable con tarjetas, sin cambiar distribución ni tokens. La selección local de cada inspector se reinicia al cambiar de investigación; sincronización v0.5, persistencia durable v0.19.

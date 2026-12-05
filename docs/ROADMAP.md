@@ -1,6 +1,6 @@
 # SILVANA LAYERS — Roadmap de builds
 
-Inventario de seguimiento de las 122 builds aprobadas. La referencia maestra es el documento SILVANA — Roadmap de desarrollo; este índice no reemplaza su especificación. SILVANA es el producto final; LAYERS es el entorno experimental.
+Inventario de seguimiento de las 123 builds: 122 originales más v0.89.1 (ampliación solicitada en v0.3). La referencia maestra es el documento SILVANA — Roadmap de desarrollo; este índice no reemplaza su especificación. SILVANA es el producto final; LAYERS es el entorno experimental.
 
 G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stable 1.0. G3: v1.30, evaluación adaptativa para Stable 2.0. Las versiones estables requieren superar sus compuertas.
 
@@ -8,7 +8,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 
 - v0.1 — Application Shell · Paquete preparado; validación local pendiente
 - v0.2 — Three Surfaces · Paquete preparado; validación local pendiente
-- v0.3 — Investigation Workspace · Pendiente
+- v0.3 — Investigation Workspace · Paquete preparado; validación local pendiente
 - v0.4 — Adaptive Workspace · Pendiente
 - v0.5 — Shared Selection · Pendiente
 
@@ -31,7 +31,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 - v0.17 — Task Scheduler · Pendiente
 - v0.18 — Live Event Engine · Pendiente
 - v0.19 — Persistence Foundation · Pendiente
-- v0.20 — Experimental Foundation · Pendiente
+- v0.20 — Experimental Foundation · Incluye captura de respuestas externas con metadatos para el futuro comparador · Pendiente
 
 ## 4. Corte vertical G1
 
@@ -125,6 +125,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 - v0.87 — Security & Reliability · Pendiente
 - v0.88 — Performance Optimization · Pendiente
 - v0.89 — UX Evaluation · Pendiente
+- v0.89.1 — External Intelligence Benchmark · Pendiente
 - v0.90 — Experimental Gate G2 · Pendiente
 - v1.0 — Stable 1.0 · Pendiente
 
@@ -167,3 +168,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 - v1.29 — Flowfeel Refinement · Pendiente
 - v1.30 — Experimental Gate G3 · Pendiente
 - v2.0 — Stable 2.0 · Pendiente
+
+## Ampliación: External Intelligence Benchmark (v0.89.1)
+
+Comparar respuestas observables de SILVANA LAYERS y productos de IA externos mediante una misma petición, con importación de texto/archivos y conectores autorizados cuando existan. Atomizar respuestas, alinear afirmaciones, mostrar coincidencias, omisiones, contradicciones y aportaciones exclusivas, verificar evidencias, comparar cobertura, exactitud, profundidad, novedad, coherencia, utilidad, representación e incertidumbre. Evaluación ciega con rúbricas, verificación independiente y revisión humana. Registrar producto, modelo/modo si se conoce, fecha, prompt, contexto, herramientas, fuentes y tiempo/costo observables; marcar datos desconocidos. Separar comparación de productos completos de pruebas controladas de APIs con presupuesto equivalente (B). No inferir trazas internas ni presentar costo desconocido como cero. Importación externa se inicia en v0.20; análisis completo en v0.89.1 antes de G2. Criterio de salida: comparación reproducible de una misma petición con al menos dos respuestas externas importadas, alineación de afirmaciones rastreable y evaluación ciega con resultados exportables y límites explícitos.

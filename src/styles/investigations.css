@@ -1,0 +1,13 @@
+/* Additive controls only. The three-surface layout and visual tokens are unchanged. */
+.investigation-heading-title { min-width: 0; }
+.investigation-heading-title h1 { overflow-wrap: anywhere; }
+.investigation-library { display: flex; align-items: stretch; gap: 10px; padding: 10px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.investigation-new { display: flex; flex: 0 0 116px; align-items: center; justify-content: center; flex-direction: column; gap: 8px; min-height: 88px; text-align: center; border-style: dashed; }
+.investigation-new svg { width: 24px; height: 24px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
+.investigation-cards { display: flex; align-items: stretch; gap: 8px; overflow-x: auto; min-width: 0; padding: 4px; }
+.investigation-card { flex: 0 0 180px; display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel-alt); color: var(--text); overflow-wrap: anywhere; }
+.investigation-card strong { font-size: 12px; font-weight: 600; }
+.investigation-card-id, .investigation-card-meta { font-size: 10px; color: var(--muted); }
+.investigation-card[aria-pressed=true] { border-color: var(--accent); background: #263a50; }
+.investigation-card[aria-pressed=true] .investigation-card-meta { color: var(--text); }
+@media (max-width: 520px) { .investigation-library { flex-direction: column; } .investigation-new { flex: 0 0 auto; min-height: 55px; flex-direction: row; } }

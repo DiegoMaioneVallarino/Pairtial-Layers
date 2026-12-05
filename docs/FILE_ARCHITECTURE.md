@@ -25,3 +25,9 @@ README.md
 - `src/features/reasoning/ReasoningExample.tsx`: grafo e inspector local.
 - `src/features/live-research/OperationExample.tsx`: operaciones e inspector local.
 - `src/styles/three-surfaces.css`: estilos aditivos.
+
+## v0.3 — nuevos archivos
+- `src/features/investigations/investigation.model.ts`: entidad, acciones y reducer puro.
+- `src/features/investigations/InvestigationLibrary.tsx`: creación y apertura mediante tarjetas.
+- `src/styles/investigations.css`: estilos aditivos de biblioteca.
+- `tests/workspace.test.cjs`: pruebas del reducer compilado con TypeScript.

@@ -5,6 +5,7 @@ import './styles/tokens.css'
 import './styles/global.css'
 import './styles/layout.css'
 import './styles/three-surfaces.css'
+import './styles/investigations.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('No se encontró el elemento root')

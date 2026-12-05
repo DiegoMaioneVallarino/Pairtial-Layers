@@ -1,21 +1,24 @@
-# SILVANA LAYERS v0.2 — Three Surfaces
+# SILVANA LAYERS v0.3 — Investigation Workspace
 
-Entorno experimental de SILVANA. Paquete acumulativo sobre la base React + TypeScript + Vite.
-
-Extraer en la raíz del proyecto junto a package.json. Conservar package.json y tsconfig existentes; hacer copia de seguridad antes de reemplazar archivos.
+Entorno experimental de SILVANA. Actualización acumulativa para React + TypeScript + Vite. Extraer en la raíz junto a package.json, preservando package.json y tsconfig. No añade dependencias ni llama a APIs.
 
 ```cmd
 npm install && npm run build && npm run dev
 ```
 
-Sin dependencias adicionales ni llamadas a APIs. Mantiene la distribución y la entrada de intenciones de v0.1. El botón Cargar caso de prueba abre un escenario sintético fijo; salir conserva la intención previa. Enviar una intención nueva cierra el ejemplo. Las selecciones de los tres paneles son locales e independientes.
+## Probar
+1. Introducir una intención en INV-1. Escribir un segundo texto sin enviarlo.
+2. Abrir Investigaciones y crear INV-2. Cargar su caso simulado.
+3. Volver a INV-1: se recuperan su intención y su borrador, no el ejemplo de INV-2.
+4. Volver a INV-2 y enviar una intención: se cierra el caso simulado sin afectar INV-1.
+5. Quitar la intención activa y volver a INV-1. Comprobar que sigue intacta.
+6. Revisar teclado y responsive. Recargar: la sesión se reinicia deliberadamente.
 
-## Pruebas manuales
-- Verificar la compilación y cargar el caso de prueba.
-- Recorrer Intención, Maqueta, Semántica, Argumento, Redacción y Final.
-- Seleccionar los cinco nodos y las cinco operaciones, comprobar los detalles.
-- Verificar que el ejemplo está marcado como simulado y no hay ejecución ni costos reales.
-- Salir del caso, comprobar que la entrada local sigue funcionando.
-- Comprobar teclado y distribución responsive.
+Los inspectores locales se reinician al cambiar de investigación; selección cruzada v0.5, persistencia durable v0.19, APIs v0.15. La biblioteca es desplegable y no modifica la distribución de las superficies.
 
-Siguiente: v0.3 Investigation Workspace. La selección cruzada se implementará en v0.5.
+## Prueba del dominio (opcional, desde CMD)
+```cmd
+npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
+```
+
+Roadmap: 123 builds; se añade v0.89.1 External Intelligence Benchmark antes de G2. v0.20 recopilará respuestas externas. Siguiente v0.4 Adaptive Workspace.

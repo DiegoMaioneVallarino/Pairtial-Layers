@@ -18,3 +18,11 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Entrega 2 de 122. Validación local de Vite pendiente.
 
 - Comprobación de sintaxis TS/TSX (12 archivos) y referencias del caso sintético: superada. No equivale a una compilación completa de Vite.
+
+## v0.3 — Investigation Workspace
+- Entidad con ID, título, intención, borrador y modo de ejemplo; creación y apertura en memoria, sin datos durables.
+- Las tres superficies reciben la misma entidad activa. Los casos ficticios siguen etiquetados y no simulan ejecución.
+- Biblioteca desplegable con tarjetas; conserva estilos, distribución y comportamiento previo.
+- Roadmap ampliado a 123 builds mediante v0.89.1; captura de respuestas externas prevista en v0.20.
+- Entrega 3 de 123; siguiente v0.4 Adaptive Workspace.
+- TypeScript: compilación estricta del modelo y pruebas del reducer superadas; sintaxis de 14 archivos TS/TSX e imports relativos comprobados. Compilación Vite completa y navegador pendientes (base y dependencias no disponibles).
