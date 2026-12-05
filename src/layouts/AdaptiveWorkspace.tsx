@@ -1,5 +1,7 @@
 import { createContext, useContext, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent, ReactNode } from 'react'
+import { SelectionProvider } from '../interaction/SelectionCoordinator'
+import SelectionStatus from '../interaction/SelectionStatus'
 import { focusPanel, gridTracks, initialLayout, isCollapsed, panelIds, resizePair, togglePanel } from './adaptive.model'
 import type { AdaptiveLayout, PanelId } from './adaptive.model'
 
@@ -13,7 +15,7 @@ export function usePanelControls(id: string): PanelControls | null {
   return { collapsed: isCollapsed(context.state, panel), focused: context.state.focus === panel, toggle: () => context.toggle(panel), focus: () => context.focus(panel) }
 }
 interface Drag { pointerId: number; x: number; leftPx: number; rightPx: number; state: AdaptiveLayout }
-export default function AdaptiveWorkspace({ live, response, reasoning, investigationId }: { live: ReactNode; response: ReactNode; reasoning: ReactNode; investigationId: string }) {
+export default function AdaptiveWorkspace({ live, response, reasoning, investigationId, example }: { live: ReactNode; response: ReactNode; reasoning: ReactNode; investigationId: string; example: boolean }) {
   const [state, setState] = useState(initialLayout)
   const [dragging, setDragging] = useState(false)
   const drag = useRef<Drag | null>(null)
@@ -58,8 +60,11 @@ export default function AdaptiveWorkspace({ live, response, reasoning, investiga
   }
   return <LayoutContext.Provider value={{ state, toggle: id => setState(s => togglePanel(s, id)), focus: id => setState(s => focusPanel(s, id)) }}>
     <div className="workspace-layout-bar"><span>Distribución adaptable</span><button type="button" className="text-button" onClick={() => setState(initialLayout())}>Restablecer vista</button></div>
+    <SelectionProvider key={`${investigationId}:${example}`} >
+    {example && <SelectionStatus />}
     <div ref={grid} className={`surfaces-grid adaptive-grid${dragging ? ' is-resizing' : ''}`} style={{ '--workspace-tracks': gridTracks(state) } as CSSProperties} key={investigationId}>
       {live}{separator('live', 'response')}{response}{separator('response', 'reasoning')}{reasoning}
     </div>
+    </SelectionProvider>
   </LayoutContext.Provider>
 }

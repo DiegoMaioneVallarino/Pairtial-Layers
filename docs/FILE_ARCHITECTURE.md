@@ -37,3 +37,10 @@ README.md
 - `src/layouts/AdaptiveWorkspace.tsx`: distribución, separadores de puntero y teclado, contexto de paneles.
 - `src/styles/adaptive-workspace.css`: comportamiento responsive y acentos policromáticos.
 - `tests/adaptive.test.cjs`: pruebas de contracción, enfoque, restauración y tamaño.
+
+## v0.5 — nuevos archivos
+- `src/interaction/selection.model.ts`: referencias explícitas, proyección por superficie y vecindad acotada.
+- `src/interaction/SelectionCoordinator.tsx`: contexto React, selección y limpieza.
+- `src/interaction/SelectionStatus.tsx`: resumen accesible y referencias vinculadas.
+- `src/styles/shared-selection.css`: estados primario y relacionado, indicadores espectrales.
+- `tests/selection.test.cjs`: contratos de referencias y selección.

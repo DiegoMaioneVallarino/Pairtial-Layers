@@ -21,7 +21,7 @@ export default function InvestigationLayout() {
     <div id="investigation-library-region" hidden={!libraryOpen}>
       <InvestigationLibrary workspace={workspace} onOpen={id => dispatch({ type: 'open', id })} onCreate={() => dispatch({ type: 'create' })} />
     </div>
-    <AdaptiveWorkspace investigationId={id}
+    <AdaptiveWorkspace investigationId={id} example={example}
       live={<LiveResearchSurface investigation={investigation} />}
       response={<ResponseSurface investigation={investigation} onClear={() => dispatch({ type: 'clear', id })} />}
       reasoning={<ReasoningSurface investigation={investigation} />}

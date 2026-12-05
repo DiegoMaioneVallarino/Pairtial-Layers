@@ -12,3 +12,4 @@
 
 - v0.4: usuario confirma SILVANA LAYERS y aprueba identidad gris plateado, grises oscuros, acentos naranja/morado/azul. Valores hexadecimales y uso de gradientes son primera interpretación visual, sujetos a refinamiento. No se cambia la organización de las tres superficies.
 - v0.4: redimensionamiento, contracción, enfoque y restablecimiento son estado de presentación en memoria, no acciones del runtime.
+- v0.5: se conserva SILVANA LAYERS mientras se decide entre este nombre y Pairtial Layers. No se cambia el branding de v0.4. Selección de lectura no implica prioridad, bloqueo, inferencia ni verificación. Se limita a referencias directas y un salto de vecindad en el grafo.

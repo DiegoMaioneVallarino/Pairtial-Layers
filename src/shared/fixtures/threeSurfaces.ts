@@ -11,7 +11,7 @@ export const stages = [
 export const operations = [
   { id: 'OP1', name: 'Interpretar petición', operator: 'Understand', status: 'Completada', description: 'Ejemplo de extracción de O1, O2 y O3.', refs: ['O1','O2','O3'] },
   { id: 'OP2', name: 'Atomizar supuestos', operator: 'Atomize', status: 'Completada', description: 'Representa los supuestos P1 y P2 como unidades independientes.', refs: ['P1','P2'] },
-  { id: 'OP3', name: 'Comparar diseños', operator: 'Compare', status: 'Completada', description: 'Contrasta el número de llamadas bajo los supuestos ficticios.', refs: ['P1','P2','C1'] },
+  { id: 'OP3', name: 'Comparar diseños', operator: 'Compare', status: 'Completada', description: 'Contrasta el número de llamadas bajo los supuestos ficticios.', refs: ['P1','P2','I1','C1'] },
   { id: 'OP4', name: 'Comprobar costo y calidad', operator: 'Verify', status: 'Pendiente', description: 'Necesitaría mediciones reales; el ejemplo no las proporciona.', refs: ['U1'] },
   { id: 'OP5', name: 'Componer borrador', operator: 'Compose', status: 'Pendiente', description: 'El borrador ilustrativo no equivale a una publicación verificada.', refs: ['C1','U1'] },
 ] as const

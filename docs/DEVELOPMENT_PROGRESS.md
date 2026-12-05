@@ -33,3 +33,12 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - En ventanas estrechas se reorganizan los paneles y se ocultan separadores. La distribución es común y temporal; no persiste al recargar.
 - Pruebas de los modelos adaptativo y de investigaciones superadas mediante TypeScript estricto; 16 archivos TS/TSX sin errores de sintaxis. Build Vite completa y prueba visual en navegador pendientes por ausencia de React y del proyecto base en el entorno.
 - Entrega 4 de 123; siguiente v0.5 Shared Selection.
+
+## v0.5 — Shared Selection
+- Coordinador de selección compartida, separado del estado cognitivo. Selección por identificadores explícitos desde frases del mensaje final, tarjetas de las seis etapas, nodos y operaciones.
+- Selección primaria con acento policromático; referencias relacionadas con contorno discontinuo. El grafo revela una vecindad de un salto; respuesta y operaciones usan coincidencias directas, sin inventar relaciones.
+- Indicadores en etapas del mensaje y encabezados de paneles, incluso contraídos. Cambiar etapa, redimensionar, contraer o enfocar no elimina la selección. Limpiar o volver a pulsar el mismo objeto la borra. Cambiar investigación o salir del caso reinicia la selección (no modifica conocimiento ni distribución).
+- Se conserva branding de v0.4; posible cambio de nombre a Pairtial Layers pendiente de decisión. No hay APIs ni verificación real.
+- Entrega 5 de 123; siguiente v0.6 Interaction Foundation.
+
+- Validación de esta entrega: compilación estricta y pruebas de los tres modelos superadas; 19 archivos TS/TSX sin errores de sintaxis ni imports relativos faltantes. Compilación Vite y comprobación visual en navegador pendientes.
