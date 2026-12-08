@@ -1,23 +1,22 @@
-# SILVANA LAYERS v0.9 — Confront
+# SILVANA LAYERS v0.10 — Stretch
 
-Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin nuevas dependencias, sin APIs. Estética plateada y distribución anterior sin cambios.
+Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias adicionales ni APIs. Se mantienen nombre provisional, branding plateado y distribución previa.
 
 ```cmd
 npm install && npm run build && npm run dev
 ```
 
 ## Probar
-1. Carga el caso simulado, selecciona P1 y abre **Enfrentar · comparador**. Arrastra la representación de la selección a A o usa Acoplar A. El objeto original permanece intacto.
-2. Selecciona P2 en el grafo. La primera ranura se conserva al cambiar la selección. Acopla P2 a B. También puedes usar piezas desprendidas de la investigación activa. No es necesario desprenderlas primero.
-3. Previsualiza y confirma. Comprueba referencias compartidas y exclusivas, detalles alineados, relaciones explícitas y la diferencia de 2 llamadas bajo los supuestos del caso. Costo, latencia y calidad siguen desconocidos.
-4. Compara C1 y U1: aparece un límite, no una premisa. Compara C1 del grafo y el fragmento final relacionado: compartir C1 no demuestra equivalencia. No hay clasificación automática de contradicciones o equivalencias.
-5. Intercambia A/B, retira una ranura, cancela preview, limpia la pareja. Soltar fuera o antes de 12 px y Escape cancelan el arrastre. La misma identidad no puede ocupar las dos ranuras. Cerrar y reabrir conserva la comparación durante la investigación activa; cambiar de investigación o salir del ejemplo la reinicia.
-6. Localizar vuelve a seleccionar el original; Penetrar abre la profundidad de la pieza. Retirar una pieza del espacio de extracción no altera las referencias que ya fueron acopladas.
-7. Alternativas de teclado: usa Acoplar A/B y los botones de preview y confirmación. No hay cambios en el grafo, ni llamadas de API, ni puntuaciones de calidad. El comparador de productos externos se mantiene en v0.89.1.
-8. Repite las pruebas de v0.8 (extracción, aislamiento, retorno al original) y v0.7 (profundidad) para comprobar la composición de verbos.
+1. Carga el caso simulado. Selecciona U1, OP4 o un fragmento de respuesta con referencia explícita a U1. Abre Tensar. C1 por sí sola no permite tensar. La incógnita objetivo es U1 incluso si el objeto seleccionado contiene varias referencias.
+2. Arrastra el control: umbral de 12 px; a 120 px alcanza 100. La distancia radial determina intensidad, no el ángulo. Los anillos y pasos reaccionan al desplazamiento. Soltar por debajo del umbral, cancelar o Escape restaura la intensidad anterior al gesto. Soltar después del umbral prepara preview.
+3. Alternativa: deslizador (teclado incluido) y botón Previsualizar esfuerzo. 0–29 ligera (2 pasos), 30–64 contraste (4), 65–100 profunda (6). Cero es el nivel mínimo de exploración, no la ausencia de una solicitud. Los pasos son una plantilla experimental, no operaciones activas.
+4. Cancela la preview: la solicitud registrada no cambia. Confirma: se registra un comando local con intensidad, banda, referencia U1 y pasos. Ninguna prioridad o conclusión cambia; costo y latencia futuros son desconocidos; 0 llamadas ejecutadas.
+5. Registra otra intensidad y restaura la solicitud anterior. Limpiar retira el registro y su predecesor. La solicitud se conserva al cambiar selección o cerrar/reabrir Tensar; cambiar investigación o salir del ejemplo reinicia el estado. No hay almacenamiento durable.
+6. En el laboratorio general el verbo Tensar abre este control; el ensayo genérico no registra intensidad. Repite v0.7–v0.9 para comprobar las demás mecánicas.
 
 ## Pruebas del modelo (CMD)
 ```cmd
+npx tsc src/interaction/flowfeel/stretch.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .stretch-test && node tests/stretch.test.cjs && rmdir /s /q .stretch-test
 npx tsc src/interaction/flowfeel/confront.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .confront-test && node tests/confront.test.cjs && rmdir /s /q .confront-test
 npx tsc src/interaction/flowfeel/detach.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .detach-test && node tests/detach.test.cjs && rmdir /s /q .detach-test
 npx tsc src/interaction/flowfeel/penetration.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .penetration-test && node tests/penetration.test.cjs && rmdir /s /q .penetration-test
@@ -27,4 +26,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.10 Stretch.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.11 Pin.

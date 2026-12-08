@@ -68,3 +68,9 @@ README.md
 - `src/interaction/flowfeel/ConfrontWorkspace.tsx`: acoplamiento A/B, arrastre, preview/commit, comparación alineada y navegación al origen.
 - `src/styles/confront.css`: estilos aditivos de ranuras, candidatos y comparación.
 - `tests/confront.test.cjs`: 870 parejas, contratos, límites e aislamiento.
+
+## v0.10 — nuevos archivos
+- `src/interaction/flowfeel/stretch.model.ts`: intensidad, plan determinista, contrato y registro reversible.
+- `src/interaction/flowfeel/StretchWorkspace.tsx`: control radial, entrada alternativa, preview y registro.
+- `src/styles/stretch.css`: estilos aditivos con tokens existentes.
+- `tests/stretch.test.cjs`: intensidad, elegibilidad, validación, aislamiento y restauración.

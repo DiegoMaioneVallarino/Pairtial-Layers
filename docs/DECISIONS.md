@@ -17,3 +17,5 @@
 - v0.8: colección de referencias local por investigación; se conserva el origen completo de cada pieza, no se fusionan automáticamente selecciones distintas. Se usa una tarjeta de arrastre en el laboratorio existente; no se redefine la distribución ni el branding.
 
 - v0.9: se conserva el nombre provisional y branding existente. El comparador estructural local no sustituye el análisis semántico futuro. Ranuras A/B independientes de la selección primaria y temporales por sesión activa; no se modifica el grafo.
+
+- v0.10: se mantienen nombre provisional y branding. Los umbrales, bandas y pasos son parámetros experimentales de interfaz, no políticas del runtime. No se calculan costos ni tiempos inventados. Registrar no modifica prioridades ni conocimiento. Historial local de un nivel; Retomar completo queda para v0.12.

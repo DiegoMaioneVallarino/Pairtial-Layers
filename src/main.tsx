@@ -12,6 +12,7 @@ import './styles/flowfeel-lab.css'
 import './styles/penetration.css'
 import './styles/detach.css'
 import './styles/confront.css'
+import './styles/stretch.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('No se encontró el elemento root')

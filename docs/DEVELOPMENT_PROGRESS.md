@@ -70,3 +70,9 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Preview y commit de CognitiveInteraction con dos referencias validadas, sin costo. Comparación estructural determinista: referencias compartidas/exclusivas, detalles alineados, relaciones directas explícitas entre referencias exclusivas, diferencia numérica del caso P1/P2, límites. No infiere equivalencia, contradicción ni calidad. Localizar y Penetrar operan sobre la identidad original; retirar o intercambiar ranuras no modifica el conocimiento.
 - Sin dependencias nuevas, se conserva branding y distribución. Entrega 9 de 123; siguiente v0.10 Stretch.
 - Validación: siete modelos compilados en TypeScript estricto y pruebas superadas; 870 parejas ordenadas de 30 objetivos. Sintaxis e imports relativos revisados. Build Vite y prueba visual pendientes por ausencia de React y del proyecto base.
+
+## v0.10 — Stretch
+- Control de intensidad radial 0–100, umbral 12 px y saturación 120 px, anillos y pasos propuestos. Alternativa con deslizador y teclado. Tres bandas locales de esfuerzo; no equivalen a certeza, progreso, costo ni prioridad real. Solo referencias explícitas a U1.
+- Preview y confirmación del comando tipado StretchCommand; plantilla determinista de 2/4/6 pasos. Revalidación de identidad, investigación, intensidad y plan. Solicitud local y restauración de un nivel anterior. Cancelar preview no altera el registro; cambiar investigación o salir del ejemplo reinicia el estado.
+- Sin APIs, scheduler ni nuevas dependencias. Estética y superficies conservadas. Entrega 10 de 123; siguiente v0.11 Pin.
+- Validación: ocho modelos compilados en modo estricto y pruebas superadas; 505 combinaciones intensidad/entrada, 10 de 30 objetivos elegibles. 29 TS/TSX sin errores de sintaxis o imports relativos detectados. Build Vite y prueba visual pendientes por ausencia del proyecto base y dependencias React.

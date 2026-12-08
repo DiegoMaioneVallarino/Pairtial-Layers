@@ -18,3 +18,6 @@ Pruebas de extracción: todos los objetivos elegibles, referencias múltiples, o
 
 ### v0.9
 Probar todos los pares ordenados, mismo origen rechazado, coincidencias/exclusivas, vínculos directos C1/U1, P1/P2, invalidación del preview por cambio de pareja, validación de investigación, selección y colección. Prueba manual: arrastre dentro/fuera, Escape, teclado, cambio de selección entre acoplamientos, comparación, retorno a originales, intercambio y reinicio de investigación. No confundir coincidencia con equivalencia ni diferencia de referencias con contradicción.
+
+### v0.10
+Compilar `stretch.model.ts` en modo estricto y ejecutar `tests/stretch.test.cjs`. Verificar 101 intensidades por cinco fuentes de entrada, bandas monotónicas, referencias canónicas, 30 objetivos, rechazo de planes alterados, aislamiento y restauración. En navegador: arrastre, cancelación, Escape, slider/teclado, confirmación, cambio de selección y reinicio por investigación. Regresión de siete modelos anteriores.

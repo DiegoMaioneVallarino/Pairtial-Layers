@@ -1,0 +1,15 @@
+.stretch-workspace {border:1px solid var(--line);border-radius:var(--radius);background:var(--panel-alt);min-width:0}
+.stretch-body,.stretch-trial {display:grid;gap:12px;padding:12px}
+.stretch-grid {display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,1.5fr);gap:14px}
+.stretch-visual {display:grid;align-content:center;justify-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0}
+.stretch-visual svg {width:min(100%,260px);overflow:visible}
+.stretch-handle {touch-action:none;user-select:none;background:var(--panel-alt);color:var(--text);border:1px solid transparent;background-image:linear-gradient(var(--panel-alt),var(--panel-alt)),var(--spectral);background-origin:border-box;background-clip:padding-box,border-box;border-radius:8px;padding:10px;cursor:grab}
+.stretch-handle:active {cursor:grabbing}
+.stretch-controls,.stretch-record {display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.stretch-controls small,.stretch-record span {color:var(--muted);font-size:.8rem}
+.stretch-controls input {width:100%;accent-color:var(--spectral-purple)}
+.stretch-controls input:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.stretch-bands {display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}
+.stretch-controls ol {margin:0;padding-left:22px;display:grid;gap:4px;font-size:.85rem}
+.stretch-record {border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--panel)}
+@media(max-width:680px){.stretch-grid{grid-template-columns:1fr}}

@@ -12,3 +12,6 @@ Gesto: arrastrar la representación de una selección de respuesta o razonamient
 
 ### v0.9 Enfrentar
 Intención: comparar dos objetos sin modificar sus originales. Gesto: arrastrar una representación a cada ranura, con respuesta espectral al entrar; botón/teclado equivalentes. Acoplar solo prepara una pareja, confirmar ejecuta comparación local determinista. Selección global sigue siendo singular; ranuras independientes preservan el primer objeto al buscar el segundo. Preview, cancelación, intercambio, retirada y retorno al original son reversibles. Las coincidencias de referencias no prueban equivalencia; las exclusivas no prueban contradicción. El análisis semántico real queda para los operadores y benchmarks posteriores.
+
+### v0.10 Tensar
+Tensar convierte distancia de arrastre en esfuerzo solicitado. Umbral 12 px, máximo 120 px, tres bandas 0–29 / 30–64 / 65–100. La escala no mide certeza ni avance. El caso permite actuar solo sobre U1 o sus referencias explícitas. Explorar y previsualizar no ejecutan; registrar crea una solicitud local reversible. El plan de 2, 4 o 6 pasos es una plantilla, no una promesa de ejecución, costo ni calidad. La alternativa de deslizador y botones tiene el mismo efecto. El registro se reinicia al cambiar de investigación o abandonar el caso.
