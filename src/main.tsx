@@ -17,6 +17,7 @@ import './styles/pin.css'
 import './styles/resume.css'
 import './styles/local-runtime.css'
 import './styles/provider-bridge.css'
+import './styles/task-scheduler.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('No se encontró el elemento root')

@@ -28,7 +28,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 - v0.14 — Local Runtime · Paquete preparado; validación local pendiente
 - v0.15 — Provider Bridge · Paquete preparado; validación local pendiente
 - v0.16 — Operator Registry · Paquete preparado; validación local pendiente
-- v0.17 — Task Scheduler · Pendiente
+- v0.17 — Task Scheduler · Paquete preparado; validación local pendiente
 - v0.18 — Live Event Engine · Pendiente
 - v0.19 — Persistence Foundation · Pendiente
 - v0.20 — Experimental Foundation · Incluye captura de respuestas externas con metadatos para el futuro comparador · Pendiente

@@ -106,3 +106,10 @@ README.md
 
 ### v0.16
 `src/core/operators/registry.ts` (catálogo, registro y despacho local), `diagnosticOperators.ts` (handlers existentes extraídos), `providerTrial.ts` (preparación y ejecución confirmada de ensayos); `src/features/live-research/OperatorRegistryPanel.tsx` (inspector). `tests/operators.test.cjs`, `docs/OPERATOR_REGISTRY.md`.
+
+### v0.17
+- `src/core/runtime/taskScheduler.ts`: coordinador asíncrono independiente de React, plan DAG local y vistas de ejecución.
+- `src/features/live-research/TaskSchedulerPanel.tsx`: inspector desplegable del plan, controles y registro.
+- `src/styles/task-scheduler.css`: estilos del panel, con tokens existentes.
+- `tests/scheduler.test.cjs`: pruebas deterministas con promesas controladas.
+- `docs/TASK_SCHEDULER.md`: contrato y límites.

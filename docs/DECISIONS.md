@@ -33,3 +33,8 @@
 
 ## v0.16
 - Contratos v1; catálogo cerrado de IDs de Core Contracts con registro extensible por handler compatible. Challenge como primer ensayo textual, separado del runtime síncrono, y petición directa conservada. No convertir texto generado en evidencia ni unidades verificadas. Las categorías de salida planificadas son provisionales. Reutilizar paneles existentes; no modificar distribución ni branding.
+
+## v0.17
+- Concurrencia experimental de 1–4 tareas, por defecto 2; ejecución asíncrona en proceso, no hilos de CPU. Se conserva la plaza de una tarea cancelada hasta que su handler termine; no se aceptan sus resultados tardíos.
+- Pausar impide nuevos despachos, no interrumpe tareas activas. Retry es manual y solo para fallos. El grafo de diagnóstico es fijo; la clase admite otros planes locales válidos, sujetos a las restricciones de los handlers. No se admite todavía ejecutar operadores con proveedores desde el scheduler, ni se introduce presupuesto de pago implícito.
+- Los estados ready/bloqueado son derivados, no nuevos estados del contrato Execution. Los eventos conservan la secuencia por ejecución local, sin afirmar causalidad semántica entre tareas paralelas.

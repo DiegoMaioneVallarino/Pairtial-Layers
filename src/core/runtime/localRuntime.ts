@@ -44,19 +44,26 @@ function append(run: LocalRun, entity: Entity, clock: Clock): LocalRun {
   if(run.snapshot.entities.some(e=>refKey(e)===refKey(entity))) throw new Error('Identidad duplicada')
   return record({...run,snapshot:{...run.snapshot,entities:[...run.snapshot.entities,entity]}},{type:'entity.recorded',ref:ref(entity.kind,entity.id)},clock)
 }
+export type LocalPlanStep = Pick<Operation,'id'|'operator'|'title'|'inputRefs'|'dependsOn'> & { readonly parameters?: Operation['parameters'] }
 export function createLocalRun(investigationId: string, text: string, runId: string, clock: Clock=now): LocalRun {
+  return createPlannedLocalRun(investigationId,text,runId,plan,clock)
+}
+export function createPlannedLocalRun(investigationId: string, text: string, runId: string, steps: readonly LocalPlanStep[], clock: Clock=now): LocalRun {
+  if (!steps.length) throw new Error('Plan vacío')
   if(!investigationId.trim()||!runId.trim()||!normalizeIntent(text)) throw new Error('Investigación, ejecución e intención requeridas')
   const scope: Scope={investigationId,revision:0,origin:'runtime'}
   const intent: Intent={kind:'intent',id:'input',scope,text,obligationRefs:[]}
-  const ops: Operation[]=plan.map(p=>({...p,kind:'operation',scope,outputRefs:[],branchRef:ref('branch','main'),parameters:null}))
+  const ops: Operation[]=steps.map(p=>({...p,kind:'operation',scope,outputRefs:[],branchRef:ref('branch','main'),parameters:p.parameters??null}))
   const entities: Entity[]=[{kind:'branch',id:'main',scope,label:'Diagnóstico local',parentRef:null},intent,...ops,...ops.map(op=>pending(op,1))]
   let run: LocalRun={id:runId,snapshot:{schemaVersion:1,scope,entities:[],budget:null},events:[]}
   for(const e of entities) run=append(run,e,clock)
   return assertValid(run)
 }
-export function readyOperation(run: LocalRun): Operation | undefined {
-  return operationsOf(run).find(op=>latestAttempt(run,op.id)?.state==='pending' && op.dependsOn.every(dep=>latestAttempt(run,dep.id)?.state==='verified'))
+export function readyOperations(run: LocalRun): Operation[] {
+  return operationsOf(run).filter(op=>latestAttempt(run,op.id)?.state==='pending' && op.dependsOn.every(dep=>latestAttempt(run,dep.id)?.state==='verified'))
 }
+export function readyOperation(run: LocalRun): Operation | undefined { return readyOperations(run)[0] }
+
 export function runStatus(run: LocalRun): 'ready'|'completed'|'blocked' {
   if(readyOperation(run)) return 'ready'
   return operationsOf(run).every(op=>latestAttempt(run,op.id)?.state==='verified')?'completed':'blocked'
@@ -72,28 +79,47 @@ export function executeLocalOperation(op: Operation, snapshot: Snapshot): readon
   return defaultRegistry.executeLocal(op, snapshot)
 }
 export type LocalExecutor = (op: Operation, snapshot: Snapshot) => readonly Entity[]
-/** Executes one eligible operation synchronously. Invalid output never enters the committed snapshot. */
-export function stepLocalRun(run: LocalRun, clock: Clock=now, executor: LocalExecutor=executeLocalOperation): LocalRun {
+/** Reserve an eligible attempt and resolve dependency output references. */
+export function beginLocalOperation(run:LocalRun,opId:string,clock:Clock=now):LocalRun {
   assertValid(run)
-  const planned=readyOperation(run)
+  const planned=readyOperations(run).find(op=>op.id===opId)
   if(!planned) return run
   const inputRefs=[...planned.inputRefs,...planned.dependsOn.flatMap(dep=>operationsOf(run).find(o=>o.id===dep.id)?.outputRefs??[])]
-  const op: Operation={...planned,inputRefs:Array.from(new Map(inputRefs.map(r=>[refKey(r),r])).values())}
-  const e=latestAttempt(run,op.id)!
-  const running=changeState(replace(run,op),e,'running',clock)
-  const attempt=latestAttempt(running,op.id)!
+  const op:Operation={...planned,inputRefs:Array.from(new Map(inputRefs.map(r=>[refKey(r),r])).values())}
+  return assertValid(changeState(replace(run,op),latestAttempt(run,opId)!,'running',clock))
+}
+/** Commit only to the still-active attempt; stale completions are ignored. */
+export function finishLocalOperation(run:LocalRun,opId:string,attemptId:string,outputs:readonly Entity[],clock:Clock=now):LocalRun {
+  const attempt=latestAttempt(run,opId),op=operationsOf(run).find(o=>o.id===opId)
+  if(!op||attempt?.id!==attemptId||attempt.state!=='running')return run
   try {
-    const outputs=executor(op,running.snapshot)
-    if(!outputs.length || outputs.some(x=>x.kind!=='knowledge'&&x.kind!=='response')) throw new Error('Salida local no admitida')
-    let next=running
-    for(const output of outputs) next=append(next,output,clock)
+    const definition=defaultRegistry.get(op.operator)
+    if(definition?.availability!=='local'||!outputs.length||outputs.some(x=>!definition.outputKinds.includes(x.kind)||x.kind==='knowledge'&&(x.epistemic==='verified'||x.humanPinned)||x.kind==='response'&&x.publication!=='draft'))throw new Error('Salida local no admitida')
+    let next=run
+    for(const output of outputs)next=append(next,output,clock)
     next=replace(next,{...op,outputRefs:outputs.map(x=>ref(x.kind,x.id))})
     assertValid(next)
     return assertValid(changeState(next,attempt,'verified',clock))
-  } catch(error) {
-    const message=error instanceof Error && error.message.trim()?error.message:'Error de ejecución local'
-    return assertValid(changeState(running,attempt,'failed',clock,message))
-  }
+  }catch(error){return failLocalOperation(run,opId,attemptId,error,clock)}
+}
+export function failLocalOperation(run:LocalRun,opId:string,attemptId:string,error:unknown,clock:Clock=now):LocalRun {
+  const e=latestAttempt(run,opId)
+  if(e?.id!==attemptId||e.state!=='running')return run
+  return assertValid(changeState(run,e,'failed',clock,error instanceof Error&&error.message.trim()?error.message:'Error de ejecución local'))
+}
+export function cancelRunningLocalOperation(run:LocalRun,opId:string,clock:Clock=now):LocalRun {
+  const e=latestAttempt(run,opId)
+  return e?.state==='running'?assertValid(changeState(run,e,'cancelled',clock)):run
+}
+/** Legacy manual execution preserves the original three-operation plan. */
+export function stepLocalRun(run: LocalRun, clock: Clock=now, executor: LocalExecutor=executeLocalOperation): LocalRun {
+  assertValid(run)
+  const planned=readyOperation(run)
+  if(!planned)return run
+  const running=beginLocalOperation(run,planned.id,clock)
+  const op=operationsOf(running).find(o=>o.id===planned.id)!,attempt=latestAttempt(running,op.id)!
+  try{return finishLocalOperation(running,op.id,attempt.id,executor(op,running.snapshot),clock)}
+  catch(error){return failLocalOperation(running,op.id,attempt.id,error,clock)}
 }
 export function retryLocalOperation(run:LocalRun, opId:string, clock:Clock=now):LocalRun {
   const op=operationsOf(run).find(o=>o.id===opId), last=latestAttempt(run,opId)

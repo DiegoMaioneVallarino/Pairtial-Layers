@@ -1,0 +1,8 @@
+.scheduler-panel { border:1px solid var(--line); padding:10px; border-radius:var(--radius); }
+.scheduler-panel > summary { cursor:pointer; font-size:12px; color:var(--silver); }
+.scheduler-panel[open] > summary { margin-bottom:8px; }
+.scheduler-controls { display:flex; flex-wrap:wrap; gap:6px; }
+.scheduler-controls button[aria-pressed=true] { border-color:var(--spectral-purple); }
+.scheduler-graph { border:1px solid var(--line); background:var(--panel-alt); border-radius:8px; padding:5px; }
+.scheduler-graph svg { width:100%; display:block; }
+.scheduler-panel .operation-example small { color:var(--muted); font-size:10px; overflow-wrap:anywhere; }

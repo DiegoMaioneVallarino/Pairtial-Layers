@@ -1,4 +1,4 @@
-# SILVANA LAYERS v0.16 — Operator Registry
+# SILVANA LAYERS v0.17 — Task Scheduler
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre provisional y branding plateado conservados.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.16
+## Probar v0.17
+Introduce una intención sin cargar el escenario simulado. Abre Task Scheduler en Investigación en vivo, elige límite 1–4, prepara el plan y ejecútalo. Normalizar y Medir pueden despacharse independientemente; Verificar espera Normalizar, y Componer espera los tres resultados. Camino feliz: 4 operaciones, 22 eventos, borrador local, cero llamadas API. Pausar solo afecta nuevos despachos; las tareas rápidas pueden terminar antes de que puedas interactuar. El ensayo se descarta al cambiar investigación o intención. El diagnóstico manual original conserva sus 17 eventos. No requiere arrancar Provider Bridge.
+
+```cmd
+npx tsc src/core/runtime/taskScheduler.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .scheduler-test && node tests/scheduler.test.cjs && rmdir /s /q .scheduler-test
+```
+
+## Probar v0.16 (referencia histórica)
 Introduce una intención sin cargar el escenario simulado. En Investigación en vivo abre Operator Registry: 13 contratos, 3 ejecutables locales, 1 ensayo con proveedor y 9 planificados. Ejecuta el diagnóstico de v0.14: conserva los tres pasos y 17 eventos, ahora despachados mediante el registro. Para Challenge, inicia el bridge como en v0.15, elige Mock, modo Challenge v1, previsualiza y confirma. Mock solo devuelve un eco, no genera objeciones reales. El modo Petición directa conserva la línea base. Los proveedores reales requieren credenciales y confirmación; pueden generar cargos. Las salidas son texto no evaluado, no unidades incorporadas al grafo. No hay scheduler asíncrono aún.
 
 ```cmd

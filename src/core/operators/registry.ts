@@ -53,7 +53,7 @@ export class OperatorRegistry {
     if(!existing||existing.operator!==op.operator||existing.scope.investigationId!==op.scope.investigationId||existing.scope.revision!==op.scope.revision||existing.scope.origin!==op.scope.origin||JSON.stringify(existing.inputRefs)!==JSON.stringify(op.inputRefs))throw new Error('Operación fuera del snapshot')
     if(!op.inputRefs.length||op.inputRefs.some(r=>!d.inputKinds.includes(r.kind)||!snapshot.entities.some(e=>refKey(e)===refKey(r))))throw new Error('Entrada incompatible con contrato')
     // Handlers must use explicitly declared input references; diagnostic handlers check required identities.
-    const required=op.operator==='Understand'?['intent:input']:op.operator==='Verify'?['intent:input','knowledge:normalized']:op.operator==='Compose'?['intent:input','knowledge:normalized','knowledge:integrity']:[]
+    const required=op.operator==='Understand'?['intent:input']:op.operator==='Verify'?(op.parameters==='input-length'?['intent:input']:['intent:input','knowledge:normalized']):op.operator==='Compose'?['intent:input','knowledge:normalized','knowledge:integrity']:[]
     if(required.some(key=>!op.inputRefs.some(r=>refKey(r)===key)))throw new Error('Entrada requerida ausente')
     const outputs=handler(op,snapshot)
     if(!outputs.length||outputs.some(e=>!d.outputKinds.includes(e.kind)))throw new Error('Salida incompatible con contrato')
