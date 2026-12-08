@@ -1,0 +1,5 @@
+.experiment-panel label {display:grid;gap:5px;font-size:11px;color:var(--muted);min-width:0}
+.experiment-panel input,.experiment-panel textarea {width:100%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-radius:7px;padding:8px;background:var(--panel);color:var(--text);font:inherit}
+.experiment-panel textarea {resize:vertical;white-space:pre-wrap}
+.experiment-panel details>summary {margin:5px 0}
+.experiment-panel .runtime-diagnostic {overflow-wrap:anywhere}

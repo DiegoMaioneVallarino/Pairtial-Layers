@@ -1,3 +1,4 @@
+import ExperimentalPanel from './ExperimentalPanel'
 import CheckpointPanel from './CheckpointPanel'
 import type { Investigation } from '../investigations/investigation.model'
 import OperationExample from './OperationExample'
@@ -15,5 +16,6 @@ export default function LiveResearchSurface({ investigation }: { investigation: 
       <h3>Sin operaciones activas</h3><p>Introduce una intención para preparar el diagnóstico determinista local.</p>
       <span className="empty-label">Runtime local y bridge de proveedores disponibles</span>
     </div><CheckpointPanel key={investigation.id+":manual"} investigationId={investigation.id} mode="manual" run={null}/><CheckpointPanel key={investigation.id+":scheduler"} investigationId={investigation.id} mode="scheduler" run={null}/></>}
+    <ExperimentalPanel/>
   </Surface>
 }

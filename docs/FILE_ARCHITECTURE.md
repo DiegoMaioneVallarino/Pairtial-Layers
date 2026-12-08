@@ -118,3 +118,6 @@ README.md
 - `src/core/persistence/persistence.ts`: StoragePort, codec restringido de biblioteca y checkpoints, repositorio y adaptador navegador.
 - `src/features/live-research/CheckpointPanel.tsx`: guardado explícito, confirmación, recuperación histórica e inspección JSON.
 - `tests/persistence.test.cjs`: pruebas de roundtrip, validación, aislamiento y errores.
+
+## v0.20
+`src/core/experiments/taskBank.ts`, `experiment.model.ts`: banco, contratos, validación, rúbrica, comparación y almacenamiento. `src/features/live-research/ExperimentalPanel.tsx` y `src/styles/experiments.css`: panel desplegable. `tests/experiments.test.cjs`, `docs/EXPERIMENTAL_FOUNDATION.md`.

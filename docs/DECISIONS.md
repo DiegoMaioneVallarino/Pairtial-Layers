@@ -43,3 +43,5 @@
 
 ## v0.19
 - Backend provisional localStorage, separado por origen y con formato v1. Guardado automático de biblioteca; checkpoint explícito y reemplazable por modo e investigación. No se reanuda ejecución ni se almacena información de proveedores. Límites y riesgos en PERSISTENCE_FOUNDATION.md.
+
+- v0.20: banco v1 de 6 áreas, 8+2 tareas por área, reserva no secreta. A/B/C según roadmap maestro, external separado. Rúbrica humana de cuatro dimensiones 0–4, media simple provisional, sin ranking global. Registro global local, captura manual con 200 entradas y límite serializado de 1M caracteres. Campos desconocidos null. Mantener UI existente.

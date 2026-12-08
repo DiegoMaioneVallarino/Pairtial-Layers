@@ -31,7 +31,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 - v0.17 — Task Scheduler · Paquete preparado; validación local pendiente
 - v0.18 — Live Event Engine · Paquete preparado; validación local pendiente
 - v0.19 — Persistence Foundation · Paquete preparado; validación local pendiente
-- v0.20 — Experimental Foundation · Incluye captura de respuestas externas con metadatos para el futuro comparador · Pendiente
+- v0.20 — Experimental Foundation · Banco v1, captura externa, rúbrica y comparación descriptiva · Paquete preparado; validación local pendiente
 
 ## 4. Corte vertical G1
 

@@ -1,4 +1,4 @@
-# Pairtial Layers v0.19 — Persistence Foundation
+# Pairtial Layers v0.20 — Experimental Foundation
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.19
+## Probar v0.20
+Abre Experimental Foundation en Investigación en vivo (también sin intención). Selecciona una categoría y tarea; copia la petición exacta. Registra dos respuestas observadas de la misma tarea mediante pegado o archivo .txt, especifica A (nativo), B (nativo con herramientas/recuperación), C (varias llamadas/consolidación) o producto externo. No se realizan llamadas desde este panel. Rellena métricas únicamente si son conocidas; deja campos vacíos si no. Previsualiza y confirma. Evalúa ambas respuestas con las etiquetas ocultas y justifica la rúbrica. Revela etiquetas, selecciona izquierda/derecha, observa diferencias y exporta JSON. Recarga en el mismo origen para comprobar persistencia. Las 12 tareas reservadas se revelan explícitamente; no son secretas. No usar Mock como evidencia. Más detalles en docs/EXPERIMENTAL_FOUNDATION.md.
+
+```cmd
+npx tsc src/core/experiments/experiment.model.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .experiments-test && node tests/experiments.test.cjs && rmdir /s /q .experiments-test
+```
+
+## Probar v0.19 (referencia histórica)
 Crea dos investigaciones, introduce intenciones y borradores, recarga en el mismo origen y verifica que se recuperan biblioteca, selección activa y contador. Sin cargar el caso simulado, ejecuta un ensayo manual o DAG y abre Persistencia dentro del panel: guarda un punto, cierra el ensayo, recarga e inspecciona el checkpoint. El punto puede leerse incluso sin intención activa. Los datos son locales en texto claro, no se guardan claves ni respuestas externas. No se reanudan operaciones ni se repiten llamadas. Reemplazar un punto existente exige confirmación. Si el almacenamiento falla, se muestra un aviso y no se sobrescribe un registro incompatible. Consulta docs/PERSISTENCE_FOUNDATION.md para límites y comportamiento.
 
 ```cmd
@@ -75,4 +82,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.20 Experimental Foundation.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.21 Intent Extraction.

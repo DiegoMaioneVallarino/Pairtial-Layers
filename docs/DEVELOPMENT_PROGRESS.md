@@ -126,3 +126,8 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 ## v0.19 — Persistence Foundation
 - Biblioteca guardada automáticamente en localStorage; repositorio versionado y validación de datos. Checkpoints explícitos manual/DAG por investigación, snapshot y journal en un valor JSON, recuperación de solo lectura, confirmación de reemplazo, detección de registro obsoleto y aviso de errores. Sin persistencia de claves, respuestas de proveedores o colecciones Flowfeel. Sin replay ni reanudación. Conserva branding y distribución.
 - Validación: 17 suites superadas, 53 TS/TSX revisados por sintaxis/imports. Vite y navegador pendientes. Entrega 19 de 123; siguiente v0.20 Experimental Foundation.
+
+## v0.20 — Experimental Foundation
+- Banco de 60 tareas (48 desarrollo / 12 reservadas), seis áreas y criterios específicos. Registro A/B/C conforme al roadmap maestro y categoría externa independiente. Captura manual/archivo TXT, metadatos opcionales, rúbrica 0–4, etiquetas ocultables, contraste y exportación JSON; persistencia global local. No realiza llamadas ni demuestra calidad.
+- Entrega 20 de 123; Fase III entregada como infraestructura inicial, aún sin validar APIs reales ni alcanzar SQLite/runtime de servidor del alcance objetivo. Siguiente v0.21 Intent Extraction.
+- Validación v0.20: 18 suites superadas (incluidas las 17 anteriores), 56 archivos TS/TSX revisados por sintaxis/imports. Compilación completa Vite y prueba visual pendientes. Sin llamadas externas durante la validación.
