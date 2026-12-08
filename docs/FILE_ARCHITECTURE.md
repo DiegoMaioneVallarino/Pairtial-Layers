@@ -74,3 +74,9 @@ README.md
 - `src/interaction/flowfeel/StretchWorkspace.tsx`: control radial, entrada alternativa, preview y registro.
 - `src/styles/stretch.css`: estilos aditivos con tokens existentes.
 - `tests/stretch.test.cjs`: intensidad, elegibilidad, validación, aislamiento y restauración.
+
+## v0.11 — nuevos archivos
+- `src/interaction/flowfeel/pin.model.ts`: contrato, umbral, validación, colección por investigación y liberación.
+- `src/interaction/flowfeel/PinWorkspace.tsx`: pulsación sostenida, confirmación alternativa, colección y navegación al origen.
+- `src/styles/pin.css`: anillo de progreso y estilos aditivos.
+- `tests/pin.test.cjs`: elegibilidad, duración, contratos, duplicados y aislamiento.

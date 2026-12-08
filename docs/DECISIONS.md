@@ -19,3 +19,5 @@
 - v0.9: se conserva el nombre provisional y branding existente. El comparador estructural local no sustituye el análisis semántico futuro. Ranuras A/B independientes de la selección primaria y temporales por sesión activa; no se modifica el grafo.
 
 - v0.10: se mantienen nombre provisional y branding. Los umbrales, bandas y pasos son parámetros experimentales de interfaz, no políticas del runtime. No se calculan costos ni tiempos inventados. Registrar no modifica prioridades ni conocimiento. Historial local de un nivel; Retomar completo queda para v0.12.
+
+- v0.11: 900 ms y confirmación al soltar son parámetros experimentales. La alternativa en dos pasos evita exigir destreza motora. Fijación humana es un estado de interacción, no certeza ni bloqueo efectivo del motor. Se preservan branding y disposición. Colección por investigación en memoria.

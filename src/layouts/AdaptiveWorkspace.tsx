@@ -4,6 +4,8 @@ import { SelectionProvider } from '../interaction/SelectionCoordinator'
 import SelectionStatus from '../interaction/SelectionStatus'
 import InteractionLab from '../interaction/flowfeel/InteractionLab'
 import { addPiece, removePiece } from '../interaction/flowfeel/detach.model'
+import { addPin, removePin } from '../interaction/flowfeel/pin.model'
+import type { PinShelf } from '../interaction/flowfeel/pin.model'
 import type { DetachShelf } from '../interaction/flowfeel/detach.model'
 import { focusPanel, gridTracks, initialLayout, isCollapsed, panelIds, resizePair, togglePanel } from './adaptive.model'
 import type { AdaptiveLayout, PanelId } from './adaptive.model'
@@ -21,6 +23,7 @@ interface Drag { pointerId: number; x: number; leftPx: number; rightPx: number; 
 export default function AdaptiveWorkspace({ live, response, reasoning, investigationId, example }: { live: ReactNode; response: ReactNode; reasoning: ReactNode; investigationId: string; example: boolean }) {
   const [state, setState] = useState(initialLayout)
   const [shelves,setShelves]=useState<Record<string,DetachShelf>>({})
+  const [pinShelves,setPinShelves]=useState<Record<string,PinShelf>>({})
   const [dragging, setDragging] = useState(false)
   const drag = useRef<Drag | null>(null)
   const grid = useRef<HTMLDivElement>(null)
@@ -65,7 +68,7 @@ export default function AdaptiveWorkspace({ live, response, reasoning, investiga
   return <LayoutContext.Provider value={{ state, toggle: id => setState(s => togglePanel(s, id)), focus: id => setState(s => focusPanel(s, id)) }}>
     <div className="workspace-layout-bar"><span>Distribución adaptable</span><button type="button" className="text-button" onClick={() => setState(initialLayout())}>Restablecer vista</button></div>
     <SelectionProvider key={`${investigationId}:${example}`} >
-    {example && <><SelectionStatus /><InteractionLab investigationId={investigationId} pieces={shelves[investigationId]??[]} onDetach={command=>setShelves(prev=>({...prev,[investigationId]:addPiece(prev[investigationId]??[],command,investigationId)}))} onRemove={id=>setShelves(prev=>({...prev,[investigationId]:removePiece(prev[investigationId]??[],id)}))}/></>}
+    {example && <><SelectionStatus /><InteractionLab investigationId={investigationId} pieces={shelves[investigationId]??[]} pins={pinShelves[investigationId]??[]} onPin={command=>setPinShelves(prev=>({...prev,[investigationId]:addPin(prev[investigationId]??[],command,investigationId)}))} onUnpin={id=>setPinShelves(prev=>({...prev,[investigationId]:removePin(prev[investigationId]??[],id)}))} onDetach={command=>setShelves(prev=>({...prev,[investigationId]:addPiece(prev[investigationId]??[],command,investigationId)}))} onRemove={id=>setShelves(prev=>({...prev,[investigationId]:removePiece(prev[investigationId]??[],id)}))}/></>}
     <div ref={grid} className={`surfaces-grid adaptive-grid${dragging ? ' is-resizing' : ''}`} style={{ '--workspace-tracks': gridTracks(state) } as CSSProperties} key={investigationId}>
       {live}{separator('live', 'response')}{response}{separator('response', 'reasoning')}{reasoning}
     </div>

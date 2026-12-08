@@ -15,3 +15,6 @@ Intención: comparar dos objetos sin modificar sus originales. Gesto: arrastrar 
 
 ### v0.10 Tensar
 Tensar convierte distancia de arrastre en esfuerzo solicitado. Umbral 12 px, máximo 120 px, tres bandas 0–29 / 30–64 / 65–100. La escala no mide certeza ni avance. El caso permite actuar solo sobre U1 o sus referencias explícitas. Explorar y previsualizar no ejecutan; registrar crea una solicitud local reversible. El plan de 2, 4 o 6 pasos es una plantilla, no una promesa de ejecución, costo ni calidad. La alternativa de deslizador y botones tiene el mismo efecto. El registro se reinicia al cambiar de investigación o abandonar el caso.
+
+### v0.11 Fijar
+La exploración no debe convertirse accidentalmente en compromiso. Fijar registra una decisión humana de conservar la referencia, sin declarar verdad ni cambiar el motor. Mantener 900 ms (parámetro provisional) y soltar dentro del control; cancelar si se pierde el gesto, foco o identidad. El teclado ofrece pulsación sostenida; alternativa accesible en dos pasos con confirmación explícita. Una pieza fijada puede localizarse, penetrarse y liberarse sin borrar su origen. Las referencias múltiples se conservan juntas; no se fusionan por coincidencia. La colección es local a la investigación. Protección efectiva ante revisiones, persistencia durable y runtime quedan pendientes.

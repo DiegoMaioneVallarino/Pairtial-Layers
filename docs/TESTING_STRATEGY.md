@@ -21,3 +21,5 @@ Probar todos los pares ordenados, mismo origen rechazado, coincidencias/exclusiv
 
 ### v0.10
 Compilar `stretch.model.ts` en modo estricto y ejecutar `tests/stretch.test.cjs`. Verificar 101 intensidades por cinco fuentes de entrada, bandas monotónicas, referencias canónicas, 30 objetivos, rechazo de planes alterados, aislamiento y restauración. En navegador: arrastre, cancelación, Escape, slider/teclado, confirmación, cambio de selección y reinicio por investigación. Regresión de siete modelos anteriores.
+
+v0.11: probar pulsación breve, completa, Escape, salida del área, pérdida de foco y cambio de selección durante la pulsación; probar teclado, confirmación alternativa, duplicados, liberar y volver al origen; alternar investigaciones, salir/reabrir ejemplo. Confirmar que no se modifica el grafo ni se etiqueta como verificado. Ver `tests/pin.test.cjs` para el modelo puro; eventos de navegador requieren prueba local.
