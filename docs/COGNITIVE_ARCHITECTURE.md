@@ -3,3 +3,6 @@ Separar conocimiento, razonamiento y comunicación. Cinco grafos: intenciones, c
 
 ## v0.13 — Core Contracts
 La capa `src/core/contracts` define nueve tipos de entidades y contratos de presupuesto, comandos y eventos. Separa operación de intento, hiperinferencia de unidad de conocimiento y estados de ejecución, epistemología, fijación, validez y publicación. El puente del escenario sintético no genera ejecuciones ni cambia la interfaz. Consultar `CORE_CONTRACTS.md` para invariantes, límites y decisiones provisionales.
+
+## v0.14 — Local Runtime
+Primer plan determinista de tres operadores locales, basado en Core Contracts; actualiza snapshots y registra eventos de ejecución. Separación entre ejecución real local y razonamiento semántico futuro. Ver docs/LOCAL_RUNTIME.md.

@@ -1,4 +1,4 @@
-# SILVANA LAYERS v0.13 — Core Contracts
+# SILVANA LAYERS v0.14 — Local Runtime
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias adicionales ni APIs. Nombre provisional y branding plateado conservados.
 
@@ -6,8 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.13
-La interfaz no cambia salvo la identificación de build. Ejecuta la prueba de contratos para validar el escenario tipado, las referencias y las transiciones. No hay ejecución cognitiva real. Consulta docs/CORE_CONTRACTS.md.
+## Probar v0.14
+1. Sin cargar el caso simulado, introduce una intención y pulsa Mostrar intención.
+2. En Investigación en vivo, pulsa Preparar ejecución. Se crean tres operaciones pendientes y ocho eventos de registro.
+3. Pulsa Ejecutar siguiente operación tres veces. Understand normaliza espacios, Verify comprueba la normalización y Compose crea un diagnóstico local. Al finalizar deben verse 17 eventos, tres intentos verified y cero llamadas a proveedores.
+4. Abre Eventos registrados e inspecciona la secuencia. Las duraciones se miden localmente con reloj de milisegundos; no son estimaciones de latencia de IA.
+5. Cierra el ensayo, prepara otro y cancela una operación pendiente: las dependientes no deben ejecutarse. Para comenzar de nuevo, cierra el ensayo.
+6. Carga el caso simulado: permanece intacto y no se mezcla con el runtime. Cambiar investigación, cambiar intención, salir/entrar del ejemplo o recargar descarta el ensayo visible. No hay persistencia.
+7. El diagnóstico se muestra solo en Investigación en vivo; la respuesta central y el grafo simulado no consumen aún los nuevos snapshots. El runtime corre en el navegador, es síncrono y no analiza el significado de la petición. No usa APIs. Los reintentos de fallo se prueban con un ejecutor inyectado en las pruebas; el flujo normal no simula errores.
 
 ## Regresión v0.12
 1. Carga el caso simulado. Selecciona C1, abre Penetrar y entra en I1, P1 y el origen. Abre Retomar y marca un punto.
@@ -19,6 +25,7 @@ La interfaz no cambia salvo la identificación de build. Ejecuta la prueba de co
 
 ## Pruebas del modelo (CMD)
 ```cmd
+npx tsc src/core/runtime/localRuntime.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .runtime-test && node tests/runtime.test.cjs && rmdir /s /q .runtime-test
 npx tsc src/core/contracts/index.ts src/core/contracts/syntheticSnapshot.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .contracts-test && node tests/contracts.test.cjs && rmdir /s /q .contracts-test
 npx tsc src/interaction/flowfeel/resume.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .resume-test && node tests/resume.test.cjs && rmdir /s /q .resume-test
 npx tsc src/interaction/flowfeel/pin.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .pin-test && node tests/pin.test.cjs && rmdir /s /q .pin-test
@@ -32,4 +39,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.14 Local Runtime.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.15 Provider Bridge.

@@ -1,0 +1,11 @@
+.local-runtime { overflow-wrap:anywhere; }
+.local-runtime p { font-size:12px; line-height:1.65; }
+.runtime-action { border:1px solid var(--line); background:var(--selected); padding:10px; border-radius:8px; color:var(--text); }
+.runtime-status { display:grid; gap:4px; border-left:2px solid var(--spectral-purple); padding:8px; background:var(--panel); font-size:12px; }
+.runtime-status small,.runtime-attempt,.runtime-events small,.runtime-events time { color:var(--muted); font-size:10px; }
+.runtime-diagnostic { display:grid; gap:8px; padding:10px; border:1px solid var(--line); border-radius:8px; }
+.runtime-diagnostic p { white-space:pre-wrap; }
+.runtime-events summary { cursor:pointer; font-size:12px; }
+.runtime-events ol { margin:8px 0 0; padding:0 0 0 18px; max-height:250px; overflow:auto; }
+.runtime-events li { padding:5px 0; font-size:11px; }
+.runtime-events li small,.runtime-events li time { display:block; overflow-wrap:anywhere; }

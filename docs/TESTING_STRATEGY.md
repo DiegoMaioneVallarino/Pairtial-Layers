@@ -28,3 +28,6 @@ v0.11: probar pulsación breve, completa, Escape, salida del área, pérdida de 
 
 ## v0.13
 Compilar contratos con strict y noUnusedLocals; ejecutar tests/contracts.test.cjs. Verificar el snapshot sintético y round-trip JSON de datos válidos, referencias inexistentes, identidad y ámbito, ciclos, inferencias, presupuesto, estados, intentos, 49 pares de transición, tiempos y metadatos de eventos. No es una prueba de ingestión JSON no confiable ni de ejecución real. Repetir los diez tests de regresión de v0.12.
+
+## v0.14
+Compilar y ejecutar tests/runtime.test.cjs según README. Verificar 17 eventos en camino feliz, dependencias, inmutabilidad de estado previo, rollback de salida inválida, retry con identidad nueva, cancelación y scope. Prueba manual de panel paso a paso y regresión del caso simulado. No se evalúa calidad cognitiva ni latencia de proveedores.

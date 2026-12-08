@@ -96,3 +96,10 @@ README.md
 - `src/core/contracts/index.ts`: API pública de contratos.
 - `tests/contracts.test.cjs`: pruebas de invariantes y transiciones.
 - `docs/CORE_CONTRACTS.md`: especificación y límites.
+
+## v0.14 — nuevos archivos
+- `src/core/runtime/localRuntime.ts`: creación, ejecución, validación, trazas, cancelación, retry y diagnóstico.
+- `src/features/live-research/LocalRuntimePanel.tsx`: panel de ejecución paso a paso.
+- `src/styles/local-runtime.css`: estilos aditivos.
+- `tests/runtime.test.cjs`: pruebas del runtime.
+- `docs/LOCAL_RUNTIME.md`: especificación y límites.
