@@ -41,3 +41,6 @@ v0.21: comprobar segmentación literal y referencias exactas, las cinco categor�
 
 ## v0.22
 `tests/retrieval.test.cjs`: 144 combinaciones de presupuesto y selección, invariantes de procedencia, Unicode, corpus vacío, coincidencias y ausencias, deduplicación de ganancia, manipulación y confirmación, conservación de requisitos abiertos. Validar en navegador el encadenamiento IntentPacket → ContextPacket, retirada de fuente, cambio de presupuesto, exclusión, contexto vacío y reinicio al cambiar intención. No tratar esta prueba como evaluación semántica.
+
+## v0.23
+`tests/atomizer.test.cjs`: 32 subconjuntos de cinco átomos locales, 12 combinaciones externas con transporte inyectado, identidad por posición, cita exacta, cobertura, referencias, obligaciones abiertas, inmutabilidad, contexto vacío, manipulación, cancelación y truncado. Verificar manualmente encadenamiento y selección, procedencia, exclusión por defecto de paráfrasis, retirada del paquete y desmontaje al cambiar contexto. No equivale a calidad semántica.

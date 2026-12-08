@@ -133,3 +133,9 @@ README.md
 - `src/features/live-research/MinimalRetrievalPanel.tsx`: panel subordinado al IntentPacket confirmado.
 - `src/styles/minimal-retrieval.css`: estilos acotados al panel, reutiliza tokens existentes.
 - `tests/retrieval.test.cjs`, `docs/MINIMAL_RETRIEVAL.md`: pruebas y especificación.
+
+## v0.23
+- `src/core/pipeline/knowledgeAtomizer.ts`: contratos, atomización local, protocolo de propuesta externa, validación y confirmación, cobertura textual.
+- `src/features/live-research/KnowledgeAtomizerPanel.tsx`: panel subordinado al ContextPacket.
+- `src/styles/knowledge-atomizer.css`: estilos acotados.
+- `tests/atomizer.test.cjs`, `docs/KNOWLEDGE_ATOMIZER.md`: pruebas y especificación.

@@ -1,0 +1,6 @@
+.knowledge-atomizer { margin-top:8px; }
+.knowledge-atomizer .atom-tile { border:1px solid var(--line); border-radius:8px; padding:6px; display:grid; gap:6px; }
+.knowledge-atomizer .atom-card { width:100%; white-space:pre-wrap; overflow-wrap:anywhere; text-align:left; }
+.knowledge-atomizer .atom-card[aria-pressed=true] { border-color:var(--spectral-purple); }
+.knowledge-atomizer progress { display:block; width:100%; height:6px; accent-color:var(--spectral-purple); margin:5px 0; }
+.knowledge-atomizer pre { max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }

@@ -53,3 +53,6 @@
 
 ## v0.22 — Recuperación mínima
 Provisional: corpus textual en memoria, puntuación por ganancia léxica marginal por carácter, hasta ocho documentos de 24 000 unidades UTF-16, extractos de 600, presets 2/1200, 4/2400 y 8/4800. No equivale a relevancia semántica, suficiencia de evidencia ni presupuesto de tokens. El ContextPacket conserva el corpus completo para auditar posiciones, pero materializa solo extractos seleccionados. No se altera diseño global ni se conecta recuperación a APIs pagadas.
+
+## v0.23 — Atomización inicial
+- Segmentación local léxica (máximo 240 unidades), propuesta externa JSON (máximo 60, 2048 tokens solicitados desde UI). Solo transmite extractos seleccionados previa confirmación. Citas exactas y offsets, paráfrasis excluidas por defecto, categorías propuestas. No inferir verdad ni equivalencia a partir de procedencia. Se mantiene el corpus anterior y todos los requisitos; se permite selección vacía. No modificar UI global.

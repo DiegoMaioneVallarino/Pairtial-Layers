@@ -141,3 +141,8 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Segundo paso G1: corpus textual aportado, recuperación léxica por ganancia marginal y presupuesto, trazabilidad de extractos UTF-16, selección y revisión humana, estados de cobertura léxica y ContextPacket con evidencias documentales no verificadas. El paquete de intención y sus obligaciones no se modifican. No ejecuta APIs. Corpus y paquetes temporales.
 - Validación: 20 suites superadas (19 anteriores), 144 combinaciones de presupuesto/selección, Unicode, corpus vacío, referencias y rechazo de manipulaciones. Compilación completa Vite y navegador pendientes.
 - Entrega 22/123; siguiente v0.23 Knowledge Atomizer.
+
+## v0.23 — Knowledge Atomizer
+- Tercer paso G1: ContextPacket confirmado, segmentación local y propuesta mediante proveedores, citas absolutas UTF-16, selección revisable, cobertura por extracto y KnowledgePacket con unidades no verificadas y evidencia de origen. Conserva las obligaciones abiertas. Sin persistencia ni integración con scheduler/grafo.
+- Validación: 21 suites superadas, 32 subconjuntos locales y 12 combinaciones proveedor/límite mediante transporte de ensayo. 62 archivos TS/TSX revisados por sintaxis/imports. Sin llamadas externas reales; Vite y navegador pendientes.
+- Entrega 23/123; siguiente v0.24 Reasoning Plan.

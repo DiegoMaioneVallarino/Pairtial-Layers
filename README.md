@@ -1,4 +1,4 @@
-# Pairtial Layers v0.22 — Minimal Retrieval
+# Pairtial Layers v0.23 — Knowledge Atomizer
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.22
+## Probar v0.23
+Completa Intent Extraction y Minimal Retrieval como en v0.22. Una vez confirmado el ContextPacket, abre Knowledge Atomizer y pulsa Atomizar localmente. Usa como fuente «Latencia: 200.5 ms. Costo: desconocido. Hipótesis: la calidad puede variar. Restricción: sin llamadas externas. Definición: métricas de ensayo 😀.» y una intención relacionada. Inspecciona las cinco unidades, sus citas y sus posiciones. Excluye una tarjeta y comprueba la cobertura. Revisa y confirma el KnowledgePacket; abre el JSON para verificar que las unidades nuevas tienen referencias a cita y extracto y que las obligaciones siguen abiertas. Repite con contexto vacío. Para probar una propuesta externa, inicia el bridge configurado, consulta proveedores y confirma explícitamente el envío de extractos seleccionados; puede generar cargos. Las paráfrasis no se seleccionan automáticamente ni se certifican como verdaderas. Consulta docs/KNOWLEDGE_ATOMIZER.md.
+
+```cmd
+npx tsc src/core/pipeline/knowledgeAtomizer.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .atomizer-test && node tests/atomizer.test.cjs && rmdir /s /q .atomizer-test
+```
+
+## Probar v0.22 (referencia histórica)
 Envía una intención como «Compara latencia y costo. Incluye métricas. No sé la calidad.»; extrae localmente, revisa y confirma el IntentPacket. Aparecerá Minimal Retrieval. Añade una fuente con título Medición y texto «Latencia: 200 ms. Costo: desconocido. Métricas de ensayo.» (datos ilustrativos). Añade otra fuente de tema distinto. Elige presupuesto, recupera contexto, inspecciona coincidencias y citas, excluye algún extracto, revisa y confirma ContextPacket. La incógnita de calidad no queda resuelta. Repite sin fuentes y comprueba que se permite confirmar contexto vacío. El presupuesto limita texto seleccionado, no tokens ni tamaño del JSON. Sin API, web, persistencia de corpus ni verificación factual. Consulta docs/MINIMAL_RETRIEVAL.md.
 
 ```cmd
@@ -96,4 +103,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.23 Knowledge Atomizer.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.24 Reasoning Plan.

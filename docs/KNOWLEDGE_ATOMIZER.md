@@ -1,0 +1,17 @@
+# v0.23 — Knowledge Atomizer
+
+## Alcance
+Tercer paso del corte G1. Consume exclusivamente un ContextPacket revisado y reconstruido mediante los modelos anteriores. No altera el paquete de intención, el corpus, los extractos originales ni las obligaciones abiertas. Produce un KnowledgePacket revisado, listo para que Reasoning Plan lo consuma en v0.24.
+
+## Contratos y transformación
+`atomizeLocal` divide cada extracto confirmado por límites léxicos de frase, punto y coma y línea. Conserva citas y posiciones absolutas UTF-16 en la fuente; las clases locales son observation, hypothesis, constraint, definition y unknown, mediante reglas conservadoras. No garantiza atomicidad semántica, ni conserva por sí solo el contexto discursivo de cada frase. Hasta 240 unidades; si se supera, reducir contexto. Las citas iguales en posiciones diferentes conservan identidad independiente.
+
+`prepareAtomization` prepara una petición de JSON estructurado para OpenAI, Anthropic o Gemini; únicamente se envían los identificadores y textos de los extractos seleccionados, no la intención ni el resto del corpus. El bridge requiere confirmación explícita, configuración real y puede generar cargos. 2048 tokens solicitados en UI, hasta 60 átomos, petición de máximo 16000 unidades UTF-16. Mock no atomiza. No hay reintentos automáticos. Se rechaza salida truncada, JSON no válido, referencias a extractos no seleccionados, citas inexistentes o ambiguas, cortes de pares sustitutos, clases inválidas, literales modificados y duplicados. Una paráfrasis puede ser incorrecta aunque su cita exista; debe evaluarse por separado. Las citas y clasificaciones no son verificaciones de verdad ni pruebas de inferencia.
+
+`confirmAtomization` reconstruye la propuesta de forma canónica y valida las identidades seleccionadas, incluida la selección vacía. Añade una Evidence de cita exacta y una KnowledgeUnit por átomo. Cada unidad referencia tanto su cita como el extracto padre. Unknown → unknown; hypothesis → hypothetical; todas las demás clases → unassessed. Sin inferencias nuevas, fijaciones humanas automáticas, obligaciones nuevas ni satisfechas. El snapshot previo permanece intacto. `atomCoverage` calcula la unión de posiciones no blancas cubiertas por átomos seleccionados, por extracto; no es cobertura semántica. Los extractos originales se conservan aunque todos sus átomos se excluyan.
+
+## Interfaz y ciclo de vida
+Knowledge Atomizer aparece después de confirmar ContextPacket, dentro del panel existente de Investigación en vivo. Tarjetas seleccionables, detalles de procedencia, cobertura, previsualización y confirmación del paquete. Las paráfrasis externas están excluidas por defecto. Puede inspeccionarse el JSON completo y retirar confirmación sin alterar contexto. Al cambiar o retirar el ContextPacket se desmonta el panel; cambiar investigación/intención o recargar descarta el ensayo. Las llamadas en curso se abortan localmente al desmontar; el proveedor puede haber recibido y facturado la solicitud. No se persisten documentos ni resultados de atomización. No se conecta todavía al scheduler, al registro general de operadores ni a las superficies centrales. El operador general Atomize permanece planificado. Sin cambios de branding o distribución general.
+
+## Prueba
+Ver README, `tests/atomizer.test.cjs`. Pruebas de modelos con transporte inyectado; no se han usado credenciales reales. Vite y navegador pendientes.

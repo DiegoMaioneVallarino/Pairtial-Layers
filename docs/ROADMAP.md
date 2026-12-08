@@ -37,7 +37,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 
 - v0.21 — Intent Extraction · Paquete preparado; extracción local/externa revisable y snapshot inicial; validación de navegador y APIs reales pendiente
 - v0.22 — Minimal Retrieval · Paquete preparado; recuperación léxica local con presupuesto, citas exactas, límites y ContextPacket; Vite/navegador pendientes
-- v0.23 — Knowledge Atomizer · Pendiente
+- v0.23 — Knowledge Atomizer · Paquete preparado; segmentación local y propuesta externa con citas, cobertura y KnowledgePacket revisado; validación de Vite/navegador y API real pendiente
 - v0.24 — Reasoning Plan · Pendiente
 - v0.25 — Semantic Message · Pendiente
 - v0.26 — Response Assembly · Pendiente

@@ -21,6 +21,7 @@ import './styles/task-scheduler.css'
 import './styles/experiments.css'
 import './styles/intent-extraction.css'
 import './styles/minimal-retrieval.css'
+import './styles/knowledge-atomizer.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('No se encontró el elemento root')
