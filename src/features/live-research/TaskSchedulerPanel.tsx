@@ -1,3 +1,4 @@
+import LiveEventPanel from './LiveEventPanel'
 import {useEffect,useRef,useState} from 'react'
 import {createScheduledRun,TaskScheduler} from '../../core/runtime/taskScheduler'
 import type {SchedulerView} from '../../core/runtime/taskScheduler'
@@ -25,7 +26,7 @@ export default function TaskSchedulerPanel({investigationId,intention}:{investig
       <div className="scheduler-controls"><button type="button" className="text-button runtime-action" disabled={terminal||view.status==='running'||view.status==='blocked'} onClick={()=>session.current?.scheduler.start()}>{view.status==='paused'?'Continuar':'Ejecutar plan'}</button><button type="button" className="text-button runtime-action" disabled={view.status!=='running'} onClick={()=>session.current?.scheduler.pause()}>Pausar nuevos pasos</button><button type="button" className="text-button" disabled={terminal} onClick={()=>session.current?.scheduler.cancelAll()}>Cancelar plan</button></div>
       <div className="operation-list">{operations.map(op=>{const last=latestAttempt(view.run,op.id)!;return <div key={op.id} className="operation-example"><span className="operation-title">{op.title}</span><small>{op.dependsOn.length?'Depende de '+op.dependsOn.map(d=>d.id).join(', '):'Sin dependencias'}</small><span className="operation-meta"><span>{op.operator}</span><span>{last.state==='pending'?(ready.has(op.id)?'ready':'esperando dependencias'):last.state}</span></span>{attemptsOf(view.run,op.id).map(e=><div key={e.id} className="runtime-attempt">#{e.attempt} · {e.state}{e.error&&<p role="alert">{e.error}</p>}</div>)}{last.state==='failed'&&!terminal&&<button className="text-button" type="button" onClick={()=>session.current?.scheduler.retry(op.id)}>Reintentar</button>}{['pending','running'].includes(last.state)&&!terminal&&<button type="button" className="text-button" onClick={()=>session.current?.scheduler.cancel(op.id)}>Cancelar tarea</button>}</div>})}</div>
       {output&&<div className="runtime-diagnostic"><span className="example-caption">BORRADOR LOCAL</span><p>{output.text}</p></div>}
-      <details className="runtime-events"><summary>Registro ({view.run.events.length})</summary><ol>{view.run.events.map(e=><li key={e.eventId}>{e.sequence} · {e.type}<small>{e.type==='entity.recorded'?`${e.ref.kind}:${e.ref.id}`:e.type==='execution.transitioned'?`${e.executionRef.id}: ${e.from} → ${e.to}`:e.commandId}</small><time dateTime={e.occurredAt}>{e.occurredAt}</time></li>)}</ol></details>
+      <LiveEventPanel key={view.run.id} run={view.run}/>
       <button type="button" className="text-button" onClick={()=>{close();setView(null)}}>Cerrar ensayo</button>
     </>}{error&&<p role="alert">{error}</p>}
   </details>

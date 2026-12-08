@@ -4,12 +4,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <div className="wordmark"><span>SILVANA <b>LAYERS</b></span></div>
+        <div className="wordmark"><span>PAIRTIAL <b>LAYERS</b></span></div>
         <span className="app-subtitle">Entorno experimental de razonamiento</span>
-        <div className="build-label"><span className="status-dot"/> <span>v0.17 · Task Scheduler</span></div>
+        <div className="build-label"><span className="status-dot"/> <span>v0.18 · Live Event Engine</span></div>
       </header>
       <main className="app-main">{children}</main>
-      <footer className="app-footer"><span>Cognitive Runtime · Build 16 de 123</span><span>Bridge local · conexión bajo demanda</span></footer>
+      <footer className="app-footer"><span>Cognitive Runtime · Build 18 de 123</span><span>Bridge local · conexión bajo demanda</span></footer>
     </div>
   )
 }

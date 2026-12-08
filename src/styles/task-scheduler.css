@@ -6,3 +6,8 @@
 .scheduler-graph { border:1px solid var(--line); background:var(--panel-alt); border-radius:8px; padding:5px; }
 .scheduler-graph svg { width:100%; display:block; }
 .scheduler-panel .operation-example small { color:var(--muted); font-size:10px; overflow-wrap:anywhere; }
+
+.live-event-panel { display:grid; gap:8px; }
+.live-event-panel .event-inspect { width:100%; text-align:left; padding:6px; border:1px solid var(--line); border-radius:6px; }
+.live-event-panel .event-inspect[aria-pressed=true] { border-color:var(--spectral-purple); background:var(--selected); }
+.event-json { white-space:pre-wrap; overflow-wrap:anywhere; font-size:10px; max-height:220px; overflow:auto; }

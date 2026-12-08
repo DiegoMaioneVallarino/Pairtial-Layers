@@ -1,4 +1,4 @@
-# SILVANA LAYERS — Roadmap de builds
+# Pairtial Layers — Roadmap de builds
 
 Inventario de seguimiento de las 123 builds: 122 originales más v0.89.1 (ampliación solicitada en v0.3). La referencia maestra es el documento SILVANA — Roadmap de desarrollo; este índice no reemplaza su especificación. SILVANA es el producto final; LAYERS es el entorno experimental.
 
@@ -29,7 +29,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 - v0.15 — Provider Bridge · Paquete preparado; validación local pendiente
 - v0.16 — Operator Registry · Paquete preparado; validación local pendiente
 - v0.17 — Task Scheduler · Paquete preparado; validación local pendiente
-- v0.18 — Live Event Engine · Pendiente
+- v0.18 — Live Event Engine · Paquete preparado; validación local pendiente
 - v0.19 — Persistence Foundation · Pendiente
 - v0.20 — Experimental Foundation · Incluye captura de respuestas externas con metadatos para el futuro comparador · Pendiente
 
@@ -171,4 +171,4 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 
 ## Ampliación: External Intelligence Benchmark (v0.89.1)
 
-Comparar respuestas observables de SILVANA LAYERS y productos de IA externos mediante una misma petición, con importación de texto/archivos y conectores autorizados cuando existan. Atomizar respuestas, alinear afirmaciones, mostrar coincidencias, omisiones, contradicciones y aportaciones exclusivas, verificar evidencias, comparar cobertura, exactitud, profundidad, novedad, coherencia, utilidad, representación e incertidumbre. Evaluación ciega con rúbricas, verificación independiente y revisión humana. Registrar producto, modelo/modo si se conoce, fecha, prompt, contexto, herramientas, fuentes y tiempo/costo observables; marcar datos desconocidos. Separar comparación de productos completos de pruebas controladas de APIs con presupuesto equivalente (B). No inferir trazas internas ni presentar costo desconocido como cero. Importación externa se inicia en v0.20; análisis completo en v0.89.1 antes de G2. Criterio de salida: comparación reproducible de una misma petición con al menos dos respuestas externas importadas, alineación de afirmaciones rastreable y evaluación ciega con resultados exportables y límites explícitos.
+Comparar respuestas observables de Pairtial Layers y productos de IA externos mediante una misma petición, con importación de texto/archivos y conectores autorizados cuando existan. Atomizar respuestas, alinear afirmaciones, mostrar coincidencias, omisiones, contradicciones y aportaciones exclusivas, verificar evidencias, comparar cobertura, exactitud, profundidad, novedad, coherencia, utilidad, representación e incertidumbre. Evaluación ciega con rúbricas, verificación independiente y revisión humana. Registrar producto, modelo/modo si se conoce, fecha, prompt, contexto, herramientas, fuentes y tiempo/costo observables; marcar datos desconocidos. Separar comparación de productos completos de pruebas controladas de APIs con presupuesto equivalente (B). No inferir trazas internas ni presentar costo desconocido como cero. Importación externa se inicia en v0.20; análisis completo en v0.89.1 antes de G2. Criterio de salida: comparación reproducible de una misma petición con al menos dos respuestas externas importadas, alineación de afirmaciones rastreable y evaluación ciega con resultados exportables y límites explícitos.
