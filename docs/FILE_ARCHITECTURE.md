@@ -56,3 +56,9 @@ README.md
 - `src/interaction/flowfeel/PenetrationInspector.tsx`: inspector, niveles, migas de navegación y acceso por teclado.
 - `src/styles/penetration.css`: capas de profundidad con tokens espectrales y movimiento reducido.
 - `tests/penetration.test.cjs`: cobertura de todos los objetos, ramas, límites y retorno.
+
+## v0.8 — nuevos archivos
+- `src/interaction/flowfeel/detach.model.ts`: contrato de pieza, validación, deduplicación y colección inmutable.
+- `src/interaction/flowfeel/DetachWorkspace.tsx`: tarjeta de origen, drop zone, previsualización y colección.
+- `src/styles/detach.css`: feedback espectral y fantasma de arrastre.
+- `tests/detach.test.cjs`: referencias, aislamiento, reversibilidad y geometría de destino.

@@ -1,0 +1,19 @@
+.detach-workspace { border-top:1px solid var(--line); min-width:0; }
+.detach-heading { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:8px 10px; gap:8px; font-size:11px; }
+.detach-heading>div { display:grid; gap:3px; }
+.detach-heading small,.detach-piece small,.detach-stations small { color:var(--muted); font-size:10px; }
+.detach-body { padding:10px; display:grid; gap:10px; max-height:min(45vh,500px); overflow:auto; }
+.detach-stations { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:10px; }
+.detach-source,.detach-drop,.detach-piece { display:grid; align-content:center; gap:6px; min-width:0; padding:12px; border-radius:9px; border:1px solid var(--line); background:var(--panel); color:var(--text); text-align:left; overflow-wrap:anywhere; font-size:12px; }
+.detach-source { touch-action:none; user-select:none; cursor:grab; }
+.detach-source:active { cursor:grabbing; }
+.detach-source>span { font-size:9px; color:var(--muted); letter-spacing:.05em; }
+.detach-drop { text-align:center; border:1px dashed var(--muted); min-height:100px; background:var(--panel-alt); }
+.detach-drop>span { font-size:24px; color:var(--silver); }
+.detach-drop[data-active=true],.detach-piece { border:1px solid transparent; background:linear-gradient(var(--selected),var(--selected)) padding-box,var(--spectral) border-box; }
+.detach-ghost { position:fixed; z-index:100; left:var(--drag-x); top:var(--drag-y); transform:translate(12px,12px) rotate(-4deg); pointer-events:none; max-width:min(260px,45vw); overflow-wrap:anywhere; border:1px solid transparent; background:linear-gradient(var(--selected),var(--selected)) padding-box,var(--spectral) border-box; box-shadow:0 6px 18px #0006; border-radius:9px; padding:10px; font-size:12px; }
+.detach-alternative { justify-self:start; }
+.detach-pieces { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); gap:8px; }
+.detach-piece .flowfeel-actions { flex-wrap:wrap; }
+@media(prefers-reduced-motion:no-preference) { .detach-drop { transition:background-color 100ms ease,border-color 100ms ease; } }
+@media(prefers-reduced-motion:reduce) { .detach-ghost { transform:translate(12px,12px); } }

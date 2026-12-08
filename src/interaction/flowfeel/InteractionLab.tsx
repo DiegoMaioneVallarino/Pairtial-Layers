@@ -1,28 +1,32 @@
 import { useRef, useState } from 'react'
 import PenetrationInspector from './PenetrationInspector'
+import DetachWorkspace from './DetachWorkspace'
+import type { DetachShelf } from './detach.model'
 import type { CSSProperties, PointerEvent } from 'react'
 import { useSelection } from '../SelectionCoordinator'
 import { eligibility, finishGesture, gestureProgress, makePreview, moveGesture, recordTrial, resolveTarget, startGesture, verbs } from './interaction.model'
 import type { CognitiveInteraction, CognitiveVerb, GestureSession, InputSource, InteractionTarget } from './interaction.model'
 
-export default function InteractionLab({investigationId}:{investigationId:string}) {
+export default function InteractionLab({investigationId,pieces,onDetach,onRemove}:{investigationId:string;pieces:DetachShelf;onDetach:(command:CognitiveInteraction)=>void;onRemove:(id:string)=>void}) {
   const { selection } = useSelection()
   const target = resolveTarget(selection)
   const [open,setOpen] = useState(false)
-  return <SelectedLab key={target ? `${target.surface}:${target.id}` : 'none'} target={target} investigationId={investigationId} open={open} toggle={()=>setOpen(v=>!v)}/>
+  const [detachOpen,setDetachOpen]=useState(false)
+  return <SelectedLab key={target ? `${target.surface}:${target.id}` : 'none'} target={target} investigationId={investigationId} open={open} toggle={()=>setOpen(v=>!v)} pieces={pieces} onDetach={command=>{onDetach(command);setDetachOpen(true)}} onRemove={onRemove} detachOpen={detachOpen} setDetachOpen={setDetachOpen}/>
 }
-function SelectedLab({target,investigationId,open,toggle}:{target:InteractionTarget|null;investigationId:string;open:boolean;toggle:()=>void}) {
+function SelectedLab({target,investigationId,open,toggle,pieces,onDetach,onRemove,detachOpen,setDetachOpen}:{target:InteractionTarget|null;investigationId:string;open:boolean;toggle:()=>void;pieces:DetachShelf;onDetach:(command:CognitiveInteraction)=>void;onRemove:(id:string)=>void;detachOpen:boolean;setDetachOpen:(open:boolean)=>void}) {
   const [penetrating,setPenetrating]=useState(false)
   return <section className="flowfeel-lab" aria-label="Laboratorio Flowfeel">
     <div className="flowfeel-lab-heading"><span><strong>Flowfeel</strong> · Laboratorio de interacción</span><div className="flowfeel-actions">{target && <button type="button" className="text-button flowfeel-confirm" aria-expanded={penetrating} onClick={()=>setPenetrating(v=>!v)}>{penetrating?'Cerrar profundidad':'Penetrar selección ↘'}</button>}<button type="button" className="text-button" aria-expanded={open} aria-controls="flowfeel-lab-content" onClick={toggle}>{open?'Cerrar laboratorio':'Abrir laboratorio'}</button></div></div>
     {target && penetrating && <PenetrationInspector target={target} onClose={()=>setPenetrating(false)}/>}
+    <DetachWorkspace target={target} investigationId={investigationId} pieces={pieces} onCommit={onDetach} onRemove={onRemove} open={detachOpen} setOpen={setDetachOpen}/>
     {open && <div id="flowfeel-lab-content" className="flowfeel-lab-body">
-      <p className="local-notice">Ensayos locales sobre el caso simulado. Penetrar inspecciona referencias existentes; ningún comando modifica conocimiento, prioridades ni ejecuta APIs.</p>
-      <GestureTrial target={target} investigationId={investigationId} onPenetrate={()=>setPenetrating(true)}/>
+      <p className="local-notice">Ensayos locales sobre el caso simulado. Penetrar inspecciona referencias existentes; Desprender conserva referencias locales. Ningún comando modifica conocimiento, prioridades ni ejecuta APIs.</p>
+      <GestureTrial target={target} investigationId={investigationId} onPenetrate={()=>setPenetrating(true)} onDetach={onDetach}/>
     </div>}
   </section>
 }
-function GestureTrial({target,investigationId,onPenetrate}:{target:InteractionTarget|null;investigationId:string;onPenetrate:()=>void}) {
+function GestureTrial({target,investigationId,onPenetrate,onDetach}:{target:InteractionTarget|null;investigationId:string;onPenetrate:()=>void;onDetach:(command:CognitiveInteraction)=>void}) {
   const [verb,setVerb]=useState<CognitiveVerb>('penetrate')
   const [gesture,setGesture]=useState<GestureSession|null>(null)
   const active=useRef<GestureSession|null>(null)
@@ -64,18 +68,19 @@ function GestureTrial({target,investigationId,onPenetrate}:{target:InteractionTa
     const result=recordTrial(preview,target,investigationId)
     setPreview(null);setTrial(result)
     if(result?.verb==='penetrate'){onPenetrate();setMessage('Profundidad abierta. Solo se consultaron referencias del ejemplo.')}
+    else if(result?.verb==='detach'){onDetach(result);setMessage('Referencia enviada al espacio de extracción; las piezas repetidas no se duplican.')}
     else setMessage(result?'Ensayo registrado localmente. No se ejecutó el verbo cognitivo.':'La referencia cambió; vuelve a previsualizar.')
   }
   return <div className="flowfeel-trial" onKeyDown={e=>{if(e.key==='Escape'&&(active.current||preview)){e.preventDefault();e.stopPropagation();cancel()}}}>
     <div className="flowfeel-target"><span>OBJETO DE INTERACCIÓN</span><strong>{target?.label??'Sin selección'}</strong><small>{target?`${target.surface} · ${target.id} · ${target.refs.join(' / ')}`:'Selecciona una frase, nodo u operación en cualquiera de las tres superficies.'}</small></div>
-    <div className="flowfeel-verbs" aria-label="Registro de verbos">{verbs.map(v=><button type="button" key={v.id} className="flowfeel-verb" aria-pressed={verb===v.id} onClick={()=>{clearGesture();setVerb(v.id);setPreview(null);setTrial(null);setMessage('')}}><strong>{v.label}</strong><small>{v.build} · {v.id==='penetrate'?'exploración local':'mecánica pendiente'}</small><span>{v.description}</span></button>)}</div>
+    <div className="flowfeel-verbs" aria-label="Registro de verbos">{verbs.map(v=><button type="button" key={v.id} className="flowfeel-verb" aria-pressed={verb===v.id} onClick={()=>{clearGesture();setVerb(v.id);setPreview(null);setTrial(null);setMessage('')}}><strong>{v.label}</strong><small>{v.build} · {v.id==='penetrate'?'exploración local':v.id==='detach'?'extracción local':'mecánica pendiente'}</small><span>{v.description}</span></button>)}</div>
     <div className="flowfeel-gesture-zone">
       <button ref={handle} type="button" className="flowfeel-handle" disabled={!!blocked||!!preview} aria-label="Arrastrar para previsualizar; Enter o Espacio también previsualiza" onPointerDown={start} onPointerMove={move} onPointerUp={e=>finish(e)} onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>finish(e,true)} onClick={e=>{if(e.detail===0&&!active.current&&!preview)propose('keyboard')}}>
         <span className="flowfeel-ring" style={{'--gesture-progress':`${gestureProgress(gesture)*100}%`} as CSSProperties} data-active={gesture?.activated??false}><span aria-hidden="true">↔</span></span><strong>{gesture?'Arrastrando…':'Arrastra para ensayar'}</strong>
       </button>
       <div className="flowfeel-gesture-description"><strong>{verbs.find(v=>v.id===verb)?.label}</strong><span>{blocked??'Arrastra al menos 12 px y suelta, o usa la alternativa de previsualización. Escape cancela.'}</span><button type="button" className="text-button" disabled={!!blocked||!!preview||!!gesture} onClick={()=>propose('button')}>Previsualizar sin arrastrar</button></div>
     </div>
-    {preview && <div className="flowfeel-preview"><div><strong>Previsualización del comando · sin costo</strong><p>{preview.verb} → {preview.targets[0]?.id} · {preview.source}</p><small>{preview.verb==='penetrate'?'Abrir consulta las referencias del caso; no modifica el conocimiento.':'Registrar solo confirma el ensayo del protocolo; la mecánica real llegará en su build.'}</small></div><div className="flowfeel-actions"><button type="button" className="text-button" onClick={cancel}>Cancelar</button><button type="button" className="text-button flowfeel-confirm" onClick={commit}>{preview.verb==='penetrate'?'Abrir profundidad':'Registrar ensayo'}</button></div></div>}
+    {preview && <div className="flowfeel-preview"><div><strong>Previsualización del comando · sin costo</strong><p>{preview.verb} → {preview.targets[0]?.id} · {preview.source}</p><small>{preview.verb==='penetrate'?'Abrir consulta las referencias del caso; no modifica el conocimiento.':preview.verb==='detach'?'Conservar una referencia local sin alterar el original.':'Registrar solo confirma el ensayo del protocolo; la mecánica real llegará en su build.'}</small></div><div className="flowfeel-actions"><button type="button" className="text-button" onClick={cancel}>Cancelar</button><button type="button" className="text-button flowfeel-confirm" onClick={commit}>{preview.verb==='penetrate'?'Abrir profundidad':preview.verb==='detach'?'Desprender pieza':'Registrar ensayo'}</button></div></div>}
     <div role="status" aria-live="polite" className="flowfeel-status">{message}</div>
     {trial && <details className="flowfeel-trace"><summary>Último comando de prueba (JSON)</summary><pre>{JSON.stringify(trial,null,2)}</pre></details>}
   </div>

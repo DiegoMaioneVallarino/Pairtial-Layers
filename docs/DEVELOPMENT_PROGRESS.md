@@ -58,3 +58,9 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Entrega 7 de 123. Sin APIs ni dependencias nuevas. Siguiente v0.8 Detach.
 
 - Validación: cinco modelos compilados en modo estricto y pruebas superadas; 30 objetivos y sus rutas de profundidad comprobados; 23 archivos TS/TSX sin errores de sintaxis ni imports relativos faltantes. Build Vite y prueba visual en navegador pendientes por ausencia de React y del proyecto base.
+
+## v0.8 — Detach
+- Espacio de extracción plegable y colección por investigación en memoria de sesión. Arrastre desde la tarjeta de selección con fantasma, umbral de 12 px, zona de destino, preview y confirmación. Soltar fuera, cancelar o Escape no crea piezas. Alternativa de teclado y botón.
+- Las piezas son referencias con ID, origen, etiqueta y alcance simulado. Deduplicación por origen; referencias múltiples se mantienen juntas. Localizar original reactiva selección compartida; Penetrar consulta la ruta existente; Retirar no altera conocimiento. Conservación al alternar investigaciones y al salir/reabrir ejemplo; no persiste al recargar.
+- Integra el ensayo gestual de v0.6. No habilita composición, bifurcación o verificación real. Conserva estética y distribución. Entrega 8 de 123; siguiente v0.9 Confront.
+- Validación: seis modelos compilados en TypeScript estricto y pruebas superadas; extracción de 25 objetos elegibles, 25 archivos TS/TSX revisados por sintaxis e imports. Compilación Vite y prueba visual en navegador pendientes (no se dispone del proyecto base ni sus dependencias React).

@@ -10,6 +10,7 @@ import './styles/adaptive-workspace.css'
 import './styles/shared-selection.css'
 import './styles/flowfeel-lab.css'
 import './styles/penetration.css'
+import './styles/detach.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('No se encontró el elemento root')

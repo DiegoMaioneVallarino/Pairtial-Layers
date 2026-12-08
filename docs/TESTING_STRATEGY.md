@@ -12,3 +12,6 @@ v0.5: ejecutar los tres tests del README. Seleccionar C1 en Final: OP3 y OP5, C1
 v0.6: verificar en el laboratorio gesto inferior y superior al umbral, retorno por debajo del umbral, Escape, pérdida de captura, puntero ajeno, teclado, previsualización, cancelación y registro local. Cambiar objetivo o investigación debe descartar el ensayo. Comprobar que el registro no altera las tres superficies ni el conocimiento. Los valores cinéticos son experimentales. Pruebas puras en tests/interaction.test.cjs.
 
 v0.7: recorrer C1 → I1 → P1/P2 → origen; C1 → U1 → evidencia ausente; OP1 → obligaciones; probar todas las selecciones de la respuesta, abrir por gesto o acceso directo, volver con breadcrumb, botón y Escape, comprobar que selección y paneles se conservan, y que cambio de investigación o selección descarta la navegación. Comprobar movimiento reducido y teclado. Pruebas puras: tests/penetration.test.cjs.
+
+### v0.8
+Pruebas de extracción: todos los objetivos elegibles, referencias múltiples, origen rastreable, duplicados, rechazo de comandos inválidos, aislamiento entre investigaciones, retirada no destructiva, límites de zona. Pruebas manuales: arrastre, cancelación, teclado, selección cruzada, cambios de investigación y recarga.
