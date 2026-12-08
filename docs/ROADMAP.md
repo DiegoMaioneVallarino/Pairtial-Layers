@@ -17,7 +17,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 - v0.6 — Interaction Foundation · Paquete preparado; validación local pendiente
 - v0.7 — Penetrate · Paquete preparado; validación local pendiente
 - v0.8 — Detach · Paquete preparado; validación local pendiente
-- v0.9 — Confront · Pendiente
+- v0.9 — Confront · Paquete preparado; validación local pendiente
 - v0.10 — Stretch · Pendiente
 - v0.11 — Pin · Pendiente
 - v0.12 — Resume & Motion Lab · Pendiente

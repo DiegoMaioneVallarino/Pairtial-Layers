@@ -20,7 +20,7 @@ export function resolveTarget(target: SelectionTarget | null): InteractionTarget
 }
 export function eligibility(verb: CognitiveVerb, target: InteractionTarget | null): string | null {
   if (!target) return 'Selecciona un objeto del caso simulado.'
-  if (verb === 'confront') return 'Requiere selección doble; se habilitará en v0.9.'
+  if (verb === 'confront') return 'Requiere dos objetos; utiliza el comparador Enfrentar.'
   if (verb === 'resume') return 'Requiere un estado recuperable; se habilitará en v0.12.'
   if (verb === 'detach' && target.surface === 'live') return 'Selecciona una referencia de respuesta o razonamiento.'
   if (verb === 'stretch' && !target.refs.includes('U1')) return 'Selecciona una referencia a la incógnita U1.'

@@ -15,3 +15,5 @@
 - v0.5: se conserva SILVANA LAYERS mientras se decide entre este nombre y Pairtial Layers. No se cambia el branding de v0.4. Selección de lectura no implica prioridad, bloqueo, inferencia ni verificación. Se limita a referencias directas y un salto de vecindad en el grafo.
 
 - v0.8: colección de referencias local por investigación; se conserva el origen completo de cada pieza, no se fusionan automáticamente selecciones distintas. Se usa una tarjeta de arrastre en el laboratorio existente; no se redefine la distribución ni el branding.
+
+- v0.9: se conserva el nombre provisional y branding existente. El comparador estructural local no sustituye el análisis semántico futuro. Ranuras A/B independientes de la selección primaria y temporales por sesión activa; no se modifica el grafo.

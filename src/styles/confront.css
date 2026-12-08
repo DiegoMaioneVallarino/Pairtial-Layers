@@ -1,0 +1,26 @@
+.confront-workspace {border:1px solid var(--line);border-radius:8px;background:var(--panel-alt);min-width:0}
+.confront-body {display:grid;gap:10px;padding:10px;max-height:min(52vh,580px);overflow:auto}
+.confront-slots,.confront-candidates {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.confront-slot,.confront-candidate,.confront-result {display:grid;gap:6px;min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);overflow-wrap:anywhere;font-size:12px}
+.confront-slot {min-height:100px;align-content:center;border-style:dashed;background:var(--panel-alt)}
+.confront-slot[data-filled=true] {border-style:solid;border-color:var(--spectral-orange)}
+.confront-slot[data-slot=b][data-filled=true] {border-color:var(--spectral-blue)}
+.confront-slot[data-active=true] {border:1px solid transparent;background:linear-gradient(var(--selected),var(--selected)) padding-box,var(--spectral) border-box}
+.confront-slot small,.confront-grip small,.confront-result small {color:var(--muted);font-size:10px}
+.confront-grip {display:grid;gap:5px;text-align:left;touch-action:none;user-select:none;cursor:grab;padding:8px;background:var(--panel-alt);border:1px solid var(--line);border-radius:6px;color:var(--text);overflow-wrap:anywhere;min-width:0;font:inherit}
+.confront-grip:active {cursor:grabbing}
+.confront-body .flowfeel-actions {flex-wrap:wrap}
+.confront-aligned {border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.confront-row {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.confront-row:last-child {border-bottom:0}
+.confront-row>div {padding:8px;min-width:0;overflow-wrap:anywhere}
+.confront-row>div+div {border-left:1px solid var(--line)}
+.confront-row [role=columnheader] {font-weight:600;color:var(--spectral-orange)}
+.confront-row [role=columnheader]+div {color:var(--spectral-blue)}
+.confront-result p {margin:4px 0;line-height:1.5}
+.confront-detail {display:grid;gap:3px;padding:6px 0;border-bottom:1px solid var(--line)}
+.confront-detail:last-child {border-bottom:0}
+.confront-links,.confront-observation {background:var(--panel-alt);border:1px solid var(--line);border-radius:7px;padding:9px;line-height:1.5}
+.confront-links {display:grid;gap:5px}
+@media(max-width:520px){.confront-candidates{grid-template-columns:1fr}.confront-slot{padding:7px}}
+@media(prefers-reduced-motion:no-preference){.confront-slot{transition:background-color 100ms ease,border-color 100ms ease}}

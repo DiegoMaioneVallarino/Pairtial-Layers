@@ -15,3 +15,6 @@ v0.7: recorrer C1 → I1 → P1/P2 → origen; C1 → U1 → evidencia ausente; 
 
 ### v0.8
 Pruebas de extracción: todos los objetivos elegibles, referencias múltiples, origen rastreable, duplicados, rechazo de comandos inválidos, aislamiento entre investigaciones, retirada no destructiva, límites de zona. Pruebas manuales: arrastre, cancelación, teclado, selección cruzada, cambios de investigación y recarga.
+
+### v0.9
+Probar todos los pares ordenados, mismo origen rechazado, coincidencias/exclusivas, vínculos directos C1/U1, P1/P2, invalidación del preview por cambio de pareja, validación de investigación, selección y colección. Prueba manual: arrastre dentro/fuera, Escape, teclado, cambio de selección entre acoplamientos, comparación, retorno a originales, intercambio y reinicio de investigación. No confundir coincidencia con equivalencia ni diferencia de referencias con contradicción.

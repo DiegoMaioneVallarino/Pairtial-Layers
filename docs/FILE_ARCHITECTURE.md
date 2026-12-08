@@ -62,3 +62,9 @@ README.md
 - `src/interaction/flowfeel/DetachWorkspace.tsx`: tarjeta de origen, drop zone, previsualización y colección.
 - `src/styles/detach.css`: feedback espectral y fantasma de arrastre.
 - `tests/detach.test.cjs`: referencias, aislamiento, reversibilidad y geometría de destino.
+
+## v0.9 — nuevos archivos
+- `src/interaction/flowfeel/confront.model.ts`: pareja, validación de comandos de dos objetos y comparación estructural pura.
+- `src/interaction/flowfeel/ConfrontWorkspace.tsx`: acoplamiento A/B, arrastre, preview/commit, comparación alineada y navegación al origen.
+- `src/styles/confront.css`: estilos aditivos de ranuras, candidatos y comparación.
+- `tests/confront.test.cjs`: 870 parejas, contratos, límites e aislamiento.

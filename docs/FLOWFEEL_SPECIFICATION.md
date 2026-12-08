@@ -9,3 +9,6 @@ v0.7 — Penetrar: seleccionar cualquier objeto del caso, abrir profundidad dire
 
 ### v0.8 Desprender
 Gesto: arrastrar la representación de una selección de respuesta o razonamiento a la zona de extracción. Preview tras superar umbral y soltar dentro; confirmación explícita. El original se mantiene. La colección conserva referencias por investigación y permite localizar, penetrar o retirar. No se asigna veracidad, no se mueve el nodo ni se crea una nueva conclusión. Los objetos de ejecución no son extraíbles. Los parámetros visuales son experimentales; alternativa accesible mediante botón/teclado.
+
+### v0.9 Enfrentar
+Intención: comparar dos objetos sin modificar sus originales. Gesto: arrastrar una representación a cada ranura, con respuesta espectral al entrar; botón/teclado equivalentes. Acoplar solo prepara una pareja, confirmar ejecuta comparación local determinista. Selección global sigue siendo singular; ranuras independientes preservan el primer objeto al buscar el segundo. Preview, cancelación, intercambio, retirada y retorno al original son reversibles. Las coincidencias de referencias no prueban equivalencia; las exclusivas no prueban contradicción. El análisis semántico real queda para los operadores y benchmarks posteriores.
