@@ -30,3 +30,6 @@
 ## v0.15
 - Adaptadores REST sin SDK y servidor local Node 22+, con modelos configurados por cuenta, sin valores de modelo pagado por defecto. Se conserva la identidad visual.
 - Se separa el ensayo directo del runtime determinista: todavía no se crea una ejecución cognitiva a partir de una respuesta externa. Los límites y el puerto son experimentales. Costo no informado se conserva como null.
+
+## v0.16
+- Contratos v1; catálogo cerrado de IDs de Core Contracts con registro extensible por handler compatible. Challenge como primer ensayo textual, separado del runtime síncrono, y petición directa conservada. No convertir texto generado en evidencia ni unidades verificadas. Las categorías de salida planificadas son provisionales. Reutilizar paneles existentes; no modificar distribución ni branding.

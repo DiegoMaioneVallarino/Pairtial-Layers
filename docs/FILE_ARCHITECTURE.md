@@ -103,3 +103,6 @@ README.md
 - `src/styles/local-runtime.css`: estilos aditivos.
 - `tests/runtime.test.cjs`: pruebas del runtime.
 - `docs/LOCAL_RUNTIME.md`: especificación y límites.
+
+### v0.16
+`src/core/operators/registry.ts` (catálogo, registro y despacho local), `diagnosticOperators.ts` (handlers existentes extraídos), `providerTrial.ts` (preparación y ejecución confirmada de ensayos); `src/features/live-research/OperatorRegistryPanel.tsx` (inspector). `tests/operators.test.cjs`, `docs/OPERATOR_REGISTRY.md`.

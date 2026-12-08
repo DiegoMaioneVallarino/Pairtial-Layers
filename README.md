@@ -1,9 +1,16 @@
-# SILVANA LAYERS v0.15 — Provider Bridge
+# SILVANA LAYERS v0.16 — Operator Registry
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre provisional y branding plateado conservados.
 
 ```cmd
 npm install && npm run build && npm run dev
+```
+
+## Probar v0.16
+Introduce una intención sin cargar el escenario simulado. En Investigación en vivo abre Operator Registry: 13 contratos, 3 ejecutables locales, 1 ensayo con proveedor y 9 planificados. Ejecuta el diagnóstico de v0.14: conserva los tres pasos y 17 eventos, ahora despachados mediante el registro. Para Challenge, inicia el bridge como en v0.15, elige Mock, modo Challenge v1, previsualiza y confirma. Mock solo devuelve un eco, no genera objeciones reales. El modo Petición directa conserva la línea base. Los proveedores reales requieren credenciales y confirmación; pueden generar cargos. Las salidas son texto no evaluado, no unidades incorporadas al grafo. No hay scheduler asíncrono aún.
+
+```cmd
+npx tsc src/core/runtime/localRuntime.ts src/core/operators/providerTrial.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .operators-test && node tests/operators.test.cjs && rmdir /s /q .operators-test
 ```
 
 ## Probar v0.15 (dos terminales CMD)
@@ -47,4 +54,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.16 Operator Registry.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.17 Task Scheduler.

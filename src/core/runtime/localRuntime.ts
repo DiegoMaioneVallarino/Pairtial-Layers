@@ -1,5 +1,5 @@
 import { ref, refKey, transitionExecution, validateSnapshot, validateEventStream } from '../contracts'
-import type { Entity, Execution, ExecutionState, Operation, Scope, Snapshot, RuntimeEvent, RuntimeEventBody, KnowledgeUnit, ResponseComponent, Intent } from '../contracts'
+import type { Entity, Execution, ExecutionState, Operation, Scope, Snapshot, RuntimeEvent, RuntimeEventBody, ResponseComponent, Intent } from '../contracts'
 
 export interface LocalRun {
   readonly id: string
@@ -18,7 +18,8 @@ const plan = [
   { id: 'verify', operator: 'Verify', title: 'Comprobar integridad', inputRefs: [ref('intent','input')], dependsOn: [ref('operation','understand')] },
   { id: 'compose', operator: 'Compose', title: 'Componer diagnóstico local', inputRefs: [ref('intent','input')], dependsOn: [ref('operation','understand'),ref('operation','verify')] },
 ] as const
-export const normalizeIntent = (text: string): string => text.trim().replace(/\s+/gu,' ')
+import { normalizeIntent } from '../operators/diagnosticOperators'
+import { defaultRegistry } from '../operators/registry'
 const executionId = (op: Operation, attempt: number) => `${op.id}:${attempt}`
 function pending(op: Operation, attempt: number): Execution {
   return {kind:'execution',id:executionId(op,attempt),scope:op.scope,operationRef:ref('operation',op.id),attempt,state:'pending',startedAt:null,endedAt:null,error:null,usage:null}
@@ -66,22 +67,9 @@ function changeState(run: LocalRun, e: Execution, state: ExecutionState, clock: 
   const withUsage: Execution=state==='verified'||state==='failed'?{...updated,usage:{inputTokens:0,outputTokens:0,costUsd:0,durationMs:Math.max(0,Date.parse(at)-Date.parse(updated.startedAt!))}}:updated
   return record(replace(run,withUsage),{type:'execution.transitioned',executionRef:ref('execution',e.id),from:e.state,to:state},()=>Date.parse(at))
 }
-/** Closed local operator set; a registry and external providers are later builds. */
+export { normalizeIntent } from '../operators/diagnosticOperators'
 export function executeLocalOperation(op: Operation, snapshot: Snapshot): readonly Entity[] {
-  const intent=snapshot.entities.find((e):e is Intent=>e.kind==='intent'&&e.id==='input')
-  if(!intent) throw new Error('Falta intención original')
-  const normalized=normalizeIntent(intent.text)
-  const observation=(id: string,text:string):KnowledgeUnit=>({kind:'knowledge',id,scope:op.scope,knowledgeKind:'observation',text,epistemic:'unassessed',validity:'current',humanPinned:false,evidenceRefs:[]})
-  if(op.operator==='Understand') return [observation('normalized',normalized)]
-  const observed=snapshot.entities.find((e):e is KnowledgeUnit=>e.kind==='knowledge'&&e.id==='normalized')
-  if(!observed || observed.text!==normalized || !normalized) throw new Error('La normalización no conserva la intención')
-  if(op.operator==='Verify') return [observation('integrity','Comprobación local: texto normalizado no vacío y coincidente con la normalización de la entrada original. No verifica su contenido factual.')]
-  if(op.operator==='Compose') {
-    if(!snapshot.entities.some(e=>e.kind==='knowledge'&&e.id==='integrity')) throw new Error('Falta comprobación de integridad')
-    const result: ResponseComponent={kind:'response',id:'diagnostic',scope:op.scope,stage:'materialized',publication:'draft',text:`Intención normalizada: ${normalized}\n\nLongitud: ${Array.from(normalized).length} caracteres Unicode (puntos de código).\n\nDiagnóstico local: entrada no vacía y normalización comprobada. No se ha analizado ni respondido la pregunta mediante IA; no se han consultado fuentes.`,refs:[ref('intent','input'),ref('knowledge','normalized'),ref('knowledge','integrity')]}
-    return [result]
-  }
-  throw new Error(`Operador local no disponible: ${op.operator}`)
+  return defaultRegistry.executeLocal(op, snapshot)
 }
 export type LocalExecutor = (op: Operation, snapshot: Snapshot) => readonly Entity[]
 /** Executes one eligible operation synchronously. Invalid output never enters the committed snapshot. */
