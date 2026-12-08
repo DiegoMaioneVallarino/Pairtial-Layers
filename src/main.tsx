@@ -28,3 +28,5 @@ if (!root) throw new Error('No se encontró el elemento root')
 createRoot(root).render(<StrictMode><App /></StrictMode>)
 
 import './styles/reasoning-plan.css'
+
+import './styles/semantic-message.css'

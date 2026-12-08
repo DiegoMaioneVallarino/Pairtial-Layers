@@ -47,3 +47,6 @@ v0.21: comprobar segmentación literal y referencias exactas, las cinco categor�
 
 ## v0.24
 `tests/reasoning.test.cjs`: 32 subconjuntos de cinco átomos, dependencias y capas, confirmación, snapshots canónicos, ciclos, referencias inexistentes, contexto vacío y obligaciones intactas. Comprobar visualmente la inspección de entradas, retirada de confirmación y desmontaje al cambiar selección. No confundir con una evaluación de razonamiento.
+
+## v0.25
+`tests/semantic.test.cjs`: 32 subconjuntos, 12 combinaciones de proveedor/límite de ensayo, selección de citas, requisitos obligatorios, propuestas sin verificar, rechazo de JSON/referencias inválidas, cancelación y snapshots canónicos. Verificar en navegador el encadenamiento y desmontaje del panel; probar APIs reales solo con autorización.

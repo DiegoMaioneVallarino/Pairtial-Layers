@@ -1,4 +1,4 @@
-# Pairtial Layers v0.24 — Reasoning Plan
+# Pairtial Layers v0.25 — Semantic Message
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.24
+## Probar v0.25
+Confirma IntentPacket, ContextPacket, KnowledgePacket y ReasoningPlan. Abre Semantic Message y elige Organizar significado local. Inspecciona citas, objetivos y límites; las citas se pueden excluir, los límites y objetivos no. Revisa y confirma el paquete. Comprueba el JSON: los componentes semánticos son borradores y las obligaciones siguen abiertas. Opcionalmente conecta el servidor de proveedores, previsualiza y confirma una petición generativa; incluye explícitamente las propuestas deseadas. No hay verificación factual ni ejecución del DAG, y una llamada real puede generar cargos. Consulta docs/SEMANTIC_MESSAGE.md.
+
+```cmd
+npx tsc src/core/pipeline/semanticMessage.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .semantic-test && node tests/semantic.test.cjs && rmdir /s /q .semantic-test
+```
+
+## Probar v0.24 (referencia histórica)
 Completa las tres etapas previas y confirma KnowledgePacket. Abre Reasoning Plan, construye el plan, inspecciona las operaciones por nivel y sus referencias, revisa los objetivos sin átomos coincidentes y confirma. Comprueba en JSON que se añaden operaciones propuestas, pero no intentos ni inferencias. Prueba retirar la confirmación del KnowledgePacket y volver a preparar con otros átomos. No se necesitan API ni servidor. Consulta docs/REASONING_PLAN.md.
 
 ```cmd
@@ -110,4 +117,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.25 Semantic Message.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.26 Response Assembly.

@@ -9,3 +9,6 @@ Primer plan determinista de tres operadores locales, basado en Core Contracts; a
 
 ## Corte G1 · v0.24
 IntentPacket → ContextPacket → KnowledgePacket → ReasoningPlan. Los pasos son operaciones propuestas con entradas existentes y dependencias explícitas; no equivalen a inferencias ni ejecuciones. Semantic Message consumirá el plan confirmado en el siguiente corte.
+
+## v0.25
+ReasoningPlan → SemanticMessage: bloques tipados con roles, estado, objetivos y referencias; materialización semántica de borrador. La propuesta externa no equivale a ejecución de operadores. Response Assembly debe consumir el paquete completo para preservar sus etiquetas epistemológicas y los límites.

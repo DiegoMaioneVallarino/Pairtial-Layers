@@ -145,3 +145,9 @@ README.md
 - `src/features/live-research/ReasoningPlanPanel.tsx`: inspector subordinado al KnowledgePacket.
 - `src/styles/reasoning-plan.css`: estilos acotados al panel.
 - `tests/reasoning.test.cjs`, `docs/REASONING_PLAN.md`: pruebas y especificación.
+
+## v0.25
+- `src/core/pipeline/semanticMessage.ts`: contrato, composición local, petición/decodificación externa y confirmación.
+- `src/features/live-research/SemanticMessagePanel.tsx`: revisión subordinada al ReasoningPlan.
+- `src/styles/semantic-message.css`: estilos acotados.
+- `tests/semantic.test.cjs`, `docs/SEMANTIC_MESSAGE.md`: pruebas y especificación.

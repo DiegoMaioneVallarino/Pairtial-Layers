@@ -59,3 +59,6 @@ Provisional: corpus textual en memoria, puntuación por ganancia léxica margina
 
 ## v0.24 — Plan inicial
 Provisional: coincidencias léxicas sobre citas seleccionadas, Trace, una rama por fragmento (Challenge/Compare/Derive), Verify y Compose. Cuatro niveles topológicos, sin ejecución, sin salidas ficticias ni alteración del diseño global. La ausencia de coincidencia es un límite del corpus, no una prueba de insuficiencia lógica.
+
+## v0.25 — Mensaje semántico inicial
+Provisional: seis roles, requisitos y límites obligatorios, cita literal local y propuesta externa opcional, excluida inicialmente; máximo 60 propuestas, 1600 unidades por texto, 2048 tokens solicitados en UI. Referencia válida no implica apoyo semántico. Una llamada generativa no equivale a ejecutar el DAG. No se modifican obligaciones ni diseño global.

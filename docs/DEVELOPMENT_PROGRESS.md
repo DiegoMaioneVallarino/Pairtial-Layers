@@ -151,3 +151,8 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Plan determinista derivado del KnowledgePacket, una rama por fragmento de intención, niveles topológicos y referencias a candidatos e incógnitas; materialización de operaciones propuestas sin ejecución.
 - 22 suites de modelo/transporte superadas (32 subconjuntos nuevos), verificación de ciclos, referencias, obligaciones abiertas y contexto vacío. Vite/navegador pendientes.
 - Entrega 24/123; siguiente v0.25 Semantic Message.
+
+## v0.25 — Semantic Message
+- Quinta transformación G1: significado local extractivo y propuesta generativa por bridge, seis roles, referencias a objetivos y átomos, conservación obligatoria de requisitos y límites; ResponseComponent semánticos de borrador. No ejecuta DAG ni verifica afirmaciones. Paquete temporal y propuestas externas excluidas inicialmente.
+- Validación: 23 suites superadas, 32 subconjuntos locales y 12 combinaciones externas de ensayo; 66 TS/TSX revisados por sintaxis/imports. Vite, navegador y APIs reales pendientes.
+- Entrega 25/123; siguiente v0.26 Response Assembly.

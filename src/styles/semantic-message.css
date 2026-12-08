@@ -1,0 +1,7 @@
+.semantic-message { margin-top:8px; }
+.semantic-message .semantic-group { border:1px solid var(--line); border-radius:8px; padding:6px; }
+.semantic-message .semantic-block { display:grid; gap:5px; padding:6px 0; overflow-wrap:anywhere; }
+.semantic-message .semantic-block .provider-card { text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; }
+.semantic-message .semantic-block .provider-card[aria-pressed=true] { border-color:var(--spectral-purple); }
+.semantic-message .semantic-block .provider-card:disabled { opacity:.9; }
+.semantic-message pre { max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
