@@ -62,3 +62,7 @@ Provisional: coincidencias léxicas sobre citas seleccionadas, Trace, una rama p
 
 ## v0.25 — Mensaje semántico inicial
 Provisional: seis roles, requisitos y límites obligatorios, cita literal local y propuesta externa opcional, excluida inicialmente; máximo 60 propuestas, 1600 unidades por texto, 2048 tokens solicitados en UI. Referencia válida no implica apoyo semántico. Una llamada generativa no equivale a ejecutar el DAG. No se modifican obligaciones ni diseño global.
+
+## v0.26 — Ensamblaje inicial
+- Dos órdenes de roles, sin reescritura. Cada bloque genera un componente materializado de borrador; etiquetas conservadas incluso en TXT.
+- Canal de sesión y retirada por propietario de instancia, sin persistencia ni publicación. Mantener layout y branding, añadir únicamente la funcionalidad de ensamblaje en paneles existentes.

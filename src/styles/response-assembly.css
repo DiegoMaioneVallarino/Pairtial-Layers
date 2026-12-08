@@ -1,0 +1,10 @@
+.response-assembly {margin-top:8px}
+.response-assembly .provider-card[aria-pressed=true] {border-color:var(--spectral-purple)}
+.assembly-preview-part,.assembly-part {padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.assembled-response {margin-top:16px;min-width:0}
+.assembly-part {border-left:2px solid var(--spectral-purple);padding-left:10px}
+.assembly-evidence,.assembly-uncertainty {border-left-color:var(--spectral-blue)}
+.assembly-requirement,.assembly-thesis {border-left-color:var(--spectral-orange)}
+.assembly-text,.assembly-preview-part p {white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.assembly-part small,.assembly-preview-part small {color:var(--muted)}
+.assembled-response pre {max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}

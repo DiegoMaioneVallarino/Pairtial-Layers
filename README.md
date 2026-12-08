@@ -1,4 +1,4 @@
-# Pairtial Layers v0.25 — Semantic Message
+# Pairtial Layers v0.26 — Response Assembly
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.25
+## Probar v0.26
+Confirma los cinco paquetes previos hasta SemanticMessage. En Response Assembly elige Respuesta primero o Evidencia primero, revisa todos los bloques y confirma. En Respuesta central aparece el borrador materializado, con etiquetas de incertidumbre, procedencia, snapshot JSON y exportación TXT. Retira el borrador o el mensaje semántico; la superficie central vuelve a mostrar solo la intención. Cambia de investigación y comprueba aislamiento. No hay nuevas llamadas API, reescritura generativa ni publicación verificada. Consulta docs/RESPONSE_ASSEMBLY.md.
+
+```cmd
+npx tsc src/core/pipeline/responseAssembly.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .assembly-test && node tests/assembly.test.cjs && rmdir /s /q .assembly-test
+```
+
+## Probar v0.25 (referencia histórica)
 Confirma IntentPacket, ContextPacket, KnowledgePacket y ReasoningPlan. Abre Semantic Message y elige Organizar significado local. Inspecciona citas, objetivos y límites; las citas se pueden excluir, los límites y objetivos no. Revisa y confirma el paquete. Comprueba el JSON: los componentes semánticos son borradores y las obligaciones siguen abiertas. Opcionalmente conecta el servidor de proveedores, previsualiza y confirma una petición generativa; incluye explícitamente las propuestas deseadas. No hay verificación factual ni ejecución del DAG, y una llamada real puede generar cargos. Consulta docs/SEMANTIC_MESSAGE.md.
 
 ```cmd

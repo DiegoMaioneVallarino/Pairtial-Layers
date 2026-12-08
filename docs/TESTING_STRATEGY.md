@@ -50,3 +50,6 @@ v0.21: comprobar segmentación literal y referencias exactas, las cinco categor�
 
 ## v0.25
 `tests/semantic.test.cjs`: 32 subconjuntos, 12 combinaciones de proveedor/límite de ensayo, selección de citas, requisitos obligatorios, propuestas sin verificar, rechazo de JSON/referencias inválidas, cancelación y snapshots canónicos. Verificar en navegador el encadenamiento y desmontaje del panel; probar APIs reales solo con autorización.
+
+## v0.26
+Compilar `responseAssembly.ts` en TypeScript estricto y ejecutar `tests/assembly.test.cjs`; 128 casos y fixture externo. Probar manualmente confirmación, cambio de orden, retiro, cambio de intención/investigación, escenario simulado y exportación. No se ha probado UI en navegador.

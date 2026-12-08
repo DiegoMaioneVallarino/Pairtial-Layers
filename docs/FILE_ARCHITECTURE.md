@@ -151,3 +151,9 @@ README.md
 - `src/features/live-research/SemanticMessagePanel.tsx`: revisión subordinada al ReasoningPlan.
 - `src/styles/semantic-message.css`: estilos acotados.
 - `tests/semantic.test.cjs`, `docs/SEMANTIC_MESSAGE.md`: pruebas y especificación.
+
+## v0.26
+- `src/core/pipeline/responseAssembly.ts`: ensamblaje, validación y materialización.
+- `src/features/response/AssemblyContext.tsx`, `AssembledResponse.tsx`: canal y vista central.
+- `src/features/live-research/ResponseAssemblyPanel.tsx`, `src/styles/response-assembly.css`: preparación y estilos acotados.
+- `tests/assembly.test.cjs`, `docs/RESPONSE_ASSEMBLY.md`.

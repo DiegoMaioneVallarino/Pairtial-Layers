@@ -156,3 +156,9 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Quinta transformación G1: significado local extractivo y propuesta generativa por bridge, seis roles, referencias a objetivos y átomos, conservación obligatoria de requisitos y límites; ResponseComponent semánticos de borrador. No ejecuta DAG ni verifica afirmaciones. Paquete temporal y propuestas externas excluidas inicialmente.
 - Validación: 23 suites superadas, 32 subconjuntos locales y 12 combinaciones externas de ensayo; 66 TS/TSX revisados por sintaxis/imports. Vite, navegador y APIs reales pendientes.
 - Entrega 25/123; siguiente v0.26 Response Assembly.
+
+## v0.26 — Response Assembly
+- Ensamblaje determinista del SemanticMessage, conservación de textos, estados, requisitos y referencias; dos órdenes y confirmación explícita.
+- Borrador materializado en la superficie Respuesta, inspección y exportación TXT; retiro vinculado al ciclo de vida del paquete.
+- Pruebas: 128 combinaciones y fixture externo, 24 suites totales; compilación Vite y navegador pendientes.
+- Entrega 26/123; siguiente v0.27 Verification & Intervention.
