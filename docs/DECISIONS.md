@@ -66,3 +66,7 @@ Provisional: seis roles, requisitos y límites obligatorios, cita literal local 
 ## v0.26 — Ensamblaje inicial
 - Dos órdenes de roles, sin reescritura. Cada bloque genera un componente materializado de borrador; etiquetas conservadas incluso en TXT.
 - Canal de sesión y retirada por propietario de instancia, sin persistencia ni publicación. Mantener layout y branding, añadir únicamente la funcionalidad de ensamblaje en paneles existentes.
+
+
+## v0.27 — Verification & Intervention
+- Auditoría determinista: éxito estructural no implica verdad ni satisfacción; seis códigos de hallazgo. La intervención solo retira propuestas opcionales, conserva citas y obligaciones, requiere preview y confirmación. No se añaden nuevas llamadas ni se altera layout global. Sin persistencia del historial de intervención.

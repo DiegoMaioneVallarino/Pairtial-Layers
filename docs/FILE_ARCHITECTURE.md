@@ -157,3 +157,9 @@ README.md
 - `src/features/response/AssemblyContext.tsx`, `AssembledResponse.tsx`: canal y vista central.
 - `src/features/live-research/ResponseAssemblyPanel.tsx`, `src/styles/response-assembly.css`: preparación y estilos acotados.
 - `tests/assembly.test.cjs`, `docs/RESPONSE_ASSEMBLY.md`.
+
+
+## v0.27 — Verification & Intervention
+- `src/core/pipeline/verification.ts`: auditoría canónica, hallazgos, cobertura de propuestas y retirada selectiva.
+- `src/features/live-research/VerificationPanel.tsx`: inspector y previsualización subordinados al ensamblaje confirmado.
+- `tests/verification.test.cjs`, `docs/VERIFICATION_INTERVENTION.md`.

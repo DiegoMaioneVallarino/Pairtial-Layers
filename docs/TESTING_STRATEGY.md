@@ -53,3 +53,7 @@ v0.21: comprobar segmentación literal y referencias exactas, las cinco categor�
 
 ## v0.26
 Compilar `responseAssembly.ts` en TypeScript estricto y ejecutar `tests/assembly.test.cjs`; 128 casos y fixture externo. Probar manualmente confirmación, cambio de orden, retiro, cambio de intención/investigación, escenario simulado y exportación. No se ha probado UI en navegador.
+
+
+## v0.27 — Verification & Intervention
+64 auditorías locales y tres subconjuntos no vacíos de dos propuestas externas de ensayo; verificar integridad, conservación de obligaciones/citas, rechazo de cambios y previews obsoletas. En navegador: confirmar borrador, auditar, retirar propuesta, comprobar actualización central, cambiar orden y comprobar que no reaparece; retirar mensaje y comprobar desmontaje. No son pruebas factuales.

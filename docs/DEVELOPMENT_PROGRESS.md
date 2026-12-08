@@ -162,3 +162,9 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Borrador materializado en la superficie Respuesta, inspección y exportación TXT; retiro vinculado al ciclo de vida del paquete.
 - Pruebas: 128 combinaciones y fixture externo, 24 suites totales; compilación Vite y navegador pendientes.
 - Entrega 26/123; siguiente v0.27 Verification & Intervention.
+
+
+## v0.27 — Verification & Intervention
+- Séptima transformación G1: auditoría canónica del ensamblaje, hallazgos tipados, asociación objetivo/propuesta, referencias documentales y obligaciones abiertas. Retirada selectiva con previsualización, confirmación, rechazo de versiones obsoletas y actualización del borrador central.
+- Entrega 27/123; siguiente v0.28 Experimental Gate G1. No se ejecuta el DAG ni se verifica verdad o consistencia semántica. No implica haber superado G1.
+- Validación: 25 suites superadas, 64 auditorías locales y tres intervenciones de prueba; 72 TS/TSX revisados por sintaxis/imports. Vite, navegador y APIs reales pendientes.

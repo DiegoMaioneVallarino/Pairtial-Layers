@@ -1,4 +1,4 @@
-# Pairtial Layers v0.26 — Response Assembly
+# Pairtial Layers v0.27 — Verification & Intervention
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.26
+## Probar v0.27
+Confirma los seis paquetes anteriores. En Response Assembly confirma el borrador y abre Verification & Intervention. Pulsa Auditar respuesta. Comprueba integridad estructural, propuestas sin evaluar, objetivos sin propuesta asociada, fuentes sin verificar y obligaciones abiertas. Si has incluido propuestas generativas en v0.25, selecciona una o varias para retirar, previsualiza y confirma; el borrador central se actualiza sin modificar citas ni obligaciones. Vuelve a auditar. No se realiza verificación factual, evaluación semántica, ni ejecución del DAG. La intervención es temporal; para restaurar una propuesta, vuelve a confirmar el mensaje semántico original. No hay llamadas adicionales. Consulta docs/VERIFICATION_INTERVENTION.md.
+
+```cmd
+npx tsc src/core/pipeline/verification.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .verification-test && node tests/verification.test.cjs && rmdir /s /q .verification-test
+```
+
+## Probar v0.26 (referencia histórica)
 Confirma los cinco paquetes previos hasta SemanticMessage. En Response Assembly elige Respuesta primero o Evidencia primero, revisa todos los bloques y confirma. En Respuesta central aparece el borrador materializado, con etiquetas de incertidumbre, procedencia, snapshot JSON y exportación TXT. Retira el borrador o el mensaje semántico; la superficie central vuelve a mostrar solo la intención. Cambia de investigación y comprueba aislamiento. No hay nuevas llamadas API, reescritura generativa ni publicación verificada. Consulta docs/RESPONSE_ASSEMBLY.md.
 
 ```cmd
