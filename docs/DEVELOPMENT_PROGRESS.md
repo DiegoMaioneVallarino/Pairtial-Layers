@@ -168,3 +168,9 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Séptima transformación G1: auditoría canónica del ensamblaje, hallazgos tipados, asociación objetivo/propuesta, referencias documentales y obligaciones abiertas. Retirada selectiva con previsualización, confirmación, rechazo de versiones obsoletas y actualización del borrador central.
 - Entrega 27/123; siguiente v0.28 Experimental Gate G1. No se ejecuta el DAG ni se verifica verdad o consistencia semántica. No implica haber superado G1.
 - Validación: 25 suites superadas, 64 auditorías locales y tres intervenciones de prueba; 72 TS/TSX revisados por sintaxis/imports. Vite, navegador y APIs reales pendientes.
+
+## v0.28 — Experimental Gate G1
+- Entrega 28 de 123: instrumento G1-pilot-v1. Preparación de los 60 diseños, 12 reservadas para agregado. B controlada (1×2048) frente a Layers (2×1024), dos propuestas independientes, unión exacta con procedencia, ensamblaje y auditoría. Registro durable por llamada, errores e interrupciones, métricas nulas, evaluación humana y exportación.
+- No confundir entrega de la build con superar G1. El roadmap maestro exige tareas largas y resultados competitivos reales. Este piloto acotado y sus umbrales son provisionales. Sin APIs de pago durante validación ni resultados precargados. DAG semántico no ejecutado; latencia parcial, sin preparación inicial ni espera humana.
+- Siguiente v0.29 Multidimensional Intent; analizar resultados G1 antes de ampliar estrategia.
+- Validación realizada: 26 suites superadas (25 previas y G1), 60 diseños canónicos, 12 pares reservados con transporte de fixture, tres ramas de veredicto más pendiente, fallos e interrupciones, 74 TS/TSX sin errores de sintaxis/imports relativos. Compilación completa Vite, pruebas visuales y evaluación real pendientes.

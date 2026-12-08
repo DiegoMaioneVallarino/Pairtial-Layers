@@ -1,4 +1,4 @@
-# Pairtial Layers v0.27 — Verification & Intervention
+# Pairtial Layers v0.28 — Experimental Gate G1
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,17 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.27
+## Probar v0.28 — Experimental Gate G1
+
+Abre Experimental Gate G1 dentro de Investigación en vivo, incluso sin intención activa. El banco de 60 tareas se conserva. Empieza por T01 de desarrollo: selecciona proveedor real, aporta un corpus textual opcional y prepara el protocolo. Inspecciona los tres prompts exactos y confirma el diseño; todavía no se envían llamadas. Para ejecución real inicia en otra terminal `node --env-file=server/provider.env server/provider-server.mjs` (Node 22+, credenciales previamente configuradas en servidor; no compartir claves). En el frontend usa `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Confirma cada llamada explícitamente: B = 1 × 2048 tokens solicitados; Layers = 2 × 1024, independientes en información y despachadas en serie. Pueden generar cargos; no hay retries automáticos. Revisa los textos, califica con rúbrica y justificación, revela metadatos y registra costos observados solo si son conocidos. Exporta el registro. Sin servidor se puede preparar e inspeccionar el diseño, no completar el ensayo competitivo. No ejecutar reservadas hasta fijar el protocolo y comprobar los ensayos de desarrollo. Ver docs/EXPERIMENTAL_GATE_G1.md.
+
+**G1-pilot-v1**: 12 parejas reservadas, mismo proveedor/modelo reportado, referencia B acotada a recuperación textual y presupuesto total de salida igual. Dos propuestas independientes, unión exacta y auditoría estructural, sin ejecución del DAG. Umbrales provisionales, no certificación estadística ni evaluación completa de tareas largas. Pendiente de datos reales. Todas las pruebas nuevas emplean respuestas de fixture; no hay costos API ni resultados competitivos precargados.
+
+```cmd
+npx tsc src/core/experiments/gateG1.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .g1-test && node tests/g1.test.cjs && rmdir /s /q .g1-test
+```
+
+## Probar v0.27 (referencia histórica)
 Confirma los seis paquetes anteriores. En Response Assembly confirma el borrador y abre Verification & Intervention. Pulsa Auditar respuesta. Comprueba integridad estructural, propuestas sin evaluar, objetivos sin propuesta asociada, fuentes sin verificar y obligaciones abiertas. Si has incluido propuestas generativas en v0.25, selecciona una o varias para retirar, previsualiza y confirma; el borrador central se actualiza sin modificar citas ni obligaciones. Vuelve a auditar. No se realiza verificación factual, evaluación semántica, ni ejecución del DAG. La intervención es temporal; para restaurar una propuesta, vuelve a confirmar el mensaje semántico original. No hay llamadas adicionales. Consulta docs/VERIFICATION_INTERVENTION.md.
 
 ```cmd
@@ -131,4 +141,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.26 Response Assembly.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.29 Multidimensional Intent, sujeto al análisis de G1.

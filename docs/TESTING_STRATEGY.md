@@ -57,3 +57,6 @@ Compilar `responseAssembly.ts` en TypeScript estricto y ejecutar `tests/assembly
 
 ## v0.27 — Verification & Intervention
 64 auditorías locales y tres subconjuntos no vacíos de dos propuestas externas de ensayo; verificar integridad, conservación de obligaciones/citas, rechazo de cambios y previews obsoletas. En navegador: confirmar borrador, auditar, retirar propuesta, comprobar actualización central, cambiar orden y comprobar que no reaparece; retirar mensaje y comprobar desmontaje. No son pruebas factuales.
+
+## v0.28 — Piloto G1
+Validar los 60 diseños del banco, equivalencia del presupuesto solicitado, dos solicitudes independientes, deduplicación trazable, registro por llamada, fallos/cancelaciones, persistencia, métricas desconocidas y cuatro estados del agregado mediante transporte de ensayo. Pruebas de fixture no son resultados de benchmark. Evaluación real, tareas largas y Vite/navegador pendientes.

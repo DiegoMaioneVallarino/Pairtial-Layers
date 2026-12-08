@@ -70,3 +70,6 @@ Provisional: seis roles, requisitos y límites obligatorios, cita literal local 
 
 ## v0.27 — Verification & Intervention
 - Auditoría determinista: éxito estructural no implica verdad ni satisfacción; seis códigos de hallazgo. La intervención solo retira propuestas opcionales, conserva citas y obligaciones, requiere preview y confirmación. No se añaden nuevas llamadas ni se altera layout global. Sin persistencia del historial de intervención.
+
+## v0.28 — Decisiones provisionales G1
+Piloto con las 12 reservadas existentes; una pareja por tarea, 1×2048 frente a 2×1024 tokens de salida solicitados, orden alternado, selección fija, sin intervención humana post hoc, B con recuperación textual compartida. Umbrales descriptivos Δ≥0.25/4, costo≤1.5×, tiempo parcial≤2×. Se exige modelo reportado equivalente, datos completos y rúbrica. No son criterios científicos acordados ni certificación de G1. Se conserva layout y branding.

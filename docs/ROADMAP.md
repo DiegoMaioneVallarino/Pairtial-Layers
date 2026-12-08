@@ -42,7 +42,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 - v0.25 — Semantic Message · Paquete preparado; significado local y propuesta generativa, referencias, límites conservados y borrador semántico; ejecución de ramas y verificación pendientes
 - v0.26 — Response Assembly · Paquete preparado; ensamblaje fiel, dos órdenes, borrador central, procedencia y TXT; verificación pendiente
 - v0.27 — Verification & Intervention · Paquete preparado; auditoría estructural y retirada selectiva; evaluación semántica/factual pendiente
-- v0.28 — Experimental Gate G1 · Pendiente
+- v0.28 — Experimental Gate G1 · Instrumento piloto preparado; comparación B local vs Layers con dos llamadas independientes y presupuesto solicitado igual; G1 original pendiente de evaluación real y tareas largas
 
 ## 5. Intenciones y No-Form Feel
 

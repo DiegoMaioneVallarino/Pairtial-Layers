@@ -1,3 +1,4 @@
+import GateG1Panel from './GateG1Panel'
 import IntentExtractionPanel from './IntentExtractionPanel'
 import ExperimentalPanel from './ExperimentalPanel'
 import CheckpointPanel from './CheckpointPanel'
@@ -18,5 +19,6 @@ export default function LiveResearchSurface({ investigation }: { investigation: 
       <span className="empty-label">Runtime local y bridge de proveedores disponibles</span>
     </div><CheckpointPanel key={investigation.id+":manual"} investigationId={investigation.id} mode="manual" run={null}/><CheckpointPanel key={investigation.id+":scheduler"} investigationId={investigation.id} mode="scheduler" run={null}/></>}
     <ExperimentalPanel/>
+    <GateG1Panel/>
   </Surface>
 }

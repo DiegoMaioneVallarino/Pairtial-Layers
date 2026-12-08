@@ -6,10 +6,10 @@ export default function AppShell({ children }: { children: ReactNode }) {
       <header className="app-header">
         <div className="wordmark"><span>PAIRTIAL <b>LAYERS</b></span></div>
         <span className="app-subtitle">Entorno experimental de razonamiento</span>
-        <div className="build-label"><span className="status-dot"/> <span>v0.27 · Verification & Intervention</span></div>
+        <div className="build-label"><span className="status-dot"/> <span>v0.28 · Experimental Gate G1</span></div>
       </header>
       <main className="app-main">{children}</main>
-      <footer className="app-footer"><span>Cognitive Runtime · Build 25 de 123</span><span>Bridge local · conexión bajo demanda</span></footer>
+      <footer className="app-footer"><span>Cognitive Runtime · Build 28 de 123</span><span>Bridge local · conexión bajo demanda</span></footer>
     </div>
   )
 }

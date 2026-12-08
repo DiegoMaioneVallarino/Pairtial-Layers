@@ -163,3 +163,6 @@ README.md
 - `src/core/pipeline/verification.ts`: auditoría canónica, hallazgos, cobertura de propuestas y retirada selectiva.
 - `src/features/live-research/VerificationPanel.tsx`: inspector y previsualización subordinados al ensamblaje confirmado.
 - `tests/verification.test.cjs`, `docs/VERIFICATION_INTERVENTION.md`.
+
+## v0.28 — Experimental Gate G1
+`src/core/experiments/gateG1.ts`: protocolo pareado, registro durable, comparabilidad y resumen; `src/features/live-research/GateG1Panel.tsx`: panel aditivo; `src/core/pipeline/semanticMessage.ts`: dos focos independientes y unión exacta trazable; `tests/g1.test.cjs`; `docs/EXPERIMENTAL_GATE_G1.md`.
