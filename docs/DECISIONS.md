@@ -26,3 +26,7 @@
 
 - v0.13: contratos puros sin dependencias. Scope de una investigación/revisión, IDs por tipo, origen explícito, eventos contiguos desde 1 y estado cancelled adicional. Estos detalles técnicos son provisionales; no se impone aún una estrategia de persistencia. Retry es un nuevo intento; verified de ejecución no equivale a verdad. No se modifica la interfaz ni la interacción; el adaptador sintético es un puente probado fuera de UI.
 - v0.14: plan determinista fijo, ejecución manual síncrona en el navegador, run aislado e in-memory. Tres operadores provisionales no semánticos; diagnóstico en panel live, no respuesta de IA. Cancelación solo pending, retry solo failed. Reloj local; eventos de traza sin replay completo. No cambia branding/layout; controles aditivos de ejecución. No se introduce servidor ni proveedor hasta las siguientes builds.
+
+## v0.15
+- Adaptadores REST sin SDK y servidor local Node 22+, con modelos configurados por cuenta, sin valores de modelo pagado por defecto. Se conserva la identidad visual.
+- Se separa el ensayo directo del runtime determinista: todavía no se crea una ejecución cognitiva a partir de una respuesta externa. Los límites y el puerto son experimentales. Costo no informado se conserva como null.

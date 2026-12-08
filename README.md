@@ -1,10 +1,18 @@
-# SILVANA LAYERS v0.14 — Local Runtime
+# SILVANA LAYERS v0.15 — Provider Bridge
 
-Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias adicionales ni APIs. Nombre provisional y branding plateado conservados.
+Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre provisional y branding plateado conservados.
 
 ```cmd
 npm install && npm run build && npm run dev
 ```
+
+## Probar v0.15 (dos terminales CMD)
+
+Primero prueba sin claves. Desde la raíz: `node server/provider-server.mjs`. En otra terminal: `npm install && npm run build && npm run dev -- --host 127.0.0.1 --port 5173 --strictPort`. Introduce una intención, abre Provider Bridge en Investigación en vivo, conecta servidor, elige Ensayo local, previsualiza y confirma. Debe devolver el eco etiquetado, cero tokens y costo cero.
+
+Para proveedores reales: `copy server\provider.env.example server\provider.env && notepad server\provider.env` (solo si el archivo no existe; no sobrescribir claves). Configura clave y modelo, guarda y arranca `node --env-file=server/provider.env server/provider-server.mjs`. No compartas claves ni las incluyas en variables VITE_. Revisa la intención y confirma explícitamente la llamada; puede generar cargos. La cancelación no garantiza que no haya consumo. Costo desconocido, no se calcula. Lee docs/PROVIDER_BRIDGE.md.
+
+Pruebas: `node tests/provider.test.mjs`. Se probaron respuestas de ensayo y servidor HTTP local, no se consumieron APIs.
 
 ## Probar v0.14
 1. Sin cargar el caso simulado, introduce una intención y pulsa Mostrar intención.
@@ -39,4 +47,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.15 Provider Bridge.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.16 Operator Registry.
