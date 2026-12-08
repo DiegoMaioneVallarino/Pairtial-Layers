@@ -1,0 +1,4 @@
+.intent-extraction .intent-item { width:100%; white-space:pre-wrap; }
+.intent-extraction .intent-item small { color:var(--muted); }
+.intent-extraction .intent-item[aria-pressed=true] { border-color:var(--spectral-purple); }
+.intent-extraction pre { font-size:10px; max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }

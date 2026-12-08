@@ -45,3 +45,8 @@
 - Backend provisional localStorage, separado por origen y con formato v1. Guardado automático de biblioteca; checkpoint explícito y reemplazable por modo e investigación. No se reanuda ejecución ni se almacena información de proveedores. Límites y riesgos en PERSISTENCE_FOUNDATION.md.
 
 - v0.20: banco v1 de 6 áreas, 8+2 tareas por área, reserva no secreta. A/B/C según roadmap maestro, external separado. Rúbrica humana de cuatro dimensiones 0–4, media simple provisional, sin ranking global. Registro global local, captura manual con 200 entradas y límite serializado de 1M caracteres. Campos desconocidos null. Mantener UI existente.
+
+## v0.21
+- Primer extractor usa reglas léxicas conservadoras y una ruta generativa optativa. JSON estricto, citas únicas exactas y offsets UTF-16. La categoría propuesta no es un hecho verificado.
+- Aceptación humana de fragmentos; solo obligaciones/restricciones literales seleccionadas se materializan como obligaciones abiertas. Inferencias son hipótesis y no se seleccionan por defecto.
+- Límite provisional 12 000 unidades UTF-16 de entrada, 80 fragmentos locales, 40 externos y 2048 tokens de salida solicitados desde UI. Snapshot independiente de revisión 0; temporal, sin fusión automática con el runtime.

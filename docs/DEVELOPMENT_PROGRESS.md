@@ -131,3 +131,8 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Banco de 60 tareas (48 desarrollo / 12 reservadas), seis áreas y criterios específicos. Registro A/B/C conforme al roadmap maestro y categoría externa independiente. Captura manual/archivo TXT, metadatos opcionales, rúbrica 0–4, etiquetas ocultables, contraste y exportación JSON; persistencia global local. No realiza llamadas ni demuestra calidad.
 - Entrega 20 de 123; Fase III entregada como infraestructura inicial, aún sin validar APIs reales ni alcanzar SQLite/runtime de servidor del alcance objetivo. Siguiente v0.21 Intent Extraction.
 - Validación v0.20: 18 suites superadas (incluidas las 17 anteriores), 56 archivos TS/TSX revisados por sintaxis/imports. Compilación completa Vite y prueba visual pendientes. Sin llamadas externas durante la validación.
+
+## v0.21 — Intent Extraction
+- Primer paso G1: extracción léxica local y propuesta estructurada vía bridge externo, citas exactas y únicas para la salida externa, posiciones UTF-16, clasificación revisable, selección y confirmación humana, inferencias no obligatorias, snapshot tipado independiente.
+- 19 suites superadas; 60 tareas del banco procesadas localmente con cobertura textual y snapshots válidos; 12 combinaciones proveedor/límite con transporte inyectado. 58 archivos TS/TSX revisados por sintaxis/imports. Sin llamadas reales ni validación de Vite/navegador.
+- Entrega 21/123; siguiente v0.22 Minimal Retrieval. El paquete es temporal; no se integra aún con el scheduler ni las superficies centrales.

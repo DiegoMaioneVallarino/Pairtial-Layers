@@ -1,4 +1,4 @@
-# Pairtial Layers v0.20 — Experimental Foundation
+# Pairtial Layers v0.21 — Intent Extraction
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.20
+## Probar v0.21
+Envía una intención sin cargar el escenario simulado. Abre Intent Extraction en Investigación en vivo. Elige Explorar localmente: inspecciona las citas, sus posiciones y categorías propuestas; incluye/excluye fragmentos mediante tarjetas. Revisa y confirma el paquete; abre el JSON del snapshot. La extracción local usa reglas léxicas, no IA. Para una extracción externa, inicia el bridge con las credenciales configuradas (ver v0.15), abre Proveedores externos, selecciona uno disponible, previsualiza y confirma explícitamente el consumo. Se requiere JSON estricto con citas exactas y únicas; una salida inválida no sustituye el borrador anterior. Mock no es un extractor. Los fragmentos inferidos no se seleccionan por defecto ni se convierten en requisitos obligatorios. El paquete vive en el panel, no se persiste ni se conecta todavía al scheduler, grafo o recuperación. Consulta docs/INTENT_EXTRACTION.md.
+
+```cmd
+npx tsc src/core/pipeline/intentExtraction.ts src/core/experiments/taskBank.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .intent-test && node tests/intent.test.cjs && rmdir /s /q .intent-test
+```
+
+## Probar v0.20 (referencia histórica)
 Abre Experimental Foundation en Investigación en vivo (también sin intención). Selecciona una categoría y tarea; copia la petición exacta. Registra dos respuestas observadas de la misma tarea mediante pegado o archivo .txt, especifica A (nativo), B (nativo con herramientas/recuperación), C (varias llamadas/consolidación) o producto externo. No se realizan llamadas desde este panel. Rellena métricas únicamente si son conocidas; deja campos vacíos si no. Previsualiza y confirma. Evalúa ambas respuestas con las etiquetas ocultas y justifica la rúbrica. Revela etiquetas, selecciona izquierda/derecha, observa diferencias y exporta JSON. Recarga en el mismo origen para comprobar persistencia. Las 12 tareas reservadas se revelan explícitamente; no son secretas. No usar Mock como evidencia. Más detalles en docs/EXPERIMENTAL_FOUNDATION.md.
 
 ```cmd
@@ -82,4 +89,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.21 Intent Extraction.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.22 Minimal Retrieval.

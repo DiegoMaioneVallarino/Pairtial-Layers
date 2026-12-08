@@ -35,7 +35,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 
 ## 4. Corte vertical G1
 
-- v0.21 — Intent Extraction · Pendiente
+- v0.21 — Intent Extraction · Paquete preparado; extracción local/externa revisable y snapshot inicial; validación de navegador y APIs reales pendiente
 - v0.22 — Minimal Retrieval · Pendiente
 - v0.23 — Knowledge Atomizer · Pendiente
 - v0.24 — Reasoning Plan · Pendiente

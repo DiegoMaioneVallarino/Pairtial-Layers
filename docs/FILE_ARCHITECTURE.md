@@ -121,3 +121,9 @@ README.md
 
 ## v0.20
 `src/core/experiments/taskBank.ts`, `experiment.model.ts`: banco, contratos, validación, rúbrica, comparación y almacenamiento. `src/features/live-research/ExperimentalPanel.tsx` y `src/styles/experiments.css`: panel desplegable. `tests/experiments.test.cjs`, `docs/EXPERIMENTAL_FOUNDATION.md`.
+
+## v0.21
+- `src/core/pipeline/intentExtraction.ts`: contrato de propuesta, extracción local, petición externa, decodificación, revisión y conversión a snapshot.
+- `src/features/live-research/IntentExtractionPanel.tsx`: inspección, previsualización de llamada, selección de fragmentos y confirmación.
+- `src/styles/intent-extraction.css`: estilos acotados al nuevo panel.
+- `tests/intent.test.cjs`, `docs/INTENT_EXTRACTION.md`.

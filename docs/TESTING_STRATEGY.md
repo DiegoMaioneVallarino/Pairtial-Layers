@@ -36,3 +36,5 @@ Compilar y ejecutar tests/runtime.test.cjs según README. Verificar 17 eventos e
 - Probar repositorio con StoragePort simulado: biblioteca, roundtrip 17/22 eventos, checkpoint parcial, intentos fallidos, referencias y estados, corrupción, versión, conflicto y cuota. En navegador comprobar recarga, cambio de investigación y modo, reemplazo, bloqueo de escritura y ausencia de despacho al leer.
 
 v0.20: banco completo, IDs únicos, 48/12, clasificación A/B/C, validación de capturas, métricas nulas, rúbrica, comparación por tarea, persistencia/corrupción/cuota/escritura obsoleta. Validar UI, importación TXT, exportación JSON y ocultación de etiquetas en navegador. Sin consumo de APIs.
+
+v0.21: comprobar segmentación literal y referencias exactas, las cinco categorías, cobertura textual, los 60 problemas, confirmación explícita, transporte inyectado para 12 combinaciones, cancelación, respuesta truncada, JSON inválido, cita inexistente o repetida, inferencias no obligatorias. Navegador: comprobar aislamiento por intención y selección, previa confirmación de llamadas externas, error y retirada de confirmación. No confundir cobertura textual con cobertura semántica.
