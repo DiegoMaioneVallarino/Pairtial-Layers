@@ -20,6 +20,7 @@ import './styles/provider-bridge.css'
 import './styles/task-scheduler.css'
 import './styles/experiments.css'
 import './styles/intent-extraction.css'
+import './styles/minimal-retrieval.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('No se encontró el elemento root')

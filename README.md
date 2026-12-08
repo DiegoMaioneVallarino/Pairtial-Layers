@@ -1,4 +1,4 @@
-# Pairtial Layers v0.21 — Intent Extraction
+# Pairtial Layers v0.22 — Minimal Retrieval
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.21
+## Probar v0.22
+Envía una intención como «Compara latencia y costo. Incluye métricas. No sé la calidad.»; extrae localmente, revisa y confirma el IntentPacket. Aparecerá Minimal Retrieval. Añade una fuente con título Medición y texto «Latencia: 200 ms. Costo: desconocido. Métricas de ensayo.» (datos ilustrativos). Añade otra fuente de tema distinto. Elige presupuesto, recupera contexto, inspecciona coincidencias y citas, excluye algún extracto, revisa y confirma ContextPacket. La incógnita de calidad no queda resuelta. Repite sin fuentes y comprueba que se permite confirmar contexto vacío. El presupuesto limita texto seleccionado, no tokens ni tamaño del JSON. Sin API, web, persistencia de corpus ni verificación factual. Consulta docs/MINIMAL_RETRIEVAL.md.
+
+```cmd
+npx tsc src/core/pipeline/minimalRetrieval.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .retrieval-test && node tests/retrieval.test.cjs && rmdir /s /q .retrieval-test
+```
+
+## Probar v0.21 (referencia histórica)
 Envía una intención sin cargar el escenario simulado. Abre Intent Extraction en Investigación en vivo. Elige Explorar localmente: inspecciona las citas, sus posiciones y categorías propuestas; incluye/excluye fragmentos mediante tarjetas. Revisa y confirma el paquete; abre el JSON del snapshot. La extracción local usa reglas léxicas, no IA. Para una extracción externa, inicia el bridge con las credenciales configuradas (ver v0.15), abre Proveedores externos, selecciona uno disponible, previsualiza y confirma explícitamente el consumo. Se requiere JSON estricto con citas exactas y únicas; una salida inválida no sustituye el borrador anterior. Mock no es un extractor. Los fragmentos inferidos no se seleccionan por defecto ni se convierten en requisitos obligatorios. El paquete vive en el panel, no se persiste ni se conecta todavía al scheduler, grafo o recuperación. Consulta docs/INTENT_EXTRACTION.md.
 
 ```cmd
@@ -89,4 +96,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.22 Minimal Retrieval.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.23 Knowledge Atomizer.

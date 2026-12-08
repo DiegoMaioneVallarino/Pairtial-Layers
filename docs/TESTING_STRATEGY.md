@@ -38,3 +38,6 @@ Compilar y ejecutar tests/runtime.test.cjs según README. Verificar 17 eventos e
 v0.20: banco completo, IDs únicos, 48/12, clasificación A/B/C, validación de capturas, métricas nulas, rúbrica, comparación por tarea, persistencia/corrupción/cuota/escritura obsoleta. Validar UI, importación TXT, exportación JSON y ocultación de etiquetas en navegador. Sin consumo de APIs.
 
 v0.21: comprobar segmentación literal y referencias exactas, las cinco categorías, cobertura textual, los 60 problemas, confirmación explícita, transporte inyectado para 12 combinaciones, cancelación, respuesta truncada, JSON inválido, cita inexistente o repetida, inferencias no obligatorias. Navegador: comprobar aislamiento por intención y selección, previa confirmación de llamadas externas, error y retirada de confirmación. No confundir cobertura textual con cobertura semántica.
+
+## v0.22
+`tests/retrieval.test.cjs`: 144 combinaciones de presupuesto y selección, invariantes de procedencia, Unicode, corpus vacío, coincidencias y ausencias, deduplicación de ganancia, manipulación y confirmación, conservación de requisitos abiertos. Validar en navegador el encadenamiento IntentPacket → ContextPacket, retirada de fuente, cambio de presupuesto, exclusión, contexto vacío y reinicio al cambiar intención. No tratar esta prueba como evaluación semántica.

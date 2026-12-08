@@ -127,3 +127,9 @@ README.md
 - `src/features/live-research/IntentExtractionPanel.tsx`: inspección, previsualización de llamada, selección de fragmentos y confirmación.
 - `src/styles/intent-extraction.css`: estilos acotados al nuevo panel.
 - `tests/intent.test.cjs`, `docs/INTENT_EXTRACTION.md`.
+
+## v0.22
+- `src/core/pipeline/minimalRetrieval.ts`: contratos y recuperación local, selección voraz, cobertura y confirmación de ContextPacket.
+- `src/features/live-research/MinimalRetrievalPanel.tsx`: panel subordinado al IntentPacket confirmado.
+- `src/styles/minimal-retrieval.css`: estilos acotados al panel, reutiliza tokens existentes.
+- `tests/retrieval.test.cjs`, `docs/MINIMAL_RETRIEVAL.md`: pruebas y especificación.

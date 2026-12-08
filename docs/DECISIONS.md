@@ -50,3 +50,6 @@
 - Primer extractor usa reglas léxicas conservadoras y una ruta generativa optativa. JSON estricto, citas únicas exactas y offsets UTF-16. La categoría propuesta no es un hecho verificado.
 - Aceptación humana de fragmentos; solo obligaciones/restricciones literales seleccionadas se materializan como obligaciones abiertas. Inferencias son hipótesis y no se seleccionan por defecto.
 - Límite provisional 12 000 unidades UTF-16 de entrada, 80 fragmentos locales, 40 externos y 2048 tokens de salida solicitados desde UI. Snapshot independiente de revisión 0; temporal, sin fusión automática con el runtime.
+
+## v0.22 — Recuperación mínima
+Provisional: corpus textual en memoria, puntuación por ganancia léxica marginal por carácter, hasta ocho documentos de 24 000 unidades UTF-16, extractos de 600, presets 2/1200, 4/2400 y 8/4800. No equivale a relevancia semántica, suficiencia de evidencia ni presupuesto de tokens. El ContextPacket conserva el corpus completo para auditar posiciones, pero materializa solo extractos seleccionados. No se altera diseño global ni se conecta recuperación a APIs pagadas.

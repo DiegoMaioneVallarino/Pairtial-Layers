@@ -1,0 +1,8 @@
+.minimal-retrieval { margin-top:8px; }
+.minimal-retrieval label { display:grid; gap:4px; margin:8px 0; color:var(--muted); font-size:12px; }
+.minimal-retrieval input,.minimal-retrieval textarea { box-sizing:border-box; width:100%; min-width:0; color:var(--text); background:var(--panel-alt); border:1px solid var(--line); border-radius:6px; padding:8px; font:inherit; }
+.minimal-retrieval .provider-card[aria-pressed=true] { border-color:var(--spectral-purple); }
+.minimal-retrieval .context-excerpt { width:100%; white-space:pre-wrap; overflow-wrap:anywhere; text-align:left; }
+.minimal-retrieval pre { font-size:10px; max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }
+.retrieval-need { border-top:1px solid var(--line); padding:8px 0; display:grid; gap:4px; }
+.retrieval-need p { margin:0; }
