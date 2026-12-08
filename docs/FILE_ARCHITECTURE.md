@@ -139,3 +139,9 @@ README.md
 - `src/features/live-research/KnowledgeAtomizerPanel.tsx`: panel subordinado al ContextPacket.
 - `src/styles/knowledge-atomizer.css`: estilos acotados.
 - `tests/atomizer.test.cjs`, `docs/KNOWLEDGE_ATOMIZER.md`: pruebas y especificación.
+
+## v0.24
+- `src/core/pipeline/reasoningPlan.ts`: objetivos, pasos, capas de dependencias, validación canónica y confirmación.
+- `src/features/live-research/ReasoningPlanPanel.tsx`: inspector subordinado al KnowledgePacket.
+- `src/styles/reasoning-plan.css`: estilos acotados al panel.
+- `tests/reasoning.test.cjs`, `docs/REASONING_PLAN.md`: pruebas y especificación.

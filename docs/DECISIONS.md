@@ -56,3 +56,6 @@ Provisional: corpus textual en memoria, puntuación por ganancia léxica margina
 
 ## v0.23 — Atomización inicial
 - Segmentación local léxica (máximo 240 unidades), propuesta externa JSON (máximo 60, 2048 tokens solicitados desde UI). Solo transmite extractos seleccionados previa confirmación. Citas exactas y offsets, paráfrasis excluidas por defecto, categorías propuestas. No inferir verdad ni equivalencia a partir de procedencia. Se mantiene el corpus anterior y todos los requisitos; se permite selección vacía. No modificar UI global.
+
+## v0.24 — Plan inicial
+Provisional: coincidencias léxicas sobre citas seleccionadas, Trace, una rama por fragmento (Challenge/Compare/Derive), Verify y Compose. Cuatro niveles topológicos, sin ejecución, sin salidas ficticias ni alteración del diseño global. La ausencia de coincidencia es un límite del corpus, no una prueba de insuficiencia lógica.

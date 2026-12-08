@@ -44,3 +44,6 @@ v0.21: comprobar segmentación literal y referencias exactas, las cinco categor�
 
 ## v0.23
 `tests/atomizer.test.cjs`: 32 subconjuntos de cinco átomos locales, 12 combinaciones externas con transporte inyectado, identidad por posición, cita exacta, cobertura, referencias, obligaciones abiertas, inmutabilidad, contexto vacío, manipulación, cancelación y truncado. Verificar manualmente encadenamiento y selección, procedencia, exclusión por defecto de paráfrasis, retirada del paquete y desmontaje al cambiar contexto. No equivale a calidad semántica.
+
+## v0.24
+`tests/reasoning.test.cjs`: 32 subconjuntos de cinco átomos, dependencias y capas, confirmación, snapshots canónicos, ciclos, referencias inexistentes, contexto vacío y obligaciones intactas. Comprobar visualmente la inspección de entradas, retirada de confirmación y desmontaje al cambiar selección. No confundir con una evaluación de razonamiento.

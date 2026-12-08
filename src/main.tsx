@@ -26,3 +26,5 @@ import './styles/knowledge-atomizer.css'
 const root = document.getElementById('root')
 if (!root) throw new Error('No se encontró el elemento root')
 createRoot(root).render(<StrictMode><App /></StrictMode>)
+
+import './styles/reasoning-plan.css'

@@ -1,4 +1,4 @@
-# Pairtial Layers v0.23 — Knowledge Atomizer
+# Pairtial Layers v0.24 — Reasoning Plan
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.23
+## Probar v0.24
+Completa las tres etapas previas y confirma KnowledgePacket. Abre Reasoning Plan, construye el plan, inspecciona las operaciones por nivel y sus referencias, revisa los objetivos sin átomos coincidentes y confirma. Comprueba en JSON que se añaden operaciones propuestas, pero no intentos ni inferencias. Prueba retirar la confirmación del KnowledgePacket y volver a preparar con otros átomos. No se necesitan API ni servidor. Consulta docs/REASONING_PLAN.md.
+
+```cmd
+npx tsc src/core/pipeline/reasoningPlan.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .reasoning-test && node tests/reasoning.test.cjs && rmdir /s /q .reasoning-test
+```
+
+## Probar v0.23 (referencia histórica)
 Completa Intent Extraction y Minimal Retrieval como en v0.22. Una vez confirmado el ContextPacket, abre Knowledge Atomizer y pulsa Atomizar localmente. Usa como fuente «Latencia: 200.5 ms. Costo: desconocido. Hipótesis: la calidad puede variar. Restricción: sin llamadas externas. Definición: métricas de ensayo 😀.» y una intención relacionada. Inspecciona las cinco unidades, sus citas y sus posiciones. Excluye una tarjeta y comprueba la cobertura. Revisa y confirma el KnowledgePacket; abre el JSON para verificar que las unidades nuevas tienen referencias a cita y extracto y que las obligaciones siguen abiertas. Repite con contexto vacío. Para probar una propuesta externa, inicia el bridge configurado, consulta proveedores y confirma explícitamente el envío de extractos seleccionados; puede generar cargos. Las paráfrasis no se seleccionan automáticamente ni se certifican como verdaderas. Consulta docs/KNOWLEDGE_ATOMIZER.md.
 
 ```cmd
@@ -103,4 +110,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.24 Reasoning Plan.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.25 Semantic Message.

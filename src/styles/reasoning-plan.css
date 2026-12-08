@@ -1,0 +1,8 @@
+.reasoning-plan { margin-top:8px; }
+.reasoning-plan .plan-layer { display:grid; gap:6px; }
+.reasoning-plan .plan-nodes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr)); gap:6px; }
+.reasoning-plan .plan-nodes button { white-space:normal; overflow-wrap:anywhere; text-align:left; }
+.reasoning-plan .plan-nodes button[aria-pressed=true] { border-color:var(--spectral-purple); }
+.reasoning-plan .plan-link { text-align:center; color:var(--spectral-purple); font-size:18px; }
+.reasoning-plan .plan-ref { border-top:1px solid var(--line); padding:6px 0; overflow-wrap:anywhere; }
+.reasoning-plan pre { max-height:260px; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; }

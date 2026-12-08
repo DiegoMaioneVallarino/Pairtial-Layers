@@ -6,3 +6,6 @@ La capa `src/core/contracts` define nueve tipos de entidades y contratos de pres
 
 ## v0.14 — Local Runtime
 Primer plan determinista de tres operadores locales, basado en Core Contracts; actualiza snapshots y registra eventos de ejecución. Separación entre ejecución real local y razonamiento semántico futuro. Ver docs/LOCAL_RUNTIME.md.
+
+## Corte G1 · v0.24
+IntentPacket → ContextPacket → KnowledgePacket → ReasoningPlan. Los pasos son operaciones propuestas con entradas existentes y dependencias explícitas; no equivalen a inferencias ni ejecuciones. Semantic Message consumirá el plan confirmado en el siguiente corte.

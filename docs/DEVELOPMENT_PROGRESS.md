@@ -146,3 +146,8 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Tercer paso G1: ContextPacket confirmado, segmentación local y propuesta mediante proveedores, citas absolutas UTF-16, selección revisable, cobertura por extracto y KnowledgePacket con unidades no verificadas y evidencia de origen. Conserva las obligaciones abiertas. Sin persistencia ni integración con scheduler/grafo.
 - Validación: 21 suites superadas, 32 subconjuntos locales y 12 combinaciones proveedor/límite mediante transporte de ensayo. 62 archivos TS/TSX revisados por sintaxis/imports. Sin llamadas externas reales; Vite y navegador pendientes.
 - Entrega 23/123; siguiente v0.24 Reasoning Plan.
+
+## v0.24 — Reasoning Plan
+- Plan determinista derivado del KnowledgePacket, una rama por fragmento de intención, niveles topológicos y referencias a candidatos e incógnitas; materialización de operaciones propuestas sin ejecución.
+- 22 suites de modelo/transporte superadas (32 subconjuntos nuevos), verificación de ciclos, referencias, obligaciones abiertas y contexto vacío. Vite/navegador pendientes.
+- Entrega 24/123; siguiente v0.25 Semantic Message.
