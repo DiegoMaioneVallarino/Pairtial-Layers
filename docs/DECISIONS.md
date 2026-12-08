@@ -21,3 +21,5 @@
 - v0.10: se mantienen nombre provisional y branding. Los umbrales, bandas y pasos son parámetros experimentales de interfaz, no políticas del runtime. No se calculan costos ni tiempos inventados. Registrar no modifica prioridades ni conocimiento. Historial local de un nivel; Retomar completo queda para v0.12.
 
 - v0.11: 900 ms y confirmación al soltar son parámetros experimentales. La alternativa en dos pasos evita exigir destreza motora. Fijación humana es un estado de interacción, no certeza ni bloqueo efectivo del motor. Se preservan branding y disposición. Colección por investigación en memoria.
+
+- v0.12: Retomar no es undo ni replay de runtime. Los puntos recuperan contexto visual y usan una ruta de profundidad validada; límite provisional de 100 entradas por caso activo, sin persistencia. Los perfiles de 120/240/420/0 ms son muestras experimentales, no nuevos valores globales.

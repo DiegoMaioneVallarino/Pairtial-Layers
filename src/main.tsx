@@ -14,6 +14,7 @@ import './styles/detach.css'
 import './styles/confront.css'
 import './styles/stretch.css'
 import './styles/pin.css'
+import './styles/resume.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('No se encontró el elemento root')

@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+const cache=new Map();function load(filename){filename=path.resolve(filename);if(cache.has(filename))return cache.get(filename).exports;const compiled=new Module(filename,module);compiled.filename=filename;cache.set(filename,compiled);const native=compiled.require.bind(compiled);compiled.require=request=>request.startsWith('.')?load(path.resolve(path.dirname(filename),request+'.js')):native(request);compiled._compile(fs.readFileSync(filename,'utf8'),filename);return compiled.exports;}
+const m=load(path.resolve(__dirname,'../.resume-test/interaction/flowfeel/resume.model.js'));
+const i=load(path.resolve(__dirname,'../.resume-test/interaction/flowfeel/interaction.model.js'));
+const c={surface:'reasoning',id:'C1'},u={surface:'reasoning',id:'U1'};
+let s=m.initialResume('INV-1');const reduce=a=>{s=m.resumeReducer(s,a)};
+assert.equal(s.entries.length,0);reduce({type:'select',target:c});assert.deepEqual(s.context.selection,c);
+reduce({type:'stage',stageId:'semantic'});assert.equal(s.context.stageId,'semantic');
+reduce({type:'depth',target:c,path:['C1','I1','P1','origin:P1'],active:true});assert.equal(s.context.depthPath.length,4);
+reduce({type:'checkpoint'});const point=s.entries.at(-1);assert.equal(point.kind,'checkpoint');
+reduce({type:'close-depth',target:c});assert.equal(s.context.depthPath,null);reduce({type:'select',target:u});
+const before=s;reduce({type:'resume',id:point.id,investigationId:'INV-2'});assert.equal(s,before);
+reduce({type:'resume',id:99999,investigationId:'INV-1'});assert.equal(s,before);
+reduce({type:'resume',id:point.id,investigationId:'INV-1'});assert.deepEqual(s.context,point.context);assert.equal(s.restoration,1);assert.equal(s.entries.at(-1).kind,'resume');assert.equal(s.nextId,before.nextId+1);assert.equal(before.context.selection.id,'U1');
+assert.equal(m.restoreDepth(c,['C1','P2']),null);assert.equal(m.restoreDepth(c,['C1','I1','P1','C1']),null);assert.equal(m.restoreDepth(u,['U1','missing:U1']).path.length,2);
+reduce({type:'clear'});assert.equal(s.context.selection,null);assert.equal(s.context.depthPath,null);
+reduce({type:'select',target:{surface:'response',id:'final:claim:0'}});assert.equal(s.context.stageId,'final');
+const command=i.recordTrial(i.makePreview('detach',i.resolveTarget(c),'INV-1','button'),i.resolveTarget(c),'INV-1');const prior=s.context;
+reduce({type:'command',command});assert.equal(s.entries.at(-1).kind,'detach');assert.deepEqual(s.context,prior);const count=s.entries.length;
+reduce({type:'command',command:{...command,investigationId:'INV-2'}});reduce({type:'command',command:{...command,mode:'preview'}});reduce({type:'command',command:{...command,targets:[{...command.targets[0],refs:['U1']}]}});assert.equal(s.entries.length,count);
+reduce({type:'depth',target:c,path:['C1','I1'],active:false});assert.deepEqual(s.context,prior);assert.equal(s.entries.at(-1).context.depthPath.length,2);
+for(let k=0;k<150;k++)reduce({type:'checkpoint'});assert.equal(s.entries.length,m.TRAIL_LIMIT);assert.equal(new Set(s.entries.map(e=>e.id)).size,m.TRAIL_LIMIT);assert.ok(s.entries[0].id>point.id);assert.equal(m.initialResume('INV-2').entries.length,0);
+assert.deepEqual(m.motionPresets.map(p=>p.duration),[120,240,420,0]);
+console.log('Resume: scope, immutable history, depth validation, command tracing, context recovery, 100-point bound and motion presets passed.');

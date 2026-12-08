@@ -13,7 +13,7 @@ import PenetrationInspector from './PenetrationInspector'
 
 interface Drag { gesture:GestureSession; source:InputSource; target:InteractionTarget; x:number;y:number;slot:0|1|null }
 export default function ConfrontWorkspace({target,pieces,investigationId,open,setOpen}:{target:InteractionTarget|null;pieces:DetachShelf;investigationId:string;open:boolean;setOpen:(open:boolean)=>void}) {
-  const {selection,select}=useSelection()
+  const {selection,select,dispatch}=useSelection()
   const [pair,setPair]=useState<ConfrontPair>(emptyPair)
   const [preview,setPreview]=useState<CognitiveInteraction|null>(null)
   const [committed,setCommitted]=useState<CognitiveInteraction|null>(null)
@@ -34,7 +34,7 @@ export default function ConfrontWorkspace({target,pieces,investigationId,open,se
   function move(e:PointerEvent<HTMLButtonElement>){const d=measure(e);if(d){active.current=d;setDrag(d)}}
   function finish(e:PointerEvent<HTMLButtonElement>,cancelled=false){const d=measure(e);if(!d)return;clearDrag();if(!cancelled&&d.slot!==null&&finishGesture(d.gesture,e.pointerId))place(d.slot,d.target,d.source);else setMessage('Acoplamiento cancelado; los espacios no cambiaron.')}
   function propose(){const next=previewConfront(pair,investigationId,input.current);if(next){setPreview(next);setMessage('Confirma para comparar las referencias. Sin costo ni cambios al original.')}}
-  function commit(){if(!preview)return;const next=commitConfront(preview,pair,investigationId);setPreview(null);setCommitted(next);setMessage(next?'Comparación estructural disponible. No constituye una nueva verificación.':'La pareja cambió; vuelve a previsualizar.')}
+  function commit(){if(!preview)return;const next=commitConfront(preview,pair,investigationId);setPreview(null);setCommitted(next);if(next)dispatch({type:'command',command:next});setMessage(next?'Comparación estructural disponible. No constituye una nueva verificación.':'La pareja cambió; vuelve a previsualizar.')}
   function locate(t:SelectionTarget){if(!sameTarget(selection,t))select(t)}
   const inspected=resolveTarget(inspect)
   return <section className="confront-workspace" aria-label="Comparador Flowfeel" onKeyDown={e=>{if(e.key==='Escape'&&(active.current||preview)){e.stopPropagation();clearDrag();setPreview(null);setMessage('Ensayo cancelado.')}}}>

@@ -80,3 +80,10 @@ README.md
 - `src/interaction/flowfeel/PinWorkspace.tsx`: pulsación sostenida, confirmación alternativa, colección y navegación al origen.
 - `src/styles/pin.css`: anillo de progreso y estilos aditivos.
 - `tests/pin.test.cjs`: elegibilidad, duración, contratos, duplicados y aislamiento.
+
+## v0.12 — nuevos archivos
+- `src/interaction/flowfeel/resume.model.ts`: contexto de exploración, reducer, historial acotado y validación de ruta, perfiles de movimiento.
+- `src/interaction/flowfeel/ResumeWorkspace.tsx`: tarjetas cronológicas, preview/confirmación, puntos de retorno y Motion Lab.
+- `src/styles/resume.css`: estilos aditivos y muestras de movimiento accesibles.
+- `tests/resume.test.cjs`: pruebas del modelo puro.
+- Integración: SelectionCoordinator, ResponseExample, InteractionLab, PenetrationInspector, ConfrontWorkspace, StretchWorkspace, AdaptiveWorkspace y main.

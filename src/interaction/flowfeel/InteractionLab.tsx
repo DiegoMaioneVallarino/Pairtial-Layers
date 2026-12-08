@@ -4,6 +4,8 @@ import DetachWorkspace from './DetachWorkspace'
 import ConfrontWorkspace from './ConfrontWorkspace'
 import StretchWorkspace from './StretchWorkspace'
 import PinWorkspace from './PinWorkspace'
+import ResumeWorkspace from './ResumeWorkspace'
+import { startPenetration } from './penetration.model'
 import type { PinShelf, PinCommand } from './pin.model'
 import type { DetachShelf } from './detach.model'
 import type { CSSProperties, PointerEvent } from 'react'
@@ -12,28 +14,32 @@ import { eligibility, finishGesture, gestureProgress, makePreview, moveGesture, 
 import type { CognitiveInteraction, CognitiveVerb, GestureSession, InputSource, InteractionTarget } from './interaction.model'
 
 export default function InteractionLab({investigationId,pieces,onDetach,onRemove,pins,onPin,onUnpin}:{investigationId:string;pieces:DetachShelf;onDetach:(command:CognitiveInteraction)=>void;onRemove:(id:string)=>void;pins:PinShelf;onPin:(command:PinCommand)=>void;onUnpin:(id:string)=>void}) {
-  const { selection } = useSelection()
+  const { selection, exploration, dispatch } = useSelection()
   const target = resolveTarget(selection)
   const [open,setOpen] = useState(false)
   const [detachOpen,setDetachOpen]=useState(false)
   const [confrontOpen,setConfrontOpen]=useState(false)
   const [stretchOpen,setStretchOpen]=useState(false)
   const [pinOpen,setPinOpen]=useState(false)
-  return <><SelectedLab key={target ? `${target.surface}:${target.id}` : 'none'} target={target} investigationId={investigationId} open={open} toggle={()=>setOpen(v=>!v)} pieces={pieces} onDetach={command=>{onDetach(command);setDetachOpen(true)}} onRemove={onRemove} detachOpen={detachOpen} setDetachOpen={setDetachOpen} onConfront={()=>setConfrontOpen(true)} onStretch={()=>setStretchOpen(true)} onPin={()=>setPinOpen(true)}/><ConfrontWorkspace target={target} pieces={pieces} investigationId={investigationId} open={confrontOpen} setOpen={setConfrontOpen}/><StretchWorkspace target={target} investigationId={investigationId} open={stretchOpen} setOpen={setStretchOpen}/><PinWorkspace target={target} investigationId={investigationId} pins={pins} onCommit={onPin} onRemove={onUnpin} open={pinOpen} setOpen={setPinOpen}/></>
+  const [resumeOpen,setResumeOpen]=useState(false)
+  return <><SelectedLab key={`${target?`${target.surface}:${target.id}`:'none'}:${exploration.restoration}`} initialPath={exploration.context.depthPath} target={target} investigationId={investigationId} open={open} toggle={()=>setOpen(v=>!v)} pieces={pieces} onDetach={command=>{onDetach(command);dispatch({type:'command',command});setDetachOpen(true)}} onRemove={onRemove} detachOpen={detachOpen} setDetachOpen={setDetachOpen} onConfront={()=>setConfrontOpen(true)} onStretch={()=>setStretchOpen(true)} onPin={()=>setPinOpen(true)} onResume={()=>setResumeOpen(true)}/><ConfrontWorkspace target={target} pieces={pieces} investigationId={investigationId} open={confrontOpen} setOpen={setConfrontOpen}/><StretchWorkspace target={target} investigationId={investigationId} open={stretchOpen} setOpen={setStretchOpen}/><PinWorkspace target={target} investigationId={investigationId} pins={pins} onCommit={command=>{onPin(command);dispatch({type:'command',command})}} onRemove={onUnpin} open={pinOpen} setOpen={setPinOpen}/><ResumeWorkspace open={resumeOpen} setOpen={setResumeOpen}/></>
 }
-function SelectedLab({target,investigationId,open,toggle,pieces,onDetach,onRemove,detachOpen,setDetachOpen,onConfront,onStretch,onPin}:{target:InteractionTarget|null;investigationId:string;open:boolean;toggle:()=>void;pieces:DetachShelf;onDetach:(command:CognitiveInteraction)=>void;onRemove:(id:string)=>void;detachOpen:boolean;setDetachOpen:(open:boolean)=>void;onConfront:()=>void;onStretch:()=>void;onPin:()=>void}) {
-  const [penetrating,setPenetrating]=useState(false)
+function SelectedLab({target,investigationId,open,toggle,pieces,onDetach,onRemove,detachOpen,setDetachOpen,onConfront,onStretch,onPin,onResume,initialPath}:{target:InteractionTarget|null;initialPath:readonly string[]|null;investigationId:string;open:boolean;toggle:()=>void;pieces:DetachShelf;onDetach:(command:CognitiveInteraction)=>void;onRemove:(id:string)=>void;detachOpen:boolean;setDetachOpen:(open:boolean)=>void;onConfront:()=>void;onStretch:()=>void;onPin:()=>void;onResume:()=>void}) {
+  const {dispatch}=useSelection()
+  const [penetrating,setPenetrating]=useState(!!initialPath)
+  function openDepth(){if(penetrating)return;setPenetrating(true);if(target){const session=startPenetration(target);if(session)dispatch({type:'depth',target,path:session.path,active:true})}}
+  function closeDepth(){setPenetrating(false);if(target)dispatch({type:'close-depth',target})}
   return <section className="flowfeel-lab" aria-label="Laboratorio Flowfeel">
-    <div className="flowfeel-lab-heading"><span><strong>Flowfeel</strong> · Laboratorio de interacción</span><div className="flowfeel-actions">{target && <button type="button" className="text-button flowfeel-confirm" aria-expanded={penetrating} onClick={()=>setPenetrating(v=>!v)}>{penetrating?'Cerrar profundidad':'Penetrar selección ↘'}</button>}<button type="button" className="text-button" aria-expanded={open} aria-controls="flowfeel-lab-content" onClick={toggle}>{open?'Cerrar laboratorio':'Abrir laboratorio'}</button></div></div>
-    {target && penetrating && <PenetrationInspector target={target} onClose={()=>setPenetrating(false)}/>}
+    <div className="flowfeel-lab-heading"><span><strong>Flowfeel</strong> · Laboratorio de interacción</span><div className="flowfeel-actions">{target && <button type="button" className="text-button flowfeel-confirm" aria-expanded={penetrating} onClick={()=>{if(penetrating)closeDepth();else openDepth()}}>{penetrating?'Cerrar profundidad':'Penetrar selección ↘'}</button>}<button type="button" className="text-button" aria-expanded={open} aria-controls="flowfeel-lab-content" onClick={toggle}>{open?'Cerrar laboratorio':'Abrir laboratorio'}</button></div></div>
+    {target && penetrating && <PenetrationInspector target={target} initialPath={initialPath} active onClose={closeDepth}/>}
     <DetachWorkspace target={target} investigationId={investigationId} pieces={pieces} onCommit={onDetach} onRemove={onRemove} open={detachOpen} setOpen={setDetachOpen}/>
     {open && <div id="flowfeel-lab-content" className="flowfeel-lab-body">
-      <p className="local-notice">Ensayos locales sobre el caso simulado. Penetrar inspecciona referencias existentes; Desprender conserva referencias locales; Enfrentar compara referencias y relaciones explícitas. Tensar prepara una solicitud de esfuerzo local. Fijar conserva una decisión humana de trabajo, no una verificación. Ningún comando modifica conocimiento, prioridades ni ejecuta APIs.</p>
-      <GestureTrial target={target} investigationId={investigationId} onPenetrate={()=>setPenetrating(true)} onDetach={onDetach} onConfront={onConfront} onStretch={onStretch} onPin={onPin}/>
+      <p className="local-notice">Ensayos locales sobre el caso simulado. Penetrar inspecciona referencias existentes; Desprender conserva referencias locales; Enfrentar compara referencias y relaciones explícitas. Tensar prepara una solicitud de esfuerzo local. Fijar conserva una decisión humana de trabajo, no una verificación. Retomar recupera el contexto visual, no revierte comandos. Ningún comando modifica conocimiento, prioridades ni ejecuta APIs.</p>
+      <GestureTrial target={target} investigationId={investigationId} onPenetrate={openDepth} onDetach={onDetach} onConfront={onConfront} onStretch={onStretch} onPin={onPin} onResume={onResume}/>
     </div>}
   </section>
 }
-function GestureTrial({target,investigationId,onPenetrate,onDetach,onConfront,onStretch,onPin}:{target:InteractionTarget|null;investigationId:string;onPenetrate:()=>void;onDetach:(command:CognitiveInteraction)=>void;onConfront:()=>void;onStretch:()=>void;onPin:()=>void}) {
+function GestureTrial({target,investigationId,onPenetrate,onDetach,onConfront,onStretch,onPin,onResume}:{target:InteractionTarget|null;investigationId:string;onPenetrate:()=>void;onDetach:(command:CognitiveInteraction)=>void;onConfront:()=>void;onStretch:()=>void;onPin:()=>void;onResume:()=>void}) {
   const [verb,setVerb]=useState<CognitiveVerb>('penetrate')
   const [gesture,setGesture]=useState<GestureSession|null>(null)
   const active=useRef<GestureSession|null>(null)
@@ -81,10 +87,10 @@ function GestureTrial({target,investigationId,onPenetrate,onDetach,onConfront,on
   }
   return <div className="flowfeel-trial" onKeyDown={e=>{if(e.key==='Escape'&&(active.current||preview)){e.preventDefault();e.stopPropagation();cancel()}}}>
     <div className="flowfeel-target"><span>OBJETO DE INTERACCIÓN</span><strong>{target?.label??'Sin selección'}</strong><small>{target?`${target.surface} · ${target.id} · ${target.refs.join(' / ')}`:'Selecciona una frase, nodo u operación en cualquiera de las tres superficies.'}</small></div>
-    <div className="flowfeel-verbs" aria-label="Registro de verbos">{verbs.map(v=><button type="button" key={v.id} className="flowfeel-verb" aria-pressed={verb===v.id} onClick={()=>{clearGesture();setVerb(v.id);setPreview(null);setTrial(null);setMessage('')}}><strong>{v.label}</strong><small>{v.build} · {v.id==='penetrate'?'exploración local':v.id==='detach'?'extracción local':v.id==='confront'?'comparación local':v.id==='stretch'?'esfuerzo local':v.id==='pin'?'fijación local':'mecánica pendiente'}</small><span>{v.description}</span></button>)}</div>
+    <div className="flowfeel-verbs" aria-label="Registro de verbos">{verbs.map(v=><button type="button" key={v.id} className="flowfeel-verb" aria-pressed={verb===v.id} onClick={()=>{clearGesture();setVerb(v.id);setPreview(null);setTrial(null);setMessage('')}}><strong>{v.label}</strong><small>{v.build} · {v.id==='penetrate'?'exploración local':v.id==='detach'?'extracción local':v.id==='confront'?'comparación local':v.id==='stretch'?'esfuerzo local':v.id==='pin'?'fijación local':'recuperación local'}</small><span>{v.description}</span></button>)}</div>
     {verb==='stretch'&&<button type="button" className="text-button flowfeel-confirm" disabled={!!blocked} onClick={onStretch}>Abrir tensión de esfuerzo</button>}
     {verb==='confront'&&<button type="button" className="text-button flowfeel-confirm" onClick={onConfront}>Abrir comparador de dos objetos</button>}
-    {verb==='pin'?<button type="button" className="text-button flowfeel-confirm" disabled={!!blocked} onClick={onPin}>Abrir fijación deliberada</button>:<div className="flowfeel-gesture-zone">
+    {verb==='resume'?<button type="button" className="text-button flowfeel-confirm" onClick={onResume}>Abrir historial y Retomar</button>:verb==='pin'?<button type="button" className="text-button flowfeel-confirm" disabled={!!blocked} onClick={onPin}>Abrir fijación deliberada</button>:<div className="flowfeel-gesture-zone">
       <button ref={handle} type="button" className="flowfeel-handle" disabled={!!blocked||!!preview} aria-label="Arrastrar para previsualizar; Enter o Espacio también previsualiza" onPointerDown={start} onPointerMove={move} onPointerUp={e=>finish(e)} onPointerCancel={e=>finish(e,true)} onLostPointerCapture={e=>finish(e,true)} onClick={e=>{if(e.detail===0&&!active.current&&!preview)propose('keyboard')}}>
         <span className="flowfeel-ring" style={{'--gesture-progress':`${gestureProgress(gesture)*100}%`} as CSSProperties} data-active={gesture?.activated??false}><span aria-hidden="true">↔</span></span><strong>{gesture?'Arrastrando…':'Arrastra para ensayar'}</strong>
       </button>

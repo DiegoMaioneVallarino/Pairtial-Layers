@@ -4,13 +4,15 @@ import { eligibility } from './interaction.model'
 import type { InputSource, InteractionTarget } from './interaction.model'
 import { commitStretch, describeEffort, effortFromDrag, emptyStretch, previewStretch, registerStretch, undoStretch } from './stretch.model'
 import type { StretchCommand } from './stretch.model'
+import { useSelection } from '../SelectionCoordinator'
 
 const bandLabels={light:'Exploración ligera',contrast:'Contraste de alternativas',deep:'Investigación profunda'}
 export default function StretchWorkspace({target,investigationId,open,setOpen}:{target:InteractionTarget|null;investigationId:string;open:boolean;setOpen:(v:boolean)=>void}) {
   const [history,setHistory]=useState(emptyStretch)
+  const {dispatch}=useSelection()
   return <section className="stretch-workspace" aria-label="Tensar esfuerzo de investigación">
     <div className="flowfeel-lab-heading"><span><strong>Tensar</strong> · Esfuerzo de investigación {history.current&&<small> · Solicitud local {history.current.effort}/100</small>}</span><button type="button" className="text-button" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?'Cerrar tensión':'Abrir tensión'}</button></div>
-    {open&&<div className="stretch-body"><StretchTrial key={target?`${target.surface}:${target.id}`:'none'} target={target} investigationId={investigationId} onCommit={command=>setHistory(old=>registerStretch(old,command))}/>
+    {open&&<div className="stretch-body"><StretchTrial key={target?`${target.surface}:${target.id}`:'none'} target={target} investigationId={investigationId} onCommit={command=>{setHistory(old=>registerStretch(old,command));dispatch({type:'command',command})}}/>
     {history.current&&<div className="stretch-record"><strong>Solicitud registrada · {bandLabels[history.current.band]}</strong><span>{history.current.effort}/100 · {history.current.plannedStepIds.length} pasos propuestos · U1</span><span>Origen: {history.current.targets[0]?.id}. No ejecutada; no cambia prioridades.</span><div className="flowfeel-actions"><button type="button" className="text-button" onClick={()=>setHistory(undoStretch)}>{history.previous?'Restaurar solicitud anterior':'Retirar solicitud'}</button><button type="button" className="text-button" onClick={()=>setHistory(emptyStretch())}>Limpiar</button></div><details className="flowfeel-trace"><summary>Comando local JSON</summary><pre>{JSON.stringify(history.current,null,2)}</pre></details></div>}
     </div>}
   </section>

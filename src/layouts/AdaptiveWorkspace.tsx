@@ -67,7 +67,7 @@ export default function AdaptiveWorkspace({ live, response, reasoning, investiga
   }
   return <LayoutContext.Provider value={{ state, toggle: id => setState(s => togglePanel(s, id)), focus: id => setState(s => focusPanel(s, id)) }}>
     <div className="workspace-layout-bar"><span>Distribución adaptable</span><button type="button" className="text-button" onClick={() => setState(initialLayout())}>Restablecer vista</button></div>
-    <SelectionProvider key={`${investigationId}:${example}`} >
+    <SelectionProvider key={`${investigationId}:${example}`} investigationId={investigationId}>
     {example && <><SelectionStatus /><InteractionLab investigationId={investigationId} pieces={shelves[investigationId]??[]} pins={pinShelves[investigationId]??[]} onPin={command=>setPinShelves(prev=>({...prev,[investigationId]:addPin(prev[investigationId]??[],command,investigationId)}))} onUnpin={id=>setPinShelves(prev=>({...prev,[investigationId]:removePin(prev[investigationId]??[],id)}))} onDetach={command=>setShelves(prev=>({...prev,[investigationId]:addPiece(prev[investigationId]??[],command,investigationId)}))} onRemove={id=>setShelves(prev=>({...prev,[investigationId]:removePiece(prev[investigationId]??[],id)}))}/></>}
     <div ref={grid} className={`surfaces-grid adaptive-grid${dragging ? ' is-resizing' : ''}`} style={{ '--workspace-tracks': gridTracks(state) } as CSSProperties} key={investigationId}>
       {live}{separator('live', 'response')}{response}{separator('response', 'reasoning')}{reasoning}

@@ -1,4 +1,4 @@
-# SILVANA LAYERS v0.11 — Pin
+# SILVANA LAYERS v0.12 — Resume & Motion Lab
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias adicionales ni APIs. Nombre provisional y branding plateado conservados.
 
@@ -6,16 +6,17 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar
-1. Carga el caso simulado y selecciona C1 o un fragmento de respuesta. Abre Fijar. Las operaciones de ejecución no son elegibles.
-2. Pulsa y suelta antes de 900 ms: no se fija. Mantén hasta completar el anillo y suelta dentro del control: aparece la referencia fijada. Salir del control, Escape, pérdida de foco, cancelación de puntero o cambio de selección interrumpen el gesto.
-3. Prueba manteniendo Espacio/Enter o usando la alternativa de dos pasos. La confirmación no equivale a verificación. Repetir el mismo origen no duplica la pieza.
-4. Fija otra referencia. Localiza o Penetra una pieza. Liberar pide confirmación y retira la referencia de trabajo sin cambiar el original.
-5. Cambia de investigación y regresa: la colección se conserva durante la sesión, incluso al salir/reabrir el ejemplo. Recargar la aplicación elimina el registro. Ningún comando protege aún las revisiones del futuro runtime ni ejecuta APIs.
-6. Repite las pruebas de las mecánicas anteriores descritas en docs/DEVELOPMENT_PROGRESS.md.
+## Probar v0.12
+1. Carga el caso simulado. Selecciona C1, abre Penetrar y entra en I1, P1 y el origen. Abre Retomar y marca un punto.
+2. Cambia a U1 y a otra etapa del mensaje. En el historial elige el punto anterior, previsualiza y cancela: no debe cambiar nada. Vuelve a elegirlo y confirma: deben recuperarse la selección, la etapa y la ruta registrada.
+3. Desprende una referencia, confirma una comparación, registra una solicitud Tensar y fija una referencia. Verifica que los comandos locales aparecen en el rastro. Retomar un punto anterior no debe retirar piezas, liberar fijaciones, restaurar las ranuras ni ejecutar nuevamente comandos.
+4. En Motion Lab elige uno de los seis verbos y un perfil de duración; repite la muestra. Comprueba que la opción sin movimiento y la preferencia de movimiento reducido del sistema suprimen la animación. Son muestras aisladas, no cambios en la cinética real.
+5. Cambia de investigación o abandona el ejemplo: el historial se reinicia, igual que la selección compartida; las colecciones anteriores de piezas y fijaciones se conservan según v0.8/v0.11. El historial conserva como máximo 100 entradas por caso activo y no persiste al recargar.
+6. Repite las pruebas anteriores descritas en docs/DEVELOPMENT_PROGRESS.md.
 
 ## Pruebas del modelo (CMD)
 ```cmd
+npx tsc src/interaction/flowfeel/resume.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .resume-test && node tests/resume.test.cjs && rmdir /s /q .resume-test
 npx tsc src/interaction/flowfeel/pin.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .pin-test && node tests/pin.test.cjs && rmdir /s /q .pin-test
 npx tsc src/interaction/flowfeel/stretch.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .stretch-test && node tests/stretch.test.cjs && rmdir /s /q .stretch-test
 npx tsc src/interaction/flowfeel/confront.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .confront-test && node tests/confront.test.cjs && rmdir /s /q .confront-test
@@ -27,4 +28,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.12 Resume & Motion Lab.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.13 Core Contracts.
