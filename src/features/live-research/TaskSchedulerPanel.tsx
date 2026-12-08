@@ -1,3 +1,4 @@
+import CheckpointPanel from './CheckpointPanel'
 import LiveEventPanel from './LiveEventPanel'
 import {useEffect,useRef,useState} from 'react'
 import {createScheduledRun,TaskScheduler} from '../../core/runtime/taskScheduler'
@@ -28,6 +29,6 @@ export default function TaskSchedulerPanel({investigationId,intention}:{investig
       {output&&<div className="runtime-diagnostic"><span className="example-caption">BORRADOR LOCAL</span><p>{output.text}</p></div>}
       <LiveEventPanel key={view.run.id} run={view.run}/>
       <button type="button" className="text-button" onClick={()=>{close();setView(null)}}>Cerrar ensayo</button>
-    </>}{error&&<p role="alert">{error}</p>}
+    </>}<CheckpointPanel investigationId={investigationId} mode="scheduler" run={view?.run??null}/>{error&&<p role="alert">{error}</p>}
   </details>
 }

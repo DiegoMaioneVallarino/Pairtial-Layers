@@ -113,3 +113,8 @@ README.md
 - `src/styles/task-scheduler.css`: estilos del panel, con tokens existentes.
 - `tests/scheduler.test.cjs`: pruebas deterministas con promesas controladas.
 - `docs/TASK_SCHEDULER.md`: contrato y límites.
+
+## v0.19
+- `src/core/persistence/persistence.ts`: StoragePort, codec restringido de biblioteca y checkpoints, repositorio y adaptador navegador.
+- `src/features/live-research/CheckpointPanel.tsx`: guardado explícito, confirmación, recuperación histórica e inspección JSON.
+- `tests/persistence.test.cjs`: pruebas de roundtrip, validación, aislamiento y errores.

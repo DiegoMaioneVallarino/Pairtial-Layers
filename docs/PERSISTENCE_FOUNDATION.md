@@ -1,0 +1,16 @@
+# Persistence Foundation — v0.19
+
+## Alcance
+La biblioteca de investigaciones (identidad, título, intención, borrador, ejemplo activo y contador) se guarda automáticamente en localStorage bajo el origen actual. El runtime manual y Task Scheduler ofrecen un checkpoint explícito por investigación y modo. Se almacena el snapshot y su registro de eventos juntos, en un único valor JSON. La interfaz conserva sus tres superficies y sus estilos; los controles se añaden dentro de Investigación en vivo. Los checkpoints son históricos, no trabajos activos. No se ejecutan operaciones, no se realizan llamadas API ni se restaura el cursor SSE al leerlos.
+
+## Contrato
+`StoragePort` permite probar sin DOM y cambiar de backend posteriormente. Prefijo `pairtial.layers.persistence.v1:`. Biblioteca: `{schemaVersion:1,workspace}`. Checkpoint: `{schemaVersion:1,mode,savedAt,run}`. Claves por investigación y modo (`manual` / `scheduler`). El lector valida estructura, tipos, versión, ámbito, referencias, estados, identidad y secuencia del journal; comprueba correspondencia entre entidades registradas y snapshot, y reconstruye los estados de ejecución a partir de transiciones. No verifica la verdad del texto ni permite reconstruir el contenido completo desde eventos. El codec es específico del diagnóstico determinista de v0.14/v0.17; no es un importador de snapshots genéricos ni una frontera de seguridad frente a código del mismo origen.
+
+## Seguridad y fallos
+No se almacenan claves API, respuestas externas, ni estados Flowfeel. Sí se almacenan intenciones y resultados locales en texto claro; cualquier código con acceso al mismo origen puede leerlos. No usar para información sensible en equipos compartidos. No hay sincronización remota, cifrado, backup/exportación, historial ilimitado ni garantía frente a eliminación de datos del navegador. Cambiar de origen (host/puerto/protocolo) implica otro almacenamiento. Una lectura inválida no se reemplaza automáticamente. Se detectan escrituras obsoletas comprobando el valor previamente leído, sin garantía de exclusión mutua entre pestañas. Error de cuota o acceso se muestra; la biblioteca sigue utilizable en memoria, sin escritura adicional hasta recarga. El reemplazo del checkpoint requiere confirmación explícita. Un checkpoint parcial puede contener estados `running` históricos; no se reanuda.
+
+## Límites provisionales
+1 000 investigaciones, 512 entidades y 512 eventos por checkpoint, 1 000 000 unidades UTF-16 por registro, sujetos a la cuota real del navegador. No hay migración automática de versiones desconocidas. Dos checkpoints por investigación como máximo, uno por modo. Guardar biblioteca automáticamente tras cambios de React; no se promete flush ante cierre abrupto. Si el registro está dañado se conserva, sin recuperación automática. No hay borrado ni exportación de registros desde la interfaz en esta versión.
+
+## Validación
+Prueba del repositorio en almacenamiento simulado: biblioteca, roundtrip de snapshot manual de 17 eventos y DAG de 22, checkpoint activo histórico, reintentos, aislamiento, corrupción, versión incompatible, referencias y secuencias inválidas, escritura obsoleta y error de cuota/acceso. Las 16 suites previas también pasan. Pruebas reales de localStorage mediante navegador y compilación Vite pendientes.

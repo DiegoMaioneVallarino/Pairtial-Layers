@@ -40,3 +40,6 @@
 - Los estados ready/bloqueado son derivados, no nuevos estados del contrato Execution. Los eventos conservan la secuencia por ejecución local, sin afirmar causalidad semántica entre tareas paralelas.
 
 - v0.18: nombre definitivo aprobado por el usuario: Pairtial Layers es el motor y entorno experimental; SILVANA es el producto posterior. Branding y distribución conservados. Variables SILVANA_UI_ORIGINS y cabecera X-Silvana-Bridge se mantienen como compatibilidad técnica, no como marca. Relay local opt-in sobre puerto existente. Límites provisionales 16 ejecuciones, 512 eventos por ejecución, 32 conexiones SSE, heartbeat de 15 s, timeout publicación de 5 s.
+
+## v0.19
+- Backend provisional localStorage, separado por origen y con formato v1. Guardado automático de biblioteca; checkpoint explícito y reemplazable por modo e investigación. No se reanuda ejecución ni se almacena información de proveedores. Límites y riesgos en PERSISTENCE_FOUNDATION.md.

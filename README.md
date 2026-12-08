@@ -1,4 +1,4 @@
-# Pairtial Layers v0.18 — Live Event Engine
+# Pairtial Layers v0.19 — Persistence Foundation
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias npm adicionales; Node.js 22+ para el bridge. Nombre definitivo: Pairtial Layers, motor y entorno experimental; SILVANA será el producto posterior. Branding plateado conservado.
 
@@ -6,7 +6,14 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.18
+## Probar v0.19
+Crea dos investigaciones, introduce intenciones y borradores, recarga en el mismo origen y verifica que se recuperan biblioteca, selección activa y contador. Sin cargar el caso simulado, ejecuta un ensayo manual o DAG y abre Persistencia dentro del panel: guarda un punto, cierra el ensayo, recarga e inspecciona el checkpoint. El punto puede leerse incluso sin intención activa. Los datos son locales en texto claro, no se guardan claves ni respuestas externas. No se reanudan operaciones ni se repiten llamadas. Reemplazar un punto existente exige confirmación. Si el almacenamiento falla, se muestra un aviso y no se sobrescribe un registro incompatible. Consulta docs/PERSISTENCE_FOUNDATION.md para límites y comportamiento.
+
+```cmd
+npx tsc src/core/persistence/persistence.ts src/core/runtime/taskScheduler.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .persistence-test && node tests/persistence.test.cjs && rmdir /s /q .persistence-test
+```
+
+## Probar v0.18 (referencia histórica)
 Sin servidor se conserva el registro local, filtros e inspector JSON. Para probar SSE, inicia `node server/provider-server.mjs` en una terminal y `npm run dev -- --host 127.0.0.1 --port 5173 --strictPort` en otra. Introduce una intención, prepara Task Scheduler, despliega Live Event Engine y pulsa Conectar SSE; espera cursor 10/10. Ejecuta el plan y comprueba cursor 22/22. Para probar recuperación, en otro ensayo conecta antes de ejecutar, desconecta tras recibir los 10 iniciales, ejecuta y reconecta: deben recuperarse los 12 restantes sin repetir operaciones. El relay es opcional y no ejecuta operaciones; no envía el texto de la intención ni el snapshot. Reiniciar el servidor requiere reconectar para republicar el prefijo disponible localmente.
 
 ```cmd
@@ -68,4 +75,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.19 Persistence Foundation.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.20 Experimental Foundation.

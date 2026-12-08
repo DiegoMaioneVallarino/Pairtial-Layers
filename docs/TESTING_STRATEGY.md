@@ -31,3 +31,6 @@ Compilar contratos con strict y noUnusedLocals; ejecutar tests/contracts.test.cj
 
 ## v0.14
 Compilar y ejecutar tests/runtime.test.cjs según README. Verificar 17 eventos en camino feliz, dependencias, inmutabilidad de estado previo, rollback de salida inválida, retry con identidad nueva, cancelación y scope. Prueba manual de panel paso a paso y regresión del caso simulado. No se evalúa calidad cognitiva ni latencia de proveedores.
+
+## v0.19
+- Probar repositorio con StoragePort simulado: biblioteca, roundtrip 17/22 eventos, checkpoint parcial, intentos fallidos, referencias y estados, corrupción, versión, conflicto y cuota. En navegador comprobar recarga, cambio de investigación y modo, reemplazo, bloqueo de escritura y ausencia de despacho al leer.

@@ -122,3 +122,7 @@ Comprobación de sintaxis TypeScript/TSX mediante transpileModule: completada en
 - Scheduler sigue en navegador; el servidor solo retransmite metadatos, no es autoridad cognitiva ni almacenamiento durable. Límite 16 runs, 512 eventos/run, 32 clientes; expulsión de run sin clientes al alcanzar capacidad. Reconexión manual republica prefijo si el servidor perdió memoria. Cierre del ensayo pierde el cursor local. Sin reconstrucción de snapshots ni conexión a respuesta central/grafo.
 - Entrega 18 de 123; siguiente v0.19 Persistence Foundation.
 - Validación: 16 suites superadas; prueba HTTP SSE 10 eventos iniciales y 12 nuevos, replay desde secuencia 19, deduplicación, conflicto, cursor, CORS y aislamiento. TypeScript estricto de modelos y cliente; revisión de sintaxis/imports TS/TSX. Vite y navegador pendientes.
+
+## v0.19 — Persistence Foundation
+- Biblioteca guardada automáticamente en localStorage; repositorio versionado y validación de datos. Checkpoints explícitos manual/DAG por investigación, snapshot y journal en un valor JSON, recuperación de solo lectura, confirmación de reemplazo, detección de registro obsoleto y aviso de errores. Sin persistencia de claves, respuestas de proveedores o colecciones Flowfeel. Sin replay ni reanudación. Conserva branding y distribución.
+- Validación: 17 suites superadas, 53 TS/TSX revisados por sintaxis/imports. Vite y navegador pendientes. Entrega 19 de 123; siguiente v0.20 Experimental Foundation.

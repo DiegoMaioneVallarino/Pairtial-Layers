@@ -1,3 +1,4 @@
+import CheckpointPanel from './CheckpointPanel'
 import { useState } from 'react'
 import { attemptsOf, cancelLocalOperation, createLocalRun, latestAttempt, localDiagnostic, operationsOf, readyOperation, retryLocalOperation, runStatus, stepLocalRun } from '../../core/runtime/localRuntime'
 import type { LocalRun } from '../../core/runtime/localRuntime'
@@ -23,5 +24,6 @@ export default function LocalRuntimePanel({ investigationId, intention }: { inve
       <details className="runtime-events"><summary>Eventos registrados ({run.events.length})</summary><ol>{run.events.map(e=><li key={e.eventId}><span>{e.sequence} · {e.type}</span><small>{e.type==='entity.recorded'?`${e.ref.kind}:${e.ref.id}`:e.type==='execution.transitioned'?`${e.executionRef.id}: ${e.from} → ${e.to}`:e.commandId}</small><time dateTime={e.occurredAt}>{e.occurredAt}</time></li>)}</ol></details>
       <button type="button" className="text-button" onClick={()=>setRun(null)}>Cerrar ensayo local</button>
     </>}
+    <CheckpointPanel investigationId={investigationId} mode="manual" run={run}/>
   </div>
 }
