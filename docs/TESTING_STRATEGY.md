@@ -25,3 +25,6 @@ Compilar `stretch.model.ts` en modo estricto y ejecutar `tests/stretch.test.cjs`
 v0.11: probar pulsación breve, completa, Escape, salida del área, pérdida de foco y cambio de selección durante la pulsación; probar teclado, confirmación alternativa, duplicados, liberar y volver al origen; alternar investigaciones, salir/reabrir ejemplo. Confirmar que no se modifica el grafo ni se etiqueta como verificado. Ver `tests/pin.test.cjs` para el modelo puro; eventos de navegador requieren prueba local.
 
  v0.12: `tests/resume.test.cjs` prueba ámbito, rutas, estado inmutable, retomar, acciones inválidas, límite y perfiles. En navegador: prueba selección, etapa, profundidad, puntos manuales, comandos confirmados, cancelar, restaurar, aislamiento y Motion Lab con movimiento reducido. Comprueba que no se repiten operaciones ni se cambian las colecciones al retomar.
+
+## v0.13
+Compilar contratos con strict y noUnusedLocals; ejecutar tests/contracts.test.cjs. Verificar el snapshot sintético y round-trip JSON de datos válidos, referencias inexistentes, identidad y ámbito, ciclos, inferencias, presupuesto, estados, intentos, 49 pares de transición, tiempos y metadatos de eventos. No es una prueba de ingestión JSON no confiable ni de ejecución real. Repetir los diez tests de regresión de v0.12.

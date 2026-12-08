@@ -87,3 +87,12 @@ README.md
 - `src/styles/resume.css`: estilos aditivos y muestras de movimiento accesibles.
 - `tests/resume.test.cjs`: pruebas del modelo puro.
 - Integración: SelectionCoordinator, ResponseExample, InteractionLab, PenetrationInspector, ConfrontWorkspace, StretchWorkspace, AdaptiveWorkspace y main.
+
+## v0.13 — nuevos archivos
+- `src/core/contracts/domain.ts`: entidades, alcance, referencias y presupuesto.
+- `src/core/contracts/protocol.ts`: máquina de estados de ejecución, eventos y comandos.
+- `src/core/contracts/validation.ts`: invariantes de snapshots tipados.
+- `src/core/contracts/syntheticSnapshot.ts`: adaptación de datos ficticios sin ejecución.
+- `src/core/contracts/index.ts`: API pública de contratos.
+- `tests/contracts.test.cjs`: pruebas de invariantes y transiciones.
+- `docs/CORE_CONTRACTS.md`: especificación y límites.

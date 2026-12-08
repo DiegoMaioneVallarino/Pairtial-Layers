@@ -24,7 +24,7 @@ G1: v0.28, corte vertical frente a B. G2: v0.90, evaluación integral para Stabl
 
 ## 3. Runtime
 
-- v0.13 — Core Contracts · Pendiente
+- v0.13 — Core Contracts · Paquete preparado; validación local pendiente
 - v0.14 — Local Runtime · Pendiente
 - v0.15 — Provider Bridge · Pendiente
 - v0.16 — Operator Registry · Pendiente

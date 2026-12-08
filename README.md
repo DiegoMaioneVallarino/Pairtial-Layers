@@ -1,4 +1,4 @@
-# SILVANA LAYERS v0.12 — Resume & Motion Lab
+# SILVANA LAYERS v0.13 — Core Contracts
 
 Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto a package.json; conserva package.json y tsconfig. Sin dependencias adicionales ni APIs. Nombre provisional y branding plateado conservados.
 
@@ -6,7 +6,10 @@ Actualización acumulativa React + TypeScript + Vite. Extraer en la raíz junto 
 npm install && npm run build && npm run dev
 ```
 
-## Probar v0.12
+## Probar v0.13
+La interfaz no cambia salvo la identificación de build. Ejecuta la prueba de contratos para validar el escenario tipado, las referencias y las transiciones. No hay ejecución cognitiva real. Consulta docs/CORE_CONTRACTS.md.
+
+## Regresión v0.12
 1. Carga el caso simulado. Selecciona C1, abre Penetrar y entra en I1, P1 y el origen. Abre Retomar y marca un punto.
 2. Cambia a U1 y a otra etapa del mensaje. En el historial elige el punto anterior, previsualiza y cancela: no debe cambiar nada. Vuelve a elegirlo y confirma: deben recuperarse la selección, la etapa y la ruta registrada.
 3. Desprende una referencia, confirma una comparación, registra una solicitud Tensar y fija una referencia. Verifica que los comandos locales aparecen en el rastro. Retomar un punto anterior no debe retirar piezas, liberar fijaciones, restaurar las ranuras ni ejecutar nuevamente comandos.
@@ -16,6 +19,7 @@ npm install && npm run build && npm run dev
 
 ## Pruebas del modelo (CMD)
 ```cmd
+npx tsc src/core/contracts/index.ts src/core/contracts/syntheticSnapshot.ts --target ES2022 --module commonjs --strict --noUnusedLocals --skipLibCheck --outDir .contracts-test && node tests/contracts.test.cjs && rmdir /s /q .contracts-test
 npx tsc src/interaction/flowfeel/resume.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .resume-test && node tests/resume.test.cjs && rmdir /s /q .resume-test
 npx tsc src/interaction/flowfeel/pin.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .pin-test && node tests/pin.test.cjs && rmdir /s /q .pin-test
 npx tsc src/interaction/flowfeel/stretch.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .stretch-test && node tests/stretch.test.cjs && rmdir /s /q .stretch-test
@@ -28,4 +32,4 @@ npx tsc src/layouts/adaptive.model.ts --target ES2022 --module commonjs --strict
 npx tsc src/features/investigations/investigation.model.ts --target ES2022 --module commonjs --strict --skipLibCheck --outDir .workspace-test && node tests/workspace.test.cjs && rmdir /s /q .workspace-test
 ```
 
-Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.13 Core Contracts.
+Roadmap: 123 builds, incluida v0.89.1 External Intelligence Benchmark. Siguiente v0.14 Local Runtime.

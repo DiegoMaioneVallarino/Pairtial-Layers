@@ -23,3 +23,5 @@
 - v0.11: 900 ms y confirmación al soltar son parámetros experimentales. La alternativa en dos pasos evita exigir destreza motora. Fijación humana es un estado de interacción, no certeza ni bloqueo efectivo del motor. Se preservan branding y disposición. Colección por investigación en memoria.
 
 - v0.12: Retomar no es undo ni replay de runtime. Los puntos recuperan contexto visual y usan una ruta de profundidad validada; límite provisional de 100 entradas por caso activo, sin persistencia. Los perfiles de 120/240/420/0 ms son muestras experimentales, no nuevos valores globales.
+
+- v0.13: contratos puros sin dependencias. Scope de una investigación/revisión, IDs por tipo, origen explícito, eventos contiguos desde 1 y estado cancelled adicional. Estos detalles técnicos son provisionales; no se impone aún una estrategia de persistencia. Retry es un nuevo intento; verified de ejecución no equivale a verdad. No se modifica la interfaz ni la interacción; el adaptador sintético es un puente probado fuera de UI.
